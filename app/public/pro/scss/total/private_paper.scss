@@ -1,0 +1,259 @@
+
+*{
+  margin: 0 ;
+  padding: 0;
+}
+html,body{
+  width: 100%;
+  height: 100%;
+}
+button{
+  outline: none;
+  cursor: pointer;
+}
+.private_paper_wrapper{
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 0.6rem;
+  .bg{
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    width: 100vw;
+  }
+  .private_paper{
+    width: 92%;
+    margin: 0 auto;
+    .header{
+      margin-top: 0.34rem /* 17/50 */;
+      display: flex;
+      .head_img{
+        width: 1rem /* 50/50 */;
+        height: 1rem /* 50/50 */;
+        border-radius: 100%;
+        overflow: hidden;
+        background: #fff;
+      }
+      .name{
+        margin-left: 0.2rem /* 10/50 */;
+        line-height: 1rem /* 50/50 */;
+        font-size: 0.28rem /* 14/50 */;
+        color: #FFFFFF;
+        letter-spacing: 0;
+      }
+    }
+    .block{
+      display: none;
+      padding: 0.2rem /* 10/50 */ 0.28rem /* 14/50 */ 0.12rem /* 6/50 */ 0.28rem /* 14/50 */;
+      margin-top: 0.32rem /* 16/50 */;
+      background: #FFFFFF;
+      box-shadow: 0 0 0.1rem /* 5/50 */ 0 #ECF0F6;
+      border-radius: 0.08rem /* 4/50 */;
+      .paper{
+        margin:0 0.4rem /* 20/50 */;
+        width: 2.06rem /* 103/50 */;
+        height: 2.34rem /* 117/50 */;
+      }
+      .paper_name{
+        display: flex;
+       
+        align-items: center;
+        font-size: 0.3rem /* 15/50 */;
+        color: #000000;
+        letter-spacing: 0.0062rem /* 0.31/50 */;
+      }
+      .title{
+        padding: 0.2rem 0.2rem 0.2rem 0 /* 10/50 */;
+        font-size: 0.32rem /* 16/50 */;
+        color: #000000;
+      }
+      .warn{
+        padding:0 0.2rem 0 0 /* 10/50 */;
+        font-size: 0.28rem /* 14/50 */;
+        color: #E02020;
+        letter-spacing: 0;
+        line-height: 0.52rem /* 26/50 */;
+      }
+      .warn_email{
+        padding: 0.2rem /* 10/50 */ 0;
+        display: none;
+      }
+      .warn_email_active{
+        display: block;
+      }
+      .step{
+        display: flex;
+        justify-content: center;
+        font-size: 0.24rem /* 12/50 */;
+        color: #8C9095;
+        line-height: 0.44rem /* 22/50 */;
+        .num{
+          margin:0.06rem /* 3/50 */ 0.2rem /* 10/50 */;
+          width: 0.28rem /* 14/50 */;
+          height: 0.28rem /* 14/50 */;
+          text-align: center;
+          line-height: 0.28rem /* 14/50 */;
+          color: #fff;
+          background: #007266;
+          border-radius: 100%;
+        }
+        .content{
+          width: 5.72rem /* 286/50 */;
+        }
+        
+      }
+      .colomn_line{
+        margin-left: 0.34rem /* 17/50 */;
+        height: 0.52rem /* 26/50 */;
+        width: 0.02rem /* 1/50 */;
+        background: #007266;
+      }
+      .method{
+        display: flex;
+        flex-direction: row;
+        margin-top: 0.2rem;
+        .method_num{
+          margin-right: 0.2rem /* 10/50 */;
+          width: 0.92rem /* 46/50 */;
+          height: 0.36rem /* 18/50 */;
+          background: #F1F7F7;
+          border-radius: 0.04rem /* 2/50 */;
+          font-size: 0.24rem /* 12/50 */;
+          color: #007266;
+          letter-spacing: 0;
+          text-align: center;
+          line-height: 0.36rem /* 14/50 */;
+        }
+        .method_des{
+          font-size: 0.3rem /* 15/50 */;
+          color: #000000;
+          letter-spacing: 0;
+          line-height: 0.4rem /* 20/50 */;
+        }
+      }
+      .send_btn{
+        margin: 0.5rem /* 25/50 */ auto;
+        width: 3.6rem /* 180/50 */;
+        height: 0.72rem /* 36/50 */;
+        opacity: 0.5;
+        background: #007266;
+        border-radius: 0.36rem /* 18/50 */;
+        font-size: 0.32rem /* 16/50 */;
+        color: #FFFFFF;
+        letter-spacing: 0.02rem /* 1/50 */;
+        text-align: center;
+        cursor: pointer;
+        img{
+          width: 0.32rem /* 16/50 */;
+          height: 0.28rem /* 14/50 */;
+        }
+      }
+      .send_btn_active{
+        opacity: 1;
+      }
+
+    }
+    .block_column{
+      flex-direction: column;
+    }
+    .block_active{
+      display:flex;
+    }
+    .code_wrapper{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 0.8rem /* 40/50 */;
+      width: 6.3rem /* 315/50 */;
+      height: 0.88rem /* 44/50 */;
+      background: #EFEFEF;
+      border-radius: 0.08rem /* 4/50 */;
+      font-size: 0.32rem /* 16/50 */;
+      color: #000000;
+      letter-spacing: 0.04rem /* 2/50 */;
+      input{
+        text-align: center;
+        width: 80%;
+        font-size: 0.32rem /* 16/50 */;
+        color: #8C9095;
+        letter-spacing: 0;
+        background: transparent;
+        outline: none;
+        border: none;
+      }
+    }
+    .code_wrapper_email{
+      margin-top: 0.5rem /* 25/50 */;
+    }
+    .btn{
+      margin-top: 0.4rem /* 20/50 */;
+      width: 6.3rem /* 315/50 */;
+      height: 0.88rem /* 44/50 */;
+      background: #007266;
+      border-radius: 0.08rem /* 4/50 */;
+      font-size: 0.32rem /* 16/50 */;
+      color: #FFFFFF;
+      letter-spacing: 0;
+      text-align: center;
+      cursor: pointer;
+    }
+  }
+ 
+}
+.mask{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.70);
+    display: none;
+    .modal{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      padding: 0.6rem /* 30/50 */ 0.3rem /* 15/50 */;
+      font-size: 0.28rem /* 14/50 */;
+      color: #000000;
+      letter-spacing: 0.02rem /* 1/50 */;
+      text-align: center;
+      background: #FFFFFF;
+      border-radius: 0.08rem /* 4/50 */;
+      .ok{
+        width: 2.3rem /* 115/50 */;
+        height: 2.16rem /* 108/50 */;
+      }
+      .mask_title{
+        margin-top: 0.38rem /* 19/50 */;
+        font-size: 0.36rem /* 18/50 */;
+        color: #030303;
+      }
+      .mask_info{
+        margin:0.3rem /* 15/50 */ 0;
+        width: 4.64rem /* 232/50 */;
+        font-size: 0.28rem /* 14/50 */;
+        color: #000000;
+        letter-spacing: 0.02rem /* 1/50 */;
+        text-align: center;
+        line-height: 1.5;
+      }
+      .mask_btn{
+        width: 3rem /* 150/50 */;
+        height: 0.64rem /* 32/50 */;
+        background: #007266;
+        border-radius: 0.32rem /* 16/50 */;
+        font-size: 0.3rem /* 15/50 */;
+        color: #FFFFFF;
+        letter-spacing: 0;
+        text-align: center;
+      }
+    }
+}
+.mask_active{
+  display: block;
+}

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel='stylesheet' href='/css/increment/activationquestion.css' />
+    <title>图书押题卷系统</title>
+    <link rel="stylesheet" type="text/css" href="/css/increment/mobileSelect.css">
+    <% include ../component/common_meta.html %>
+    <style>
+        .is_active p.cardtype{height: auto;display: flex;line-height: 1.6;padding: 0.2rem 0 0.2rem 0.4rem;}
+        .is_active p.cardtype span{flex:1;}
+    </style>
+</head>
+
+<body>
+    <div id="app" onclick="hideSelect()" v-cloak style="background: #1B1C2A;height: 120vh;">
+        <% include ../component/common_loading.html %>
+        
+
+        <% if(typedata.versionOrder.data.version_list[0].type == 3){ %>
+        <div style="background: url('/img/increment/authheader.png') no-repeat; background-size: 100%;"
+            class="auth_header2">
+            <div class="auth_header2_main">
+                <div class="header2_top">
+                    <img class="avatar" src="<%=avatar%>" alt="">
+                    <img class="header2_icon" src="/img/increment/isempower.png" alt="">
+                </div>
+                <div class="header2_end">
+                    <div class="header2_end_left middles">
+                        <p class="number">{{contnumber1}}</p>
+                        <p class="desc">销售数量</p>
+                    </div>
+                    <div class="header2_end_middle middles">
+                        <p class="number">{{contnumber2}}</p>
+                        <p class="desc">可提现</p>
+                    </div>
+                    <div class="header2_end_right middles">
+                        <p class="number">{{contnumber3}}</p>
+                        <p class="desc">总提成</p>
+                    </div>
+                </div>
+                <div class="header2_btn">
+                    <p @click="middleWithdrawal()" class="actives">立即提现</p>
+                </div>
+            </div>
+            <p v-show="paragraph" class="auth_header2_p">我的号段：{{paragraph}} 共{{paragraphnumber}}张</p>
+            <div class="auth_header2_end">
+                <div class="auth_middle_title">
+                    <img src="/img/increment/titleline.png" alt="">
+                    <p>销售记录</p>
+                </div>
+                <div class="auth_main2_main">
+                    <div class="main2_top">
+                        <div class="main2_time_single flex">
+                            <div class="selectfloat" id="trigger4">
+                                <p>选择版本</p>
+                            </div>
+                            <img src="/img/increment/bottomarrow.png" alt="">
+                        </div>
+                        <div onclick="selectOpen()" class="main2_input2">
+                            <p id="main2desc">全部</p>
+                            <img src="/img/increment/bottomarrow.png" alt="">
+                            <div id="selectopen" style="display:none" class="main2_input2_open">
+                                <div @click="selectType(0,'全部')" class="open_single">
+                                    <p class="selectp active">全部</p>
+                                </div>
+                                <div @click="selectType(1,'今日')" class="open_single">
+                                    <p class="selectp">今日</p>
+                                </div>
+                                <div @click="selectType(2,'上周')" class="open_single">
+                                    <p class="selectp">上周</p>
+                                </div>
+                                <div @click="selectType(3,'上个月')" class="open_single">
+                                    <p class="selectp">上个月</p>
+                                </div>
+                                <div @click="selectType(4,'自定义')" class="open_single">
+                                    <p class="selectp">自定义日期</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="main2toptype" class="main2_top_type">
+                        <div style="display: none;" id="main2today" class="main2_today main2_single">
+                            <p id="main2todayp" class="main2_top_p">2019.12.23</p>
+                        </div>
+                        <div style="display: none;" id="main2lastweek" class="main2_lastweek flex main2_single">
+                            <div class="main2_lastweek_single">
+                                <p id="main2lastweekl" class="main2_top_p">2019.12.16</p>
+                            </div>
+                            <div class="main2_lastweek_single">
+                                <p id="main2lastweekr" class="main2_top_p">2019.12.22</p>
+                            </div>
+                        </div>
+                        <div style="display: none;" id="main2times" class="main2_times flex main2_single">
+                            <div class="main2_time_single flex">
+                                <div class="selectfloat" id="trigger1">
+                                    <p>选择开始时间</p>
+                                </div>
+                                <img src="/img/increment/bottomarrow.png" alt="">
+                            </div>
+                            <div class="main2_time_single flex">
+                                <div class="selectfloat" id="trigger2">
+                                    <p>选择结束时间</p>
+                                </div>
+                                <img src="/img/increment/bottomarrow.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px;" class="main2_top_type">
+                        <div class="main2_times flex ">
+                            <div class="main2_input">
+                                <input v-model="codenumber" onblur="blurfuc1()" type="text" placeholder="请输入卡号">
+                                <img @click='serchNumber()' src="/img/increment/serch.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div v-if="!showRecord" class="main2_nobuy">
+                        <img src="/img/increment/nobuy.png" alt="">
+                        <p>当前暂无销售记录</p>
+                    </div>
+                    <div v-else id="min2end" class="main2_end">
+                        <div v-for="(item, index) in recordData" :key="index" class="main2_end_single">
+                            <p v-if="item.version_id == 2" style="color: #45A896;" class="main2_typename">
+                                {{item.name}}</p>
+                            <p v-else-if="item.version_id == 3" style="color: #C09F5A;" class="main2_typename">
+                                {{item.name}}</p>
+                            <p v-else-if="item.version_id == 4" style="color: #319AB2;" class="main2_typename">
+                                {{item.name}}</p>
+                            <p v-else-if="item.version_id == 5" style="color: #5274B5;" class="main2_typename">
+                                {{item.name}}</p>
+                            <p class="main2_carnumber">{{item.no}}</p>
+                            <p class="main2_time">{{item.create_time}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="display: none;" id="shure" class="auth_wind">
+            <div class="auth_wind_main">
+                <div id="authwind1" class="auth_wind_top">
+                    <div class="top">
+                        <p class="title">绑定确认</p>
+                    </div>
+                    <div class="end">
+                        <p onclick="hideShure()">取消</p>
+                        <p onclick="handleActice('<%= typedata.versionOrder.data.version_list[0].type %>')">确认</p>
+                    </div>
+                </div>
+
+            </div>
+            <div id="authwind2" style="display: none;" class="auth_wind_end">
+                <div class="top">
+                    <p>绑定成功</p>
+                </div>
+                <div onclick="hideShure()" class="end">
+                    <p>确认</p>
+                </div>
+            </div>
+        </div>
+        <% }else{ %>
+        <div class="auth_header"
+            style="background: url('/img/increment/titlepages.jpg') no-repeat;background-size: 100%;">
+            <div class="auth_header_main">
+                <p class="title"><%=name%></p>
+                <div class="left">
+                    <img class="isavatar" src="/img/increment/isavatar.png" alt="">
+                    <img class="avatar" src="<%=avatar%>" alt="">
+                    <img class="header2_icon" src="/img/increment/isempower.png" alt="">
+                </div>
+            </div>
+        </div>
+        <% if(active.length == 0){ %>
+        <div id="activedesc" class="active_main">
+            <div class="card_top">
+                <% if(typedata.versionOrder.data.version_list[0].id == 2){ %>
+                <img src="/img/increment/seniorsmall.png" alt="">
+                <% }else if(typedata.versionOrder.data.version_list[0].id == 3){ %>
+                <img src="/img/increment/supersmall.png" alt="">
+                <% }else if(typedata.versionOrder.data.version_list[0].id == 4){ %>
+                <img src="/img/increment/almightysmall.png" alt="">
+                <% }else{ %>
+                <img src="/img/increment/maximumsmall.png" alt="">
+                <% } %>
+                <div class="card_top_right">
+                    <p>兑换版本：<%=typedata.versionOrder.data.version_list[0].name%>版</p>
+                    <p>兑换卡号：<%=no%></p>
+                </div>
+            </div>
+            <div class="auth_middle_title">
+                <img src="/img/increment/titleline.png" alt="">
+                <p>激活说明</p>
+            </div>
+            <div class="auth_middle_end">
+                <p>激活后，该兑换卡即为已激活状态，学生扫描兑换卡上的二维码，进入兑换页面，无需再次付费，输入兑换码即可兑换2020图书押题卷（兑换成功后2020年5月发货）</p>
+            </div>
+        </div>
+        <div id="activebtn" onclick="showShure()" class="active_btn">
+            <p>确认激活</p>
+        </div>
+        <% }else{ %>
+        <div id="isactivedesc" class="is_active">
+            <div class="card_top">
+                <% if(active[0].version_id  == 2){ %>
+                <img class="card" src="/img/increment/seniorbig.png" alt="">
+                <% }else if(active[0].version_id  == 3){ %>
+                <img class="card" src="/img/increment/superbig.png" alt="">
+                <% }else if(active[0].version_id  == 4){ %>
+                <img class="card" src="/img/increment/almightybig.png" alt="">
+                <% }else{ %>
+                <img class="card" src="/img/increment/maximumbig.png" alt="">
+                <% } %>
+                <img class="card_active" src="/img/increment/cardactive.png" alt="">
+            </div>
+            <p class="cardtype">兑换版本：<span><%=active[0].version_name%>版</span></p>
+            <p class="cardnumber">兑换卡号：<%=no%></p>
+            <p id="times" class="times">激活时间：<%=active[0].create_time%></p>
+        </div>
+        <% } %>
+        <div style="display: none;" id="shure" class="auth_wind">
+            <div id="authwindmain" class="auth_wind_main">
+                <div id="authwind1" class="auth_wind_top">
+                    <div class="top">
+                        <p class="title">激活确认</p>
+                        <p class="desc">请确认收款后再激活兑换卡哦</p>
+                    </div>
+                    <div class="end">
+                        <p style="background: #1B1C2A;" onclick="hideCancle()">取消</p>
+                        <p style="background: #007266;"
+                            onclick="handleActice('<%= typedata.versionOrder.data.version_list[0].type %>')">确认</p>
+                    </div>
+                </div>
+            </div>
+            <div id="authwind2" style="display: none;" onclick="hideShure()" class="auth_wind_end">
+                <div class="top">
+                    <img src="/img/increment/exchangesuccess.png" alt="">
+                    <p>激活成功</p>
+                </div>
+            </div>
+        </div>
+        <% } %>
+    </div>
+</body>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src='https://sfile.tledu100.com/js/libs/moment.min.js'></script>
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script src="/js/number.js"></script>
+<% include ../component/common_select.html %>
+<% include ../component/component/bankcard.html %>
+<% include ../component/component/td-json.html %>
+<script>
+    var app = new Vue({
+        el: '#app',
+        data: {
+            contnumber1: 0,
+            contnumber2: 0,
+            contnumber3: 0,
+            showRecord: false,
+            recordData: [],
+            starttime: "",
+            endtime: "",
+            authsuccess: false,
+            citynumbers: 0,
+            shopname: "",
+            phonenumber: "",
+            codenumber: "",
+            name: "",
+            card: "",
+            phone: "",
+            money: "",
+            paragraph: '',
+            paragraphnumber: 0,
+            types:'',
+            state:''
+        },
+        methods: {
+            selectType(id, name) {
+                event.stopPropagation();
+                document.getElementById('selectopen').style.display = 'none'
+                document.getElementById('main2desc').innerHTML = name
+                for (let i = 0; i < document.getElementsByClassName('selectp').length; i++) {
+                    document.getElementsByClassName('selectp')[i].className = 'selectp'
+                }
+                for (let d = 0; d < document.getElementsByClassName('main2_single').length; d++) {
+                    document.getElementsByClassName('main2_single')[d].style.display = 'none'
+                }
+                document.getElementsByClassName('selectp')[id].className = 'selectp active'
+                this.starttime = ""
+                this.endtime = ""
+                this.codenumber = ""
+                switch (id) {
+                    case 0:
+                        this.getDRList('', '', '', '', '')
+                        break;
+                    case 1:
+                        document.getElementById('main2today').style.display = 'block'
+                        document.getElementById('main2todayp').innerHTML = moment().format('YYYY-MM-DD')
+                        this.starttime = moment(new Date(new Date().toLocaleDateString())).format(),
+                        this.endtime = moment(new Date(new Date(new Date().toLocaleDateString()).getTime() + 24 * 60 * 60 * 1000 - 1)).format(),
+                        this.getDRList('',this.types, this.starttime, this.endtime, this.state)
+                        break;
+                    case 2:
+                        document.getElementById('main2lastweek').style.display = 'flex'
+                        document.getElementById('main2lastweekl').innerHTML = moment().week(moment().week() - 1)
+                            .startOf('week').format('YYYY-MM-DD')
+                        document.getElementById('main2lastweekr').innerHTML = moment().week(moment().week() - 1)
+                            .endOf('week').format('YYYY-MM-DD')
+                        this.starttime = moment().week(moment().week() - 1).startOf('week').format()
+                        this.endtime = moment().week(moment().week() - 1).endOf('week').format()
+                        this.getDRList('',this.types, moment().week(moment().week() - 1).startOf('week').format(), moment()
+                            .week(moment().week() - 1).endOf('week').format(), this.state)
+                        break;
+                    case 3:
+                        document.getElementById('main2lastweek').style.display = 'flex'
+                        document.getElementById('main2lastweekl').innerHTML = moment().month(moment().month() -
+                            1).startOf('month').format('YYYY-MM-DD')
+                        document.getElementById('main2lastweekr').innerHTML = moment().month(moment().month() -
+                            1).endOf('month').format('YYYY-MM-DD')
+                            this.starttime = moment().month(moment().month() - 1).startOf('month').format()
+                            this.endtime = moment().month(moment().month() - 1).endOf('month').format()
+                        this.getDRList('',this.types, moment().month(moment().month() - 1).startOf('month').format(),
+                            moment().month(moment().month() - 1).endOf('month').format(), this.state)
+                        break;
+                    case 4:
+                        document.getElementById('main2times').style.display = 'flex'
+                        break;
+                }
+            },
+            getDRList(no, id, btime, etime, state) { 
+                axios.post('/getDealerReserveCardList', {
+                    no: no,
+                    vid: id,
+                    btime: btime,
+                    etime: etime,
+                    state: state
+                }).then(res => {
+                    this.contnumber1 = res.data.cardList.ReserveCardList.data.sale_count
+                    this.contnumber2 = accSub(res.data.cardList.ReserveCardList.data.sum_money,res.data.cardList.ReserveCardList.data.withdraw)
+                    this.contnumber3 = res.data.cardList.ReserveCardList.data.sum_money
+                    this.paragraph = res.data.cardList.ReserveCardList.data.num_segment
+                    this.paragraphnumber = res.data.cardList.ReserveCardList.data.sum_count
+                    if (res.data.cardList.ReserveCardList.data.card_list.length != 0) {
+                        this.showRecord = true
+                        this.recordData = res.data.cardList.ReserveCardList.data.card_list
+                        for (let h = 0; h < this.recordData.length; h++) {
+                            this.recordData[h].create_time = moment(this.recordData[h].create_time)
+                                .format('YYYY-MM-DD')
+                        }
+                    } else {
+                        this.showRecord = false
+                    }
+                })
+            },
+            middleWithdrawal() {
+                window.location.href = "/cw?n=<%=no%>"
+            },
+            handleWith() {
+                axios.post('/withdraw', {
+                    realname: this.name,
+                    card: this.card,
+                    phone: this.phone,
+                    money: this.money,
+                    bankname: document.getElementById('barnkcard').innerHTML
+                }).then(res => {
+                    if (res.data.withdata.withdrawList.res_code == 1) {
+                        document.getElementById('withsuccess').style.display = "block"
+                    } else {
+                        alert(res.data.withdata.withdrawList.msg)
+                    }
+                })
+            },
+            serchNumber() {
+                if (/^\d{0,6}$/.test(this.codenumber)) {
+                    this.getDRList(this.codenumber, this.types, this.starttime, this.endtime, this.state)
+                } else {
+                    alert('请填写正确的卡号')
+                }
+            },
+            handleback() {
+                window.location.reload()
+            }
+        },
+        mounted() {
+            this.getDRList('','', '', '', '')
+            var add = []
+            for (let p = 0; p < moment().year() - (moment().year() - 2); p++) {
+                let aps = {}
+                aps.name = moment().year() - p + '年'
+                aps.code = moment().year() - p
+                aps.children = []
+                for (let u = 0; u < 12; u++) {
+                    let adds = {}
+                    adds.name = u + 1 + '月'
+                    adds.code = u + 1
+                    adds.children = []
+                    aps.children.push(adds)
+                    for (let f = 0; f < moment(moment().year() - p + "-" + parseInt(u + 1), "YYYY-MM")
+                        .daysInMonth(); f++) {
+                        let aday = {}
+                        aday.name = f + 1 + '日'
+                        aday.code = f + 1
+                        aps.children[u].children.push(aday)
+                    }
+                }
+                add.push(aps)
+            }
+            var vm = this
+            var mobileSelect2 = new MobileSelect({
+                trigger: '#trigger1',
+                title: '开始时间',
+                wheels: [{
+                    data: add
+                }],
+                keyMap: {
+                    id: "code",
+                    value: "name",
+                    childs: "children"
+                },
+                position: [0], //Initialize positioning
+                callback: function (code, data) {
+                    vm.starttime = moment(data[0].code + "-" + data[1].code + "-" + data[2].code).format()
+                    if (vm.endtime) {
+                        if (moment(vm.endtime, "YYYY-MM-DD").diff(moment(data[0].code + "-" + data[
+                                1].code + "-" + data[2].code, "YYYY-MM-DD"), "day") >= 0) {
+                            // console.log(vm.starttime,vm.endtime);
+                            vm.getDRList(vm.codenumber, vm.types,vm.starttime, vm.endtime, vm.state)
+                        } else {
+                            alert('请选择正确的时间差')
+                        }
+                    }
+                }
+            });
+            var mobileSelect3 = new MobileSelect({
+                trigger: '#trigger2',
+                title: '结束时间',
+                wheels: [{
+                    data: add
+                }],
+                keyMap: {
+                    id: "code",
+                    value: "name",
+                    childs: "children"
+                },
+                position: [0], //Initialize positioning
+                callback: function (code, data) {
+                    vm.endtime = moment(moment(data[0].code + "-" + data[1].code + "-" + data[2].code,"YYYY-MM-DD").toDate().setHours(23, 59, 59, 999)).format()
+                    if (vm.starttime) {
+                        if (moment(data[0].code + "-" + data[1].code + "-" + data[2].code,
+                                "YYYY-MM-DD").diff(moment(vm.starttime, "YYYY-MM-DD"), "day") >=
+                            0) {
+                            vm.getDRList(vm.codenumber, vm.types,vm.starttime, vm.endtime, vm.state)
+                        } else {
+                            alert('请选择正确的时间差')
+                        }
+                    }
+                }
+            });
+            var mobileSelect5 = new MobileSelect({
+                trigger: '#trigger4',
+                title: '选择版本',
+                wheels: [{
+                    data: [{
+                            name: '决胜版',
+                            code: 5
+                        },
+                        {
+                            name: '全能版',
+                            code: 4
+                        },
+                        {
+                            name: '超级版',
+                            code: 3
+                        },
+                        {
+                            name: '高级版',
+                            code: 2
+                        }
+                    ]
+                }],
+                keyMap: {
+                    id: "code",
+                    value: "name",
+                    childs: "children"
+                },
+                callback: function (code, data) {
+                    vm.types = data[0].code
+                    vm.getDRList(vm.codenumber,vm.types,vm.starttime == ''?'': moment(vm.starttime).format(),vm.endtime == ''?'': moment(vm.endtime).format(),vm.state)
+                }
+            })
+        },
+    })
+
+    <% if(active.length != 0){ %> 
+        if (document.getElementById('times')) {
+            document.getElementById('times').innerHTML = "激活时间：" + moment(
+                '<%=active[0].update_time%>').format('YYYY年MM月DD日');
+        }
+    <% } %>
+
+   
+
+    function handleActice(type) {
+        document.getElementById('loadingback').style.display = "block"
+        if (type == 3) {
+            axios.post('/bindcard', {
+                id: parseInt('<%=did%>'),
+                no: parseInt('<%=no%>')
+            }).then(res => {
+                document.getElementById('loadingback').style.display = "none"
+                if (res.data.bindcard.bindCardData.res_code == 1) {
+                    document.getElementById('authwind1').style.display = 'none'
+                    document.getElementById('authwind2').style.display = 'block'
+                } else {
+                    document.getElementById('shure').style.display = 'none'
+                    alert(res.data.bindcard.bindCardData.msg)
+                }
+            })
+        } else {
+            axios.post('/dealActivation', {
+                no: parseInt('<%=no%>'),
+                vid: parseInt('<%=versionid%>'),
+                uid: 0,
+                price: 0,
+                type: 1,
+                coupon: 0,
+                oprice: parseFloat('<%=returnprice%>'),
+                nprice: parseFloat('<%=returnprice%>'),
+                user: ''
+            }).then(res => {
+                document.getElementById('loadingback').style.display = "none"
+                if (res.data.activaInfo.dealVation.res_code == 1) {
+                    document.getElementById('authwind1').style.display = 'none'
+                    document.getElementById('authwind2').style.display = 'block'
+                    document.getElementById('authwindmain').style.display = 'none'
+                    setTimeout(() => {
+                        window.location.href = window.location.href + "?time=" + new Date()
+                    }, 2000);
+                } else {
+                    alert(res.data.activaInfo.dealVation.msg)
+                }
+            })
+        }
+
+    }
+
+    function showShure() {
+        document.getElementById('shure').style.display = 'block'
+    }
+
+    function hideShure() {
+        window.location.href = window.location.href + "?time=" + new Date()
+    }
+
+    function hideCancle() {
+        document.getElementById('shure').style.display = 'none'
+    }
+
+    function blurfuc1() {
+        inputfuc = 0
+        setTimeout(function () {
+            if (inputfuc == 0) {
+                checkWxScroll()
+            }
+        }, 200)
+    }
+
+    function blurfuc2() {
+        inputfuc = 0
+        setTimeout(function () {
+            if (inputfuc == 0) {
+                checkWxScroll()
+            }
+        }, 200)
+        if (bankCardAttribution(document.getElementById('inputcrad').value) == 'error') {
+            document.getElementById('barnkcard').innerHTML = '请填写正确的银行卡号'
+        } else {
+            document.getElementById('barnkcard').innerHTML = bankCardAttribution(document.getElementById('inputcrad')
+                .value).bankName
+        }
+    }
+
+    function checkWxScroll() {
+        var ua = navigator.userAgent.toLowerCase();
+        var u = navigator.userAgent.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+        if (ua.match(/MicroMessenger/i) == 'micromessenger' && !!u) {
+            var currentPosition, timer;
+            var speed = 0; //页面滚动距离
+            timer = setInterval(function () {
+                currentPosition = document.documentElement.scrollTop || document.body.scrollTop;
+                currentPosition -= speed;
+                window.scrollTo(0, currentPosition); //页面向上滚动
+                currentPosition += speed; //speed变量
+                window.scrollTo(0, currentPosition); //页面向下滚动
+                clearInterval(timer);
+            }, 1);
+        }
+    }
+
+    function selectOpen() {
+        event.stopPropagation();
+        document.getElementById('selectopen').style.display = 'block'
+    }
+
+    function hideSelect() {
+        if (document.getElementById('selectopen')) {
+            document.getElementById('selectopen').style.display = 'none'
+        }
+    }
+</script>
+
+</html>

@@ -1,0 +1,29 @@
+<p class="line">填写个人信息：</p>
+<div class="infor">
+  <div>
+    <label for="name">姓名：</label>
+    <input type="text" v-model="signUpInfo.realname" name="realname" placeholder="请输入姓名">
+  </div>
+</div>
+<div class="line">选择试卷类型</div>
+<div class="infomation">
+  <p @click="handleChooseType">
+    版本：{{signUpInfo.exam_option.name}}
+    <img src="/img/right.png" alt="">
+  </p>
+  <p @click="handleChooseArt" style="border-top: 1px solid #ccc;">
+    学科：{{signUpInfo.exam_option.subject}}
+    <img src="/img/right.png" alt="">
+  </p>
+  <div class="line">添加收货地址</div>
+  <div @click="handleAddAddress">
+    <p v-if="signUpInfo.address==''">添加收货地址
+      <img src="/img/right.png" alt="">
+    </p>
+    <div class="address" v-if="signUpInfo.address != ''">
+      <p>{{signUpInfo.realname}}&nbsp;{{loginInfo.phone}}</p>
+      <span>{{signUpInfo.address}}</span>
+      <img src="/img/right.png" alt="">
+    </div>
+  </div>
+</div>

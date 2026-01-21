@@ -1,0 +1,252 @@
+body {
+  margin: 0;
+  padding: 0; }
+  body p {
+    margin: 0;
+    padding: 0; }
+
+.application {
+  font-family: PingFangSC-Medium;
+  font-size: 0.4rem;
+  color: #06433C;
+  letter-spacing: 0.02rem;
+  text-align: center;
+  margin-top: 0.6rem;
+  margin-bottom: 0.3rem; }
+
+.icon_left::before,
+.icon_right::after {
+  background-image: -webkit-gradient(linear, left top, right top, from(#FFFFFF), to(#06433C));
+  background-image: -webkit-linear-gradient(left, #FFFFFF 0%, #06433C 100%);
+  background-image: -o-linear-gradient(left, #FFFFFF 0%, #06433C 100%);
+  background-image: linear-gradient(90deg, #FFFFFF 0%, #06433C 100%);
+  content: "";
+  vertical-align: middle;
+  display: inline-block;
+  width: 0.51rem;
+  height: 0.03rem; }
+
+.icon_left::after,
+.icon_right::before {
+  vertical-align: middle;
+  content: "";
+  background: #06433C;
+  display: inline-block;
+  width: 0.08rem;
+  height: 0.08rem; }
+
+.icon_left::before {
+  margin-right: 0.06rem; }
+
+.icon_left::after {
+  margin-right: 0.42rem; }
+
+.icon_right::before {
+  margin-left: 0.42rem; }
+
+.icon_right::after {
+  margin-left: 0.06rem;
+  background-image: -webkit-gradient(linear, right top, left top, from(#FFFFFF), to(#06433C));
+  background-image: -webkit-linear-gradient(right, #FFFFFF 0%, #06433C 100%);
+  background-image: -o-linear-gradient(right, #FFFFFF 0%, #06433C 100%);
+  background-image: linear-gradient(-90deg, #FFFFFF 0%, #06433C 100%); }
+
+.up .up_top {
+  background: #FFFFFF;
+  -webkit-box-shadow: 0 0 0.1rem 0 #ECF0F6;
+  box-shadow: 0 0 0.1rem 0 #ECF0F6;
+  -webkit-border-radius: 0.08rem;
+  border-radius: 0.08rem;
+  border-radius: 0.08rem;
+  width: 6.9rem;
+  height: 2.66rem;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+  margin: 0 auto;
+  margin-top: 0.3rem; }
+  .up .up_top .up_card {
+    height: 2.3rem;
+    margin-left: 0.4rem;
+    margin-top: 0.36rem;
+    margin-right: 0.24rem; }
+  .up .up_top .up_top_right .title {
+    font-family: PingFangSC-Regular;
+    font-size: 0.32rem;
+    color: #000000;
+    letter-spacing: 0.01rem;
+    line-height: 0.52rem;
+    width: 2.8rem;
+    margin-bottom: 0.4rem; }
+  .up .up_top .up_top_right .up_top_right_end {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center; }
+    .up .up_top .up_top_right .up_top_right_end img {
+      width: 0.32rem;
+      height: 0.32rem;
+      margin-right: 0.1rem; }
+    .up .up_top .up_top_right .up_top_right_end p {
+      font-family: PingFangSC-Regular;
+      font-size: 0.28rem;
+      color: #007266;
+      letter-spacing: 0; }
+
+.up .up_end {
+  margin-bottom: 0.6rem; }
+
+.up .up_center_title {
+  height: 0.56rem;
+  display: block;
+  margin: 0 auto;
+  margin-top: 0.6rem;
+  margin-bottom: 0.3rem; }
+
+.up .up_center .up_center_four {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-justify-content: space-around;
+  -ms-flex-pack: distribute;
+  justify-content: space-around; }
+  .up .up_center .up_center_four .up_single {
+    position: relative; }
+    .up .up_center .up_center_four .up_single .selected {
+      width: 0.6rem;
+      height: 0.6rem;
+      position: absolute;
+      z-index: 9;
+      right: 0;
+      top: 0; }
+  .up .up_center .up_center_four .volume {
+    margin-bottom: 0.3rem;
+    width: 3.3rem;
+    height: 4.06rem; }
+    .up .up_center .up_center_four .volume .title {
+      width: 2.92rem; }
+
+.up .up_btn {
+  height: 1rem;
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border: 0.02rem solid #E1E7EF;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-justify-content: space-around;
+  -ms-flex-pack: distribute;
+  justify-content: space-around;
+  z-index: 999; }
+  .up .up_btn .up_btn_left {
+    background: #FFFFFF;
+    border: 0.02rem solid #007266;
+    -webkit-border-radius: 0.36rem;
+    border-radius: 0.36rem;
+    border-radius: 0.36rem;
+    width: 3rem;
+    height: 0.72rem; }
+    .up .up_btn .up_btn_left p {
+      font-family: PingFangSC-Regular;
+      font-size: 0.32rem;
+      color: #007266;
+      letter-spacing: 0.02rem;
+      text-align: center;
+      line-height: 0.72rem; }
+  .up .up_btn .up_btn_right {
+    background: #007266;
+    -webkit-border-radius: 0.36rem;
+    border-radius: 0.36rem;
+    border-radius: 0.36rem;
+    width: 3rem;
+    height: 0.72rem; }
+    .up .up_btn .up_btn_right p {
+      font-family: PingFangSC-Regular;
+      font-size: 0.32rem;
+      color: #FFFFFF;
+      letter-spacing: 0.02rem;
+      text-align: center;
+      line-height: 0.72rem; }
+
+.up_wind {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9991; }
+  .up_wind .up_wind_main {
+    width: 5.28rem;
+    height: 5.6rem;
+    background: #FFFFFF;
+    -webkit-border-radius: 0.08rem;
+    border-radius: 0.08rem;
+    border-radius: 0.08rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto; }
+    .up_wind .up_wind_main img {
+      width: 3rem;
+      display: block;
+      margin: 0 auto;
+      margin-top: 0.6rem;
+      margin-bottom: 0.4rem; }
+    .up_wind .up_wind_main .title {
+      font-family: PingFangSC-Regular;
+      font-size: 0.36rem;
+      color: #030303;
+      text-align: center;
+      margin-bottom: 0.3rem; }
+    .up_wind .up_wind_main .desc {
+      font-family: PingFangSC-Light;
+      font-size: 0.28rem;
+      color: #000000;
+      letter-spacing: 0.02rem;
+      text-align: center;
+      margin-bottom: 0.4rem; }
+    .up_wind .up_wind_main .up_wind_btn {
+      width: 3rem;
+      height: 0.64rem;
+      background: #007266;
+      -webkit-border-radius: 0.32rem;
+      border-radius: 0.32rem;
+      border-radius: 0.32rem;
+      margin: 0 auto; }
+      .up_wind .up_wind_main .up_wind_btn p {
+        font-family: PingFangSC-Regular;
+        font-size: 0.3rem;
+        color: #FFFFFF;
+        letter-spacing: 0;
+        text-align: center;
+        line-height: 0.64rem; }
+
+.block {
+  height: 1rem; }

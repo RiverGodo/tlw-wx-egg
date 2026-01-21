@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>订单详情</title>
+  <link rel="stylesheet" href="/css/total/download.css">
+  <% include ../component/_common_tongji.html %>
+  <% include ../component/common_meta.html %>
+</head>
+
+<body>
+  <div id="app"  class="pcStyle">
+    <div v-if="false" style="font-size:0.3rem;" id="show">您的浏览器版本太低请升级浏览器或者使用Chrome浏览器</div>
+    <div  v-cloak>
+      <div class="exam_top" v-if="show_subject">
+        <span v-for="(item,$index) in download_url" :class="{span_bottom:span_style[$index]}"  @click="topStyle($index,item.download_url)">{{item.subject_name}}</span>
+      </div>
+      <div class="exam_title"></div>
+      <div class="exam_link" id="exam_link">
+        <div class="exam_link_content" >{{link_url}}</div>
+      </div>
+      <div class="exam_copy" v-if="show_button">
+        <span class="copy" @click="phoneCopy('.copy')" data-clipboard-action="copy" data-clipboard-target="#exam_link">电脑端复制链接</span>
+        <span @click="computerCopy" >手机端直接下载</span>
+      </div>
+      <div class="exam_intro">
+          <hr/>
+          <span>使用说明</span>
+          <p>手机不允许直接打开网页，请您点击复制链接按钮复制下载试卷地址，打开浏览器在地址栏中粘贴访问，或在电脑浏览器打开网页直接下载。</p>
+      </div>
+    </div>
+  </div>
+  <% include ../component/common_js.html %>
+   <!-- 控制电脑还是手机的显示效果1 -->
+    <script src="/js/view-mode.js" ></script> 
+    <script src="https://sfile.tledu100.com/js/libs/clipboard.min.js"></script>
+    <!-- Initialize Swiper -->
+    <script>
+      var app = new Vue({
+        el: '#app',
+        data: {
+          link_url:'<%=download_url[0].download_url%>',
+          span_style:[true,false,false,false],
+          download_url:JSON.parse('<%- JSON.stringify(download_url)%>'),
+          show_subject:false,
+          show_button:true
+        },
+        mounted: function () {
+         if(!this.download_url[0].show){
+           this.show_subject=true
+         }
+        },
+        methods: {
+          topStyle:function(index,_download_url){
+            this.span_style=[false,false,false,false]
+            this.span_style[index]=true;
+            this.link_url = _download_url;
+          },
+          computerCopy:function(){
+            window.location.href=this.link_url
+          },
+          phoneCopy:function(_param){
+            var clipboard = new ClipboardJS(_param);
+            clipboard.on("success", function (e) {
+              alert('复制成功');
+              clipboard.destroy()
+            });
+            clipboard.on("error", function (e) {
+              clipboard.destroy()
+            })
+          }
+        }
+      })
+
+
+    </script>
+   
+</body>
+
+</html>

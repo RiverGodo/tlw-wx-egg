@@ -1,0 +1,33 @@
+<p class="line">填写个人信息：</p>
+<div class="infor">
+  <%if(exam_detail.show.showname){%>
+    <div>
+      <label for="name">姓名：</label>
+      <input type="text" v-model="signUpInfo.user_info.real_name" name="real_name" placeholder="请输入姓名">
+    </div>
+  <%}%>
+  <%if(exam_detail.show.showqq){%>
+  <div>
+    <label for="qq" >Q&nbsp;Q：</label>
+    <input type="tel" v-model="signUpInfo.user_info.qq" name="qq" placeholder="请输入QQ号">
+  </div>
+  <%}%>
+  <%if(exam_detail.show.showemail){%>
+  <div>
+    <label for="email">邮箱：</label>
+    <input type="text" v-model="signUpInfo.user_info.email" name="email" placeholder="请输入邮箱">
+  </div>
+  <%}%>
+  <%if(exam_detail.show.showphone){%>
+  <div>
+    <label for="phone" >手机：</label>
+    <input type="tel" v-model="signUpInfo.user_info.phone" name="phone" placeholder="请输入手机号">
+  </div>
+  <%}%>
+  <%if(exam_detail.show.show_wx_nickname){%>
+    <div>
+      <label for="wx_nickname" >微信昵称：</label>
+      <input type="text" v-model="signUpInfo.user_info.wx_nickname" name="wx_nickname" placeholder="请输入微信昵称">
+    </div>
+    <%}%>
+</div>

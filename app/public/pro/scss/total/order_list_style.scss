@@ -1,0 +1,107 @@
+#show {
+  display: none;
+}
+.list {
+  height: 2rem;
+  padding: 0.3rem 0;
+  position: relative;
+  font-size: 0.3rem;
+  padding-right: 0.3rem;
+  // border-bottom: 0.02rem solid #EEE;
+  .list_style {
+    display:block;
+    width:100%;
+    height:100%;
+    text-decoration: none;
+    color: #030303;
+    .title_top {
+      font-family: PingFangSC-Regular;
+      font-size: 0.3rem;
+      color: #1E1E1E;
+      line-height:  0.4rem;
+      word-break: break-all;
+    }
+    .title_desc{
+      font-family: PingFangSC-Regular;
+      font-size: 0.26rem;
+      color: #999999;
+      margin-top:0.2rem;
+      letter-spacing: 0;
+      line-height: 0.28rem;
+      overflow: hidden; text-overflow:ellipsis; white-space: nowrap;
+    }
+  }
+}
+.list img {
+  width: 2rem;
+  height: 2rem;
+  float: left;
+  margin-right: 0.3rem;
+  padding-left: 0.2rem;
+}
+.list .right {
+  width: 0.14rem;
+  height: 0.25rem;
+  position: absolute;
+  top: 1.16rem;
+  right: 0.2rem;
+  margin-right: 0;
+}
+// .price span {
+//   position: absolute;
+//   bottom:0px;
+//   left:2.6rem;
+// }
+
+.buy{
+  bottom:  -0.1rem;
+    position: absolute;
+    right:0;
+  float:right;
+  height:0.48rem;
+  width:1.2rem;
+  line-height: 0.48rem;
+  background: #FF5900;
+  border-radius: 0.2rem;
+  text-align: center;
+  font-family: PingFangSC-Regular;
+  font-size: 0.3rem;
+  color: #FFFFFF;
+  letter-spacing: 0;
+  margin-left:0.7rem;
+}
+.price{
+  position: absolute;
+  bottom:0px;
+  left:2.6rem;
+}
+.oprice{
+  float:left;
+  font-family: PingFangSC-Regular;
+  font-size: 0.36rem;
+  color: #FF5900;
+  letter-spacing: 0;
+}
+.origin_price{
+  float:left;
+  margin-left:0.3rem;
+  margin-top:0.1rem;
+  font-family: PingFangSC-Regular;
+  font-size: 0.24rem;
+  color: #999999;
+  letter-spacing: 0;
+  
+  span{
+    display:block;
+    float:left;
+    
+  }
+  .destruction{
+    width:0.6rem;
+    text-align: center;
+    height:0.34rem;
+    line-height: 0.68rem;
+    margin-top:-0.21rem;
+    border-bottom: 1px solid #999999
+  }
+};

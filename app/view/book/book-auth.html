@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <title>图书教育</title>
+  <% include ../component/common_meta.html %>
+  <link rel='stylesheet' href='/css/pages/book-auth.css' />
+</head>
+
+<body class="pcStyle">
+  <% if(book.bid==1780 && zt!='wl'){ %>
+  <!--解决bid的1780的物理和生物码相同-->
+  <div class="modal_backdrop">
+    <div class="modal_pop">
+      <span>请选择科目</span>
+      <div class="modal_button">
+        <button onclick="selectSubject('wl')">物理</button>
+        <button onclick="selectSubject('sw')">生物</button>
+      </div>
+
+    </div>
+  </div>
+  <%}else{%>
+  <div class="book-auth-page ">
+    <div class="content ">
+      <div class="yz" id="yz">
+        <div class="top-bar">
+        </div>
+        <div class="middle-bar">
+          <div class="book" id="book">
+            <div class="book-img">
+              <img src="<%= book.img_url %>" alt="图1"/>
+            </div>
+            <div class="book-info">
+              <div class="title">
+                <%= book.title %>
+              </div>
+              <div class="info">
+                <%= book.detail %>
+              </div>
+              <div class="tags">
+                <% if(book.years !="" && book.years !="-1版") { %>
+                <span class="tag year">
+                  <%= book.years %>
+                </span>
+                <% }%>
+                <% if(book.grade_name !="") { %>
+                <span class="tag grade">
+                  <%= book.grade_name %>
+                </span>
+                <% }%>
+                <% if(book.subject_name !="") { %>
+                <span class="tag subject">
+                  <%= book.subject_name %>
+                </span>
+                <% }%>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-bar">
+          <% if(has_verify_code == 0) { %>
+          <div class="btn-warp">
+            <% if(has_ex == 1) { %>
+            <button class="btn" onclick="showQrCode()">领取增值资料</button>
+            <% }else {%>
+            <button class="btn" onclick="showQrCode()">查看
+              <%= book_type_txt%></button>
+            <% }%>
+          </div>
+          <div style="display: none">
+            <% }else {%>
+            <div style="flex:1;display: flex;flex-direction: column;justify-content: center;">
+              <% }%>
+              <div class="input-warp">
+                <% if(has_verify_code == 2) { %>
+                <input name="code" type="text" class="code" placeholder="请输入兑换码">
+                <% }else {%>
+                <input name="code" type="text" class="code" placeholder="输防伪码享增值服务">
+                <% }%>
+                <button id="verify-btn" class="btn" onclick="verify()">
+                  <%= btn_txt%></button>
+              </div>
+              <div style="text-align:center;margin-top: 0.2rem;">
+                <a href="javascript:void(0);" onclick="showQrCode()">暂不
+                  <%= btn_txt%></a>
+              </div>
+            </div>
+          </div>
+          <% if (recommend_data.length!==0) {%>
+          <div class="recommend" id="recommend" onclick="clickRecommend('<%= recommend_data[0].commodity_link %>')">
+              <div class="book-item" style="box-shadow: 0 1px 10px 0 rgba(103,103,103,0.05)">
+                <!--课程列表  -->
+                <div class="book-info">
+                  <div class='class-item-info'>
+                    <div style='display:flex;align-items:center;' class='img-url'>
+                      <img src='<%= recommend_data[0].picture %>'></img>
+                    </div>
+                    <div class="name">
+                      <span class='name-title'><%=recommend_data[0].r_commodity_name%></span>
+                      <div class='show-price'>
+                        <div class='subject-price'>￥<%=recommend_data[0].price%>
+                          <img src="/img/timg.jpg" alt="">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <%}%>
+        </div>
+      </div>
+      <div class="qrcode-content" style="display:none">
+        <% if (recommend_data.length!==0) {%>
+        <div class="recommend recommend-qrcode" id="recommend" onclick="clickRecommend('<%= recommend_data[0].commodity_link %>')">
+            <div class="book-item" style="box-shadow: 0 1px 10px 0 rgba(103,103,103,0.05)">
+              <!--课程列表  -->
+              <div class="book-info">
+                <div class='class-item-info'>
+                  <div style='display:flex;align-items:center;' class='img-url'>
+                    <img src='<%= recommend_data[0].picture %>'></img>
+                  </div>
+                  <div class="name">
+                    <span class='name-title'><%=recommend_data[0].r_commodity_name%></span>
+                    <div class='subject-price'>￥<%=recommend_data[0].price%>
+                      <img src="/img/timg.jpg" alt="">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+        <%}%>
+        <% if (book.subject_name == '语文') {%>
+        <div class="qrcode_yw" id="qrcode-box">
+        <%} else {%>
+        <div class="qrcode" id="qrcode-box">
+        <%}%>
+          <div id="qrcode" class="qrcode-img" style="display:none">
+            <% if(book.grade_name && book.grade_name=="初中" && book.bid!='4771') { %>
+            <img src="/img/qcord.jpg" alt="" style="width:2.5rem;margin: 0 auto;">
+            <% }%>
+          </div>
+          <div id="qrcode1" class="qrcode-img">
+            <% if(book.grade_name && book.grade_name=="初中" && book.bid!='4771') { %>
+            <img src="/img/qcord.jpg" alt="" style="width:2.5rem;margin: 0 auto;">
+            <% }%>
+          </div>
+          <div class="qrcode-info" id="qrcode-info1">
+            长按二维码进入“图书教育小程序”领取增值资料
+            <% if(questionnaire_id > 0) { %>
+            并参与“有奖反馈”活动
+            <% }%>
+          </div>
+          <div class="qrcode-info" style="text-align:left;display:none" id="qrcode-info2">
+            长按二维码进入“图书教育小程序”查看更多信息。<br>
+            如想
+            <%= btn_txt%>并绑定
+            <%= book_type_txt%>，请提供一个新的
+            <%= btn_txt%>码。或
+            <br>
+            致电：010-51655511转231<br>
+            QQ：806187080
+          </div>
+        </div>
+        <% if (book.xdf_tag) {%>
+        <div class="qrocde_bot" id="qrocde_bot">
+          <img src="/img/xdf_tag_qrcode.jpg" alt="" id="qrocde-bot-img">
+          <p class="qrocde-bot-desc" id="qrocde-bot-desc">识别二维码关注公众号，即可免费领取超值大礼包，还可获得更多考试资讯和学习助力</p>
+        </div>
+        <% } else if (book.subject_name == '语文') {%>
+        <div class="qrocde_bot" id="qrocde_bot">
+          <img src="/img/ywqrcode.jpg" alt="" id="qrocde-bot-img">
+          <p class="qrocde-bot-desc" id="qrocde-bot-desc">长按识别关注微信公众号，回复“高分秘籍”获取语文专项增值礼包</p>
+        </div>
+        <%}%>
+      </div>
+      <div id="modal" style="display:none;">
+        <div class="modal-bg">
+        </div>
+        <div class="modal2" id="modal2">
+          <img src="/img/zbyz-bg.png" alt="" class="success-bg">
+          <img src="/img/zbyz-close.png" alt="" class="zbyz-close" onclick="handleCloseModal()">
+          <div class="get-coupon">获得<span>80</span>元优惠劵</div>
+          <div class="coupon-origin">已放入你的图书小程序账户</div>
+          <div class="discount-amount"><span>￥</span><span id="discount-amount">80</span></div>
+          <div class="coupon-title">经典物理300题</div>
+          <div class="limited-amount">满<span id="limited-amount">398</span>可用</div>
+          <div class="coupon-time">2019.01.16-2019.01.29</div>
+          <div class="get-coupon-btn" onclick="handleCloseModal()">知道了</div>
+        </div>
+        <div class="modal">
+          <div class="title">
+            该图书为正版
+          </div>
+          <div class="detail line1">
+            恭喜您，该验证码首次验证成功
+          </div>
+          <div class="detail line2">
+            增值资料已发送至您的微信账号
+          </div>
+          <div class="btn-bar">
+            <button style="display:none" class="ghost btn" onclick="showQrCodeFunc('block','none')">重新验证</button>
+            <button class="primary btn" id="is_judgement" onclick="showQrCode('<%=phone%>')">知道了</button>
+      </div>
+    </div>
+  </div>
+  <!-- 绑定手机号弹框 -->
+  <div class="phone_mode" style="display:none" id="phone_mode">
+    <div class="modal-bg">
+    </div>
+    <div class="modal phone_modal">
+      <div class="close" onclick="closePhone()">×</div>
+      <div class="phone_title">
+        绑定手机号
+      </div>
+      <div class="phone_detail">
+        为了正常的使用增值资料，请绑定手机号
+      </div>
+      <div class="phone_input">
+        <div>
+          <input type="text" id="phone" placeholder="输入手机号码"> <button class="vrify" onclick="getVrfity()">获取验证码</button>
+        </div>
+        <div>
+          <input type="text" id="verify_code" placeholder="输入6位验证码">
+        </div>
+      </div>
+      <div class="phone_btn_bar">
+        <button class="primary btn" id="save" disabled=ture onclick="typeIn('<%= token%>')" style="opacity:0.5">保存</button>
+      </div>
+    </div>
+  </div>
+  <!-- 弹框 -->
+  <div class="occlusion">
+    <div class="bomb">
+      <div class="text">
+      </div>
+      <button>知道了</button>
+    </div>
+  </div>
+
+
+  </div>
+  <%}%>
+    <!-- 控制电脑还是手机的显示效果 -->
+    <script src="/js/view-mode.js"></script>
+    <script src='https://sfile.tledu100.com/js/libs/axios.min.js'></script>
+    <script src='https://sfile.tledu100.com/js/libs/qrcode.min.js'></script>
+    <script src='https://sfile.tledu100.com/js/libs/moment.min.js'></script>
+    <script>
+      document.getElementsByTagName('body')[0].style.height = document.documentElement.clientHeight + "px";
+      /*
+      * anthor jiayin
+      * time 19.2.2
+      * 初始化，取到服务器端的参数
+      */
+      var btn_txt = "验证";
+      var url = '<%= qrcode_url%>';
+      var has_verify_code = '<%= has_verify_code%>' ? '<%= has_verify_code%>' : 0;
+      var token = '<%= token%>';
+      var is_verify = '<%= is_verify%>';
+      var book_type_txt = '<%= book_type_txt%>';
+      var book_id = '<%= book.bid%>';
+      var ip = '<%= ip%>'
+      var bookObj = '<%= book %>';
+      var recommend_data = '<%= recommend_data[0] %>'
+
+      
+      var modal = document.getElementById('modal');
+      var phone_mode = document.querySelector('#phone_mode');
+      var modal2 = document.querySelector('#modal2');
+      var book = document.querySelector('#book');
+      var qrcode_box = document.querySelector('#qrcode-box');
+      var qrcode_content = document.querySelectorAll('.qrcode-content')[0];
+      var yz = document.querySelector('#yz');
+      var recommend = document.querySelector('#recommend');
+      /*
+      * anthor jiayin
+      * time 19.2.2
+      * axios请求
+      */
+      var api = axios.create({
+        baseURL: 'https://api.tledu100.com/bookex',
+        withCredentials: true,
+        timeout: 5000
+      });
+      var api1 = axios.create({
+        baseURL: 'https://api.tledu100.com/exam_signup',
+        withCredentials: true,
+        timeout: 5000
+      });
+
+      if (has_verify_code == 2) {
+        btn_txt = "兑换";
+      }
+      if (is_verify == 1) {
+        var data = {};
+        data.title = "提示信息";
+        data.line1 = "您已经" + btn_txt + "过该" + book_type_txt;
+        data.line2 = "请进入小程序查看内容";
+        data.titleColorType = "1";
+        data.times = 1;
+        showModal(data);
+      }
+
+      /*
+      * anthor jiayin
+      * time 19.6.27
+      * 推荐课程点击跳转
+      */
+      function clickRecommend (value) {
+        window.location.href = value
+      }
+      /*
+      * anthor jiayin
+      * time 19.2.2
+      * 进入页面打开页面记录日志
+      */
+
+     
+      console.log(document.getElementById("qrcode"));
+      setLogFunc('open_page', 'book_auth')
+      <% if (!(book.grade_name && book.grade_name == "初中" && book.bid != '4771')) { %>
+        
+        var a = new QRCode(document.getElementById("qrcode"), {
+          text: url,
+          width: 300,
+          height: 300,
+        });
+        console.log(a);
+        
+          /*
+          * anthor jiayin
+          * time 19.3.15
+          * 解决不能长按识别的问题
+          */
+        function convertCanvasToImage(canvas) {
+          //新Image对象，可以理解为DOM
+          var image = new Image();
+          // canvas.toDataURL 返回的是一串Base64编码的URL，当然,浏览器自己肯定支持
+          // 指定格式 PNG
+          image.src = canvas.toDataURL("image/png");
+          console.log(image);
+          return image;
+        }
+        //获取网页中的canvas对象
+        var mycanvas1=document.getElementsByTagName('canvas')[0];
+        //将转换后的img标签插入到html中
+        var img=convertCanvasToImage(mycanvas1);
+
+        document.querySelector('#qrcode1').appendChild(img);
+      <% }%>
+      /*
+      * anthor jiayin
+      * time 19.2.2
+      * 如果bid=1780那么选择物理和生物
+      * 如果选择了生物跳转到生物页面
+      */
+      function selectSubject(_params) {
+        var url_search = location.search;
+        if (_params == "wl") {
+          window.location.href = "/q" + url_search + "&zt=wl"
+        } else {
+          var search_arr = url_search.substring(1).split("&");
+          var search_location = ""
+          for (var i = 0; i < search_arr.length; i++) {
+            if (search_arr[i].indexOf("bid") == -1) {
+              search_location += search_arr[i] + "&"
+            }
+          }
+          window.location.href = "/q?bid=1782&" + search_location.substr(0, search_location.length - 1)
+        }
+      }
+      /*
+      * anthor jiayin
+      * time 19.1.25
+      * 关掉弹框
+      */
+      function handleCloseModal() {
+        modal2.style.display = 'none'
+      }
+      /*
+      * anthor jiayin
+      * time 19.2.2
+      * 领取增值资料或者是点击弹框知道了的时候隐藏弹框显示带有二维码的页面
+      */
+      function showQrCode(_binding) {
+        if (_binding == "" && document.getElementById('is_judgement').innerHTML == "知道了") {
+          phone_mode.style.display = "inline";
+        }
+        showQrCodeFunc('none', 'block');
+      }
+      /*
+      * anthor jiayin
+      * time 19.1.25
+      * 把显示二维码的页面的代码提出来
+      * 在暂不验证的时候需要
+      * 在验证之后也应该先邮二维码的背景然后点击知道了也是二维码的背景
+      * 在重新验证的时候也使用相同方法，只是参数不一样
+      * f1为none的时候弹框不显示
+      * f1为block的时候是
+      */
+      function showQrCodeFunc(_f1, _f2) {       
+        modal.style.display = _f1;
+        book.style.display = _f1;
+        yz.style.display = _f1;
+        qrcode_content.style.display = _f2;
+        console.log(bookObj.subject_name)
+        <% if ( book.subject_name == "语文" && recommend_data.length==0) { %>
+          qrcode_box.style.top = '1.5rem'
+          document.querySelector('#qrocde_bot').style.bottom = '1.2rem'
+        <% }%>   
+        var bottom = document.getElementsByClassName('bottom-bar');
+        bottom[0].style.display = _f1;
+        if (_f1 == 'block') {
+          yz.style.display = 'flex';
+          document.getElementsByClassName('code')[0].value = _f1;
+          modal.style.display = _f2;
+        }
+      }
+      /*
+      * anthor jiayin
+      * time 19.2.2
+      * 验证是否验证，验证的时候loading
+      */
+      function setVerifyBtnDisabled(disabled) {
+        var btn = document.getElementById('verify-btn');
+        if (disabled) {
+          btn.innerText = btn_txt + "中...";
+          btn.style.background = "#f7cc86";
+          btn.style.fontSize = "0.28rem";
+          btn.disabled = true;
+        } else {
+          btn.innerText = btn_txt;
+          btn.style.background = "#F5A623";
+          btn.style.fontSize = "0.36rem";
+          btn.disabled = false;
+        }
+      }
+      function showModal(data) {
+        var title = modal.getElementsByClassName("title")[0];
+        title.innerText = data.title;
+        /*
+        * anthor jiayin
+        * time 19.1.25
+        * 如果验证二维码后有book_coupon并且book_coupon不是null弹出送优惠券的弹框
+        * 否则正常弹框
+        */
+        if (!!data.book_coupon && data.book_coupon.length != 0) {
+          modal.style.display = 'block';
+          modal2.style.display = 'block';
+          document.getElementsByClassName('get-coupon')[0].getElementsByTagName('span')[0].innerHTML = data.book_coupon[0].discount_amount;
+          document.getElementById('discount-amount').innerHTML = data.book_coupon[0].discount_amount;
+          document.getElementById('limited-amount').innerHTML = data.book_coupon[0].limited_amount;
+          document.getElementsByClassName('coupon-title')[0].innerHTML = data.book_coupon[0].coupon_name;
+          var start_time = moment(data.book_coupon[0].start_date).format("YYYY-MM-DD");
+          var end_time = moment(data.book_coupon[0].end_date).format("YYYY-MM-DD");
+          document.getElementsByClassName('coupon-time')[0].innerHTML = start_time + '-' + end_time;
+        } else {
+          modal2.style.display = 'none';
+        }      
+        if (data.titleColorType == "1") {
+          title.style.color = "#00A874";
+        } else {
+          <% if ( book.subject_name == "语文") { %>
+             document.querySelector('#qrocde-bot-desc').style.top = '12rem';
+            document.querySelector('#qrocde-bot-img').style.top = '8.8rem';
+          <% }%>    
+          document.getElementById("qrcode-info1").style.display = "none";
+          document.getElementById("qrcode-info2").style.display = "";
+          title.style.color = "#D0021B";
+        }
+        modal.getElementsByClassName("detail")[0].innerText = data.line1;
+        modal.getElementsByClassName("detail")[1].innerText = data.line2;
+        var ghost = modal.getElementsByClassName("ghost")[0];
+        var primary = modal.getElementsByClassName("primary")[0];
+        if (data.times > 10) {
+          ghost.style.display = "";
+          primary.innerText = "立即反馈";
+        } else {
+          ghost.style.display = "none";
+          primary.innerText = "知道了";
+        }
+        modal.style.display = "";
+      }
+      function textObj(textStr) {
+        var occlusion = document.querySelector('.occlusion');
+        var text = occlusion.querySelector('.text');
+        occlusion.style.display = "block";
+        text.innerHTML = textStr;
+        occlusion.getElementsByTagName('button')[0].onclick = function () {
+          occlusion.style.display = "none";
+        };
+      }
+      /*
+      * anthor jiayin
+      * time 19.2.2
+      * 点击兑换，验证兑换码
+      */
+      function verify(_binding) {
+        var inputData = document.getElementsByClassName('code');
+        var code = inputData[0].value.trim();
+        code = code.split(" ").join("");
+        if (code.length == 0) {
+          if (has_verify_code == 2) {
+            textObj('请输入兑换码!');
+          } else {
+            textObj('请输入防伪码!');
+          }
+          return;
+        }
+        if (code.length != 10) {
+          if (has_verify_code == 2) {
+            textObj('请输入正确的兑换码!');
+          } else {
+            textObj('请输入正确的防伪码!');
+          }
+          return;
+        }
+        setVerifyBtnDisabled(true);
+        var params = {};
+        params.code = code.toUpperCase();
+        params.book_id = book_id;
+        params.token = token;
+        params.ip = ip;
+        var api_host = '';
+        //正版验证
+        if (has_verify_code == 1) {
+          api_host = 'api/v1.0/book_verify/bookVerifyByScanQR'
+        } else if (has_verify_code == 2) {
+          api_host = 'api/v1.0/book_verify/getExByCode'
+        }
+        api.post(api_host, params)
+          .then(function (response) {
+           
+            setVerifyBtnDisabled(false);
+            var rs_data = response.data;
+            var data = {};
+            if (rs_data.res_code == 1) {
+            
+              if (has_verify_code == 2) {
+                data.line1 = rs_data.msg;
+                data.line2 = "";
+                data.title = "该图书为正版";
+                data.titleColorType = "1";
+                data.times = 1;
+                if (_binding == "") {
+                  phone_mode.style.display = "inline";
+                }
+              } else if (has_verify_code == 1) {
+                setLogFunc('function_web', 'zbyz_success')
+               
+                data.times = rs_data.msg.hits;
+                if (data.times == 0) {
+                  data.title = "该图书为正版";
+                  data.titleColorType = "1";
+                  data.line1 = "防伪码首次验证成功";
+                  data.line2 = "100点学分已充至您的账号";
+                }  else if (data.times >  10){
+                  data.title = "该图书疑似盗版";
+                  data.titleColorType = "2";
+                  data.line1 = "该防伪码已验证" + data.times + "次";
+                  data.line2 = "请确认是否本人操作";
+                } else if (data.times <= 10) {                  
+                  data.title = "该图书为正版";
+                  data.titleColorType = "1";
+                  data.line1 = "该图书为正版且已被认证";
+                  data.line2 = ""
+                  // rs_data.msg.last_use_time == '' ? '' : "上次验证时间：" + moment(rs_data.msg.last_use_time).format("YYYY-MM-DD HH:mm:ss");
+                  data.book_coupon = rs_data.msg.book_coupon ? rs_data.msg.book_coupon : '';    // 是否有优惠券
+                }
+              }
+            } else {
+              setLogFunc('function_web', 'zbyz_fail')
+              //验证失败
+              data.times = 0;
+              data.title = "图书验证失败";
+              data.titleColorType = "2";
+              data.line1 = "很遗憾，您的图书疑似盗版";
+              data.line2 = "请检查图书防伪码是否正确";
+            }
+            showQrCodeFunc('none', 'block');
+            showModal(data);
+          })
+          .catch(function (error) {
+            console.log(error)
+            alert("验证超时！");
+            setVerifyBtnDisabled(false);
+          });
+      }
+      function goHappyBuy(eid, sid) {
+        location.href = "tlmall/detail?exam_id=" + eid + "&sale_id=" + sid + "&o=qrcode";
+      }
+      //关闭绑定手机号
+      function closePhone() {
+        phone_mode.style.display = "none";
+      }
+      //发送验证码
+      function getVrfity() {
+        var seconds = 59;
+        var user_phone = document.getElementById("phone").value;
+        var vrify_button = document.getElementsByClassName("vrify")[0];
+        var button_save = document.getElementById("save");
+        //验证
+        if (user_phone == '') {
+          alert('手机号不能为空');
+          return false;
+        }
+        var phoneReg = /^[1][3,4,5,6,7,8,9][0-9]{9}$/;
+        if (!phoneReg.test(user_phone)) {
+          alert('请输入正确的手机格式');
+          return false;
+        }
+        //倒计时判断
+        vrify_button.disabled = true;
+        vrify_button.innerHTML = "59s";
+        var timer = setInterval(function () {
+          seconds--;
+          vrify_button.innerHTML = seconds + "s";
+          if (seconds == 0) {
+            clearInterval(timer);
+            seconds = 59;
+            vrify_button.innerHTML = "重新获取";
+            vrify_button.disabled = false;
+          }
+        }, 1000);
+        api.post('/api/v1.0/user/sendSmsCode', {
+          phone: user_phone,
+        }).then(function (res) {
+          if (res.data.res_code == 1) {
+            button_save.style.opacity = 1;
+            button_save.disabled = false;
+          }
+          if (res.data.res_code != 1) {
+            alert('发送失败，请稍后重试！');
+            clearInterval(timer);
+            seconds = 59;
+            vrify_button.innerHTML = "获取验证码";
+            vrify_button.disabled = false;
+          }
+        }).catch(function (error) {
+          setLog('/api/v2/user/sendSmsCode:catch', JSON.stringify({
+            phone: user_phone,
+          }), JSON.stringify(error));
+          vm.smsSending = false;
+        });
+      }
+      //绑定手机号
+      function typeIn(_token) {
+        var user_phone = document.getElementById("phone").value;
+        var verify_code = document.getElementById("verify_code").value;
+        var button_save = document.getElementById("save");
+        //验证
+        if (user_phone == '') {
+          alert('手机号不能为空');
+          return false;
+        }
+        var phoneReg = /^[1][3,4,5,6,7,8,9][0-9]{9}$/;
+        if (!phoneReg.test(user_phone)) {
+          alert('请输入正确的手机格式');
+          return false;
+        }
+        if (verify_code.length != 6) {
+          alert('请填写6位验证码！');
+          return false;
+        }
+        button_save.disabled = true;
+        api1.post('/api/user/bindPhoneByScan', {
+          phone: user_phone,
+          sms_code: verify_code,
+          token: _token
+        }).then(function (res) {
+          if (res.data.res_code == 1) {
+            alert("绑定成功");
+            phone_mode.style.display = "none";
+            button_save.disabled = true;
+          } else {
+            alert("短信验证码错误");
+            button_save.disabled = false;
+          }
+        }).catch(function (err) {
+          alert('登录超时，请刷新页面重试！');
+          setLog('/api/v2/user/login:catch', JSON.stringify({
+            phone: user_phone,
+            sms_code: verify_code,
+            token: _token
+          }), JSON.stringify(err));
+          button_save.disabled = false;
+        });
+      }
+
+      function setLogFunc(_event_name, _event_value) {
+        axios.post('https://api.tledu100.com/exam_signup/api/v2/log/setLog', {
+          token: token,
+          event_name: _event_name,
+          event_value: _event_value,
+          event_args: 'book_id=' + book_id
+        }).then(function (res) {
+          if (res.data.res_code === 1) {
+          } else if (res.data.res_code < -900) {
+            axios.get("/clear_token").then(function (_res) {
+              if (_res.data.res_code == 1) {
+                // window.location.reload();
+              }
+            });
+          }
+        });
+      }
+    </script>
+</body>
+
+</html>

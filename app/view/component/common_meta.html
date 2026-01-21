@@ -1,0 +1,32 @@
+<meta charset="UTF-8">
+<meta content="telephone=no" name="format-detection" />
+<meta itemprop="name" content="图书教育" />
+<meta itemprop="image" content="/img/ygshare.jp" />
+<meta name="description" itemprop="description" content="图书教育" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="/css/reset.css">
+<link rel="stylesheet" href="/css/normalize.css">
+<style>
+  [v-cloak] {
+    display: none;
+  }
+
+  #show {
+    display: none;
+  }
+  .setbody{
+	  padding:0 9.3rem
+  }
+</style>
+<script>     
+  window.onload = function () {
+    var compa = document.querySelector('#show');
+    if (compa) {
+      compa.style.display = 'block';
+    }
+  }
+  var scale = 1 / devicePixelRatio;
+  document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=device-width, initial-scale=' + scale + ', maximum-scale=' + scale + ', minimum-scale=' + scale + ', user-scalable=no');
+  document.documentElement.style.fontSize = document.documentElement.clientWidth / 7.5 + 'px';
+  console.log(document.documentElement.style.fontSize)
+</script>

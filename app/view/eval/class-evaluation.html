@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>班课课后评价</title>
+    <link rel="stylesheet" href="/css/evaluate/class_evaluation.css">
+</head>
+<body>
+    <div class="content">
+            <div class="title">
+                <img src="/img/evaluation/classtitle.png" alt="">
+            </div>
+            <div class="clear"></div>
+            <div class="avatar">
+                <img src="/img/evaluation/classavatar.png" alt="">
+            </div>
+            <div class="clear"></div>
+            <div class="name">
+               
+            </div>
+            <div class="clear"></div>
+            <div class="center">
+                <div class="address">
+                    &nbsp;&nbsp;&nbsp;上课地点:<%= institution_name%><%= classroom_name%>
+                </div>
+                <div class="line"></div>
+                <div class="lesson">
+                    课程名称:<%= curriculum_name%>
+                </div>
+                <div class="linet"></div>
+                <div>
+                    <div class="time">上课时间:<%= day%> <%= stime%>-<%= etime%></div>
+                    <div class="teacher">授课教师:<%= teacher_name%></div>
+                </div>
+            </div>
+            <div class="clear"></div>
+            <div class="evaluate">
+                <p>作业检查</p>
+                <div class="eval_div"><%= homework_check%>
+                </div>
+                <p>授课内容</p>
+                <div class="eval_div"><%= lesson_content%>
+                </div>
+                <p>课堂表现及存在问题</p>
+                <div class="for_pro">
+                        <% for (var i in evaluation_list) {%>
+                            <div class="pro eval_div">
+                                <div class="pro_img">
+                                        <img src="/img/evaluation/boy.png" alt="">
+                                        <span><%= evaluation_list[i].customer_name%></span>
+                                </div>
+                                
+                                <p class="for_pro_p">&nbsp;&nbsp;<%= evaluation_list[i].evaluate%></p>
+                            </div>
+                            <% }%>
+                </div>
+                
+                <p>课后作业</p>
+                <div cols="48" rows="10"> <%= homework%>
+                </div>
+                <p>作业要求</p>
+                <div cols="48" rows="10"> <%= homework_conditions%>
+                </div>
+                <p>家长配合</p>
+                <div cols="48" rows="10"> <%= parent_help%>
+                </div>
+                <p>备注</p>
+                <div cols="48" rows="10"> <%= after_lesson_more%>
+                </div>
+            </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel='stylesheet' href='/css/increment/topicsheet.css' />
+    <link rel="stylesheet" href="https://jhyl-static-file.oss-cn-hangzhou.aliyuncs.com/mtta_web_test/js/swiper.min.css">
+    <link rel="stylesheet" href="/css/vue_component.css">
+    <title>图书押题卷系统</title>
+    <script src="../../../../tl_user_service/config/config.default.js"></script>
+    <script src="../../controller/home.js"></script>
+    <style type="text/css">
+        .product_item .content{background: #F1F9F7 !important;border: 1px solid #DAEEEA !important;}
+        .product_item .content .pro_title .big_title {margin: 0 0 0.1rem;line-height: 1.6;text-indent:-0.1rem;}
+        .topic_from .tops_title{line-height:1.6;}
+        .topic_imgbox{width: 2.18rem;height: 2.18rem;
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            -webkit-justify-content: center;
+            justify-content: center;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            -webkit-align-items: center;
+            align-items: center;
+            flex:0 0 auto;
+            margin:0 0.2rem;
+        }
+        .topic_imgbox img{max-width:100%;height:auto !important;margin:0 !important;}
+        .intro i{font-style:normal;padding-right:0.2rem;}
+        .intro i:last-child{padding-right:0;}
+    </style>
+    <% include ../component/common_meta.html %>
+</head>
+
+<body>
+    <div id="app"  v-cloak>
+        <tips-modal :is-show="this.paysuccess" ref="references"  :page-type="pagetype" ></tips-modal>
+        <% include ../component/common_loading.html %>
+
+
+        <div style="background:url(/img/increment/authheader.png) no-repeat; background-size: 100%;"
+            class="topic_issheet_top">
+            <div class="topic_issheet_top_left">
+                <img src="<%=avatar%>" alt="">
+                <p><%=name%></p>
+            </div>
+        </div>
+        <div class="topic_issheet">
+            <div class="topic_from">
+                <div class="topic_imgbox">
+                <% if(versionid ==8 ){ %>
+                <img class="card_header_img" src="/img/increment/edition/activetsetpaper_8.png" alt="">
+                <% }else if(versionid == 9  ){ %>
+                <img class="card_header_img" src="/img/increment/edition/activetsetpaper_9.png" alt="">
+                <% }else if(versionid == 10  ){ %>
+                <img class="card_header_img" src="/img/increment/edition/activetsetpaper_10.png" alt="">
+                <% }else if(versionid == 11  ){ %>
+                <img class="card_header_img" src="/img/increment/edition/activetsetpaper_11.png" alt="">
+                <% }else if(versionid == 12  ){ %>
+                <img class="card_header_img" src="/img/increment/edition/activetsetpaper_12.png" alt="">
+                <% }else if(versionid == 28  ){ %>
+                <img class="card_header_img" src="/img/increment/edition/activetsetpaper_28.png" alt="">
+                <% }else if(versionid == 29  ){ %>
+                <img class="card_header_img" src="/img/increment/edition/activetsetpaper_29.png" alt="">
+                <% }else if(versionid >= 13 || versionid <= 22  ){ %>
+                <img class="card_header_img" src="/img/increment/edition/activetsetpaper_13_22.png" alt="">
+                <% }else if(versionid >= 23 || versionid <= 27  ){ %>
+                <img class="card_header_img" src="/img/increment/edition/activetsetpaper_13_22.png" alt="">
+                <% }else { %>
+                <img class="card_header_img" src="/img/increment/edition/activetsetpaper.png" alt="">
+                <% } %>
+                </div>
+                <div class="topic_from_right">
+                    <p class="tops_title"><%=typedata.versionOrder.data.version_list[0].name %></p>
+                </div>
+            </div>
+            <div class="myget">
+                <div class="application"><span class="icon_left"></span>包含以下内容<span  class="icon_right"></span></div>
+                <div class="myget_main">
+                    <product-item :product-item="activedata.prduct<%=versionid%>"></product-item>
+                </div>
+                <div class="to_upgrade">
+
+                </div>
+            </div>
+            <% if(active.length == 0 ){ %>
+            <div class="tabbar">
+                <div class="tabbar_first">
+                    <div onclick="handleConsultation(2)" class="right">
+                        <img src="/img/increment/linetell.png" alt="">
+                        <p>在线咨询</p>
+                    </div>
+                    <div onclick="" class="left">
+                        <a href="https://shop43229803.m.youzan.com/v2/feature/q4HOvryOeH?st=1&sf=wx_sm&is_share=1&share_cmpt=native_wechat&from_uuid=793edbba-ea8d-2e5f-fbdb-9516cd29563f&redirect_count=1">
+                            <p>去购买</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <% }else{ %>
+            <div class="tabbar">
+                <div class="tabbar_first">
+                    <div onclick="handleConsultation(2)" class="right">
+                        <img src="/img/increment/linetell.png" alt="">
+                        <p>在线咨询</p>
+                    </div>
+                    <div onclick="handleExchange()" class="left">
+                        <p>兑换押题卷</p>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="block"></div>
+        <% if(typedata.versionOrder.data.version_list[0].type == 3){ %>
+        <div onclick="handleReservation()" class="suspension">
+            <img src="/img/increment/floatwindow.png" alt="">
+        </div>
+        <% } %>
+
+    </div>
+
+</body>
+
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src="https://jhyl-static-file.oss-cn-hangzhou.aliyuncs.com/mtta_web_test/js/swiper.min.js"> </script>
+<script src="https://jic.talkingdata.com/app/h5/v1?appid=BB76658DE86D4C6FAC53D5AB1AD6E616&vc=1.0"></script>
+<% include ../component/component/vo-intro-item.html %>
+<% include ../component/component/swiper-vo-item.html %>
+<% include ../component/component/product-item.html %>
+<% include ../component/component/product-intro-item.html %>
+<% include ../component/component/orthogon-tag.html %>
+<% include ../component/component/tips-modal.html %>
+<% include ../component/component/popup.html %>
+
+<script src="/js/number.js"></script>
+<!--vue 主题内容展示-->
+<script>
+    let active_id = 0
+    var app = new Vue({
+        el: '#app',
+        data: {
+            paysuccess:false,
+            ceshi: 123,
+            vid:parseInt('<%=cardtype%>'),
+            pagetype:2,
+            shownumber:4,
+            showswiper:true,
+            activeBack:{//背景颜色
+                back2:"#F1F9F7",
+                border2:"#DAEEEA",
+                back3:"#FFFAEB",
+                border3:"#F8ECC5",
+                back4:"#E6F8FF",
+                border4:"#CBEAF7",
+                back5:"#F8F6FF",
+                border5:"#E2DEEF"
+            },
+            swipername1:{
+                name2:"高级版",
+                name3:"超级版",
+                name4:"全能版",
+                name5:"决胜版"
+            },
+            swipername:[
+                "","",
+                "高级版",
+                "超级版",
+                "全能版",
+                "决胜版","",
+                "乐知测试",
+                "2021高考命题预测与题 · 易错点押题卷 全国卷版",
+                "2021高考命题预测与题 · 易错点押题卷 新高考版",
+                "2021高考命题预测与题 · 临考押题卷 全国卷版",
+                "2021高考命题预测与题 · 临考押题卷 浙江专版",
+                "2021高考命题预测与题 · 临考押题卷 新高考版",
+                "教辅教培中间态押题密盒 全国卷版698",
+                "教辅教培中间态押题密盒 全国卷版998",
+                "教辅教培中间态押题密盒 全国卷版1298",
+                "教辅教培中间态押题密盒 全国卷版1598",
+                "教辅教培中间态押题密盒 全国卷版1898",
+                "教辅教培中间态押题密盒 新高考版698",
+                "教辅教培中间态押题密盒 新高考版998",
+                "教辅教培中间态押题密盒 新高考版1298",
+                "教辅教培中间态押题密盒 新高考版1598",
+                "教辅教培中间态押题密盒 新高考版1898",
+                "教辅教培中间态押题密盒 河北专版698",
+                "教辅教培中间态押题密盒 河北专版998",
+                "教辅教培中间态押题密盒 河北专版1298",
+                "教辅教培中间态押题密盒 河北专版1598",
+                "教辅教培中间态押题密盒 河北专版1898",
+                "教辅教培中间态二轮重难点130分解决方案180企鹅辅导",
+                "教辅教培中间态二轮重难点130分解决方案180新东方",
+                "强基培优产品"
+            ],
+            productData: {
+                prduct1: [
+                    {
+                        type: 1, //1实物 2线上 3电子
+                        title: "押题卷（A/B卷）8套",
+                        info: "每科2套，共8套，高度贴合高考卷，100%原创，A卷B卷互相补充"
+                    },
+                    {
+                        type: 1,
+                        title: "标准答题卡",
+                        info: "8张，标准双色印刷，仿真演练手不生"
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册",
+                        info: "文科/理科，逐题详解，深度剖析，规范答题，明确评分标准"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题解题方法手册",
+                        info: "文科/理科，解密高考命题规律，揭示答题套路方法"
+                    },
+                    {
+                        type: 1,
+                        title: "高考阅卷评分标准及解密攻略",
+                        info: "解读高考评分标准，针对性考场得分攻略"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题逻辑与图-知识图谱",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-重难点手册",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-易错点手册",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "个性化诊断报告",
+                        info: "在线测评，个性诊断，检查知识漏洞"
+                    },
+                    {
+                        type: 2,
+                        title: "临考押题分析课",
+                        info: "语文、数学、英语，串讲押题卷、命题逻辑、高度分析重难点、解密出题陷阱"
+                    },
+                    {
+                        type: 3,
+                        title: "图书会员Plus",
+                        info: "会员每月专属50元优惠券，免费会员专属内容，定期领取高考资料包"
+                    }
+                ],
+                prduct2: [
+                    {
+                        type: 1,
+                        title: "临考急救单词卡",
+                        info: "甄选500-700个高频重难点课标词，方便携带，考前多背5~10分"
+                    },
+                    {
+                        type: 1,
+                        title: "临考15天必背4页纸",
+                        info: "将高中3年的学科考点浓缩在4页纸上，临考梳理知识点，攻克主要考点"
+                    },
+                    {
+                        type: 3,
+                        title: "命题人密卷提取卡",
+                        info: "每科1套，共4套，考前10天，综合市场上押题卷内容，进行临考“反押题”，特别结合新热点及新素材命制形成密卷"
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前必背范文",
+                        info: "高分作文范例，借鉴得分亮点，规避失分原因，让你的作文高分出道！"
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前必背范文",
+                        info: "精选常考话题作文范文，借鉴金句、精彩用词，明确考生得分点"
+                    },
+                    {
+                        type: 2,
+                        title: "在线答疑辅导",
+                        info: "语文、数学、英语，针对押题卷进行考生答疑辅导，让考生真正“吃透”每一道题"
+                    },
+                    {
+                        type: 2,
+                        title: "在线特训营",
+                        info: "语文、数学、英语，每科7天在线特训，高考重点专项题型集中练，高效进行能力提升"
+                    },
+                    {
+                        type: 3,
+                        title: "志愿填报家长预习卡",
+                        info: "为高考志愿填报提供智能化服务，推荐给学生更适合填报的院校、专业"
+                    },
+                    {
+                        type: 1,
+                        title: "状元福卡",
+                        info: "精美状元福卡，寓意考生考试顺利、金榜题名"
+                    }
+                ],
+                prduct3: [
+                    {
+                        type: 2,
+                        title: "英语作文批改权益5次",
+                        info: "图书资深合作教师，对考生英语作文进行精心批改"
+                    },
+                    {
+                        type: 2,
+                        title: "语文作文批改权益5次",
+                        info: "图书资深合作教师，对考生语文作文进行精心批改"
+                    }
+                ],
+                prduct4: [
+                    {
+                        type: 1,
+                        title: "临考押题重难点卷（A/B卷）",
+                        info: "每科2套，共12套，总结学生答题中易失分点、重难点，包含高考命题重难点手册"
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题易错点卷（A/B卷）",
+                        info: "每科2套，共12套，提取易错点知识形成细目表，包含高考命题易错点手册"
+                    },
+                    {
+                        type: 2,
+                        title: "考前抢分课",
+                        info: "三主科名师授课，讲解考前要抓的考点重点、题型解题策略"
+                    }
+                ],
+                prduct7: [
+                    {
+                        type: 1,
+                        title: "临考押题重难点卷（A/B卷）2",
+                        info: "每科2套，共12套，总结学生答题中易失分点、重难点，包含高考命题重难点手册"
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题易错点卷（A/B卷）",
+                        info: "每科2套，共12套，提取易错点知识形成细目表，包含高考命题易错点手册"
+                    },
+                    {
+                        type: 2,
+                        title: "考前抢分课",
+                        info: "三主科名师授课，讲解考前要抓的考点重点、题型解题策略"
+                    }
+                ],
+                prduct10: [ //2021高考命题预测与题 · 临考押题卷 全国卷版
+                    {
+                        type: 1,
+                        title: "《高考命题预测与题·临考押题卷(新高考版)》兑换卡",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷(新高考版)(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡(6张)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "“决胜新高考·名校交流”4月线上联考(1次)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "电子版个性化诊断报告(1次)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "图书38套会员卡(有效期6个月)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷专家课(3科)",
+                        info: ""
+                    }
+                    ,
+                    {
+                        type: 1,
+                        title: "电子版志愿填报家长预习卡(1张)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考15天熟背4页纸(6科)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "语文考前背范文(10篇)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "英语考前背范文(10篇)",
+                        info: ""
+                    }
+                ],
+                prduct12: [ //2021高考命题预测与题 · 临考押题卷 新高考版
+                    {
+                        type: 1,
+                        title: "《高考命题预测与题·临考押题卷(新高考版)》兑换卡",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷(新高考版)(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡(6张)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析(1册)",
+                        info: ""
+                    },{
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "“决胜新高考·名校交流”4月线上联考(1次)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "电子版个性化诊断报告(1次)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "图书38套会员卡(有效期6个月)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷专家课(3科)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "电子版志愿填报家长预习卡(1张)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考15天熟背4页纸(6科)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "语文考前背范文(10篇)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "英语考前背范文(10篇)",
+                        info: ""
+                    }
+
+                ]
+            },
+            swiperbg:[
+                "linear-gradient(170deg, #39CCC3 0%, #0B887B 100%)",
+                "linear-gradient(173deg, #FFCF68 0%, #E1755A 100%)",
+                "linear-gradient(173deg, #8EE0F2 0%, #2B8AAF 100%)",
+                "linear-gradient(173deg, #8DA3D8 0%, #5C699D 100%)"
+            ],
+            swipertitle:[
+                "选择高级版",
+                "选择超级版",
+                "选择全能版",
+                "选择决胜版"
+            ],
+            swipertitle2:[
+                "已选高级版",
+                "已选超级版",
+                "已选全能版",
+                "已选决胜版"
+            ],
+            product_intro:[
+                {
+                    bg_src:"/img/volume/home/intro_red.png",
+                    state:1,
+                    bg_title:"图书38套联合教学考试杂志社原创A、B两套押题卷",
+                    tab_color:"linear-gradient(0deg, #F0586C 0%, #D60506 100%)",
+                    product_item:[
+                        "以2020年《考试大纲》《考试说明》为依据",
+                        "以“超级全能生”联考大数据为依托",
+                        "300位高考命题研究专家及高三教师",
+                        "历经17个环节、200+小时在线教研、89天打磨而成",
+                        "A卷B卷互相映衬补充，押题双保险"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/1.png",
+                        height:"2.49rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_yellow.png",
+                    state:2,
+                    bg_title:"标准答题卡 答题、涂卡提前练",
+                    tab_color:"linear-gradient(0deg, #EFBA18 1%, #E59700 99%);",
+                    product_item:[
+                        "完全依照高考真题答题卡标准制作",
+                        "双色印刷，考前仿真演练",
+                        "提前避免因涂卡错误而丢分"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/2.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_suntan.png",
+                    state:1,
+                    bg_title:"答案全能解析手册 思路清晰、答题规范",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "帮助考生掌握解题思路，进行规范答题",
+                        "明了评分标准的答案详解",
+                        "通过命题、审题、解析三方人员的不同视角，为学生从不同角度解题提供新思路"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/3.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_green.png",
+                    state:1,
+                    bg_title:"高考命题解题方法手册 敲黑板、划重点",
+                    tab_color:" linear-gradient(0deg, #2F6A63 3%, #003D35 97%)",
+                    product_item:[
+                        "押题卷命题及审题老师联合《教学考试》杂志作者",
+                        "总结各科疑难知识，典型方法、解题技巧",
+                        "帮助考生在考前记忆重点、练习解题方法技巧"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/4.png",
+                        height:"2.49rem"
+                    }
+
+                },
+
+                {
+                    bg_src:"/img/volume/home/intro_red.png",
+                    state:2,
+                    bg_title:"高考阅卷评分标准及解题攻略",
+                    tab_color:"linear-gradient(0deg, #F0586C 0%, #D60506 100%)",
+                    product_item:[
+                        "特聘教学经验丰富的学科教师",
+                        "对试卷进行全方位分析",
+                        "解读试卷评分标准",
+                        "指点考前试卷答题技巧"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/5.png",
+                        height:"2.83rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_suntan.png",
+                    state:1,
+                    bg_title:"个性化诊断报告 检查知识漏洞",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "选择“录答案”，将所做答案录入系统，系统才能给出成绩和诊断哦。",
+                        "选择“看解析”，可以看试题的详细解析，还可将错题加入错题本呢。",
+                        "选择“看诊断”，里面有针对本套试卷答题情况的详细诊断和排名哦。",
+                        "针对不足查漏补缺，请看“错题本”",
+                        "分析能力差距，总结知识漏洞",
+                        "考前“临阵磨枪”，助力提分"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/6.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_yellow.png",
+                    state:1,
+                    bg_title:"临考押题分析课 换个角度看问题",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "经验丰富的学科教师对试卷进行精细解析",
+                        "解读试卷命题逻辑、集中分析重难点",
+                        "解密出题陷阱、预测高考趋势",
+                        "帮助考生提高应试能力"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/7.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_green.png",
+                    state:1,
+                    bg_title:"命题人密卷",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "临考综合分析市面已有押题卷内容",
+                        "针对高考命题组“反押题”过程",
+                        "高考前10天推送",
+                        "进行补充出题，更权威、更科学"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/8.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_red.png",
+                    state:1,
+                    bg_title:"临考押题重难点卷（A/B卷）",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "分析近五年高考真题命题规律",
+                        "总结学生答题中易失分点、重难点",
+                        "提取重难点知识作为前期命制试卷的细目表",
+                        "帮助学生临考冲刺，预测押题"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/9.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_yellow.png",
+                    state:2,
+                    bg_title:"临考押题易错点卷（A/B卷）",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "分析近五年高考真题命题规律",
+                        "总结学生答题中知识掌握情况",
+                        "提取易错点知识形成细目表",
+                        "命制试卷帮助学生临考冲刺，预测押题"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/10.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_suntan.png",
+                    state:1,
+                    bg_title:"临考急救单词卡",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "甄选高频重难点课标词",
+                        "卡片印刷，方便携带",
+                        "考前再次巩固重点单词"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/11.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_green.png",
+                    state:1,
+                    bg_title:"临考15天熟背4页纸",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "梳理高三各学科重要核心知识点",
+                        "将高中三年的学科考点以“大细目”分类",
+                        "每个大细目下附带具体知识",
+                        "临考梳理知识点，攻克主要考点"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/12.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_red.png",
+                    state:1,
+                    bg_title:"临考押题重难点卷（A/B卷）",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "语文、数学、英语",
+                        "每科7天考前特训营",
+                        "高考重点专项题型集中练",
+                        "高效进行能力提升"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/13.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_yellow.png",
+                    state:1,
+                    bg_title:"在线答疑辅导",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "3主科针对临考押题卷",
+                        "进行考生针对性答疑辅导",
+                        "让考生真正“吃透”每一道题"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/14.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_suntan.png",
+                    state:1,
+                    bg_title:"语文/英语考前背范文",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "高分作文范例",
+                        "借鉴得分亮点",
+                        "借鉴金句、精彩用词",
+                        "明确考生得分点"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/15.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_green.png",
+                    state:1,
+                    bg_title:"作文批改权益 语文、英语各5次",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "图书资深合作教师",
+                        "对考生作文进行精心批改",
+                        "助力作文更上一层楼"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/16.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_red.png",
+                    state:1,
+                    bg_title:"考前抢分课",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "3主科进行名师授课",
+                        "讲解考前要抓的考点重点、题型解题策略",
+                        "汲取课程精华",
+                        "在不该丢分的地方1分不丢"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/17.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_yellow.png",
+                    state:1,
+                    bg_title:"图书会员Plus",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "会员每月专属50元优惠券",
+                        "购书及其他产品可立即抵扣",
+                        "免费浏览会员专属内容",
+                        "定期领取高考资料包"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/18.png",
+                        height:"1.8rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_suntan.png",
+                    state:1,
+                    bg_title:"状元福卡",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "精美状元福卡",
+                        "随身携带",
+                        "寓意考生考试顺利、金榜题名"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/19.png",
+                        height:"2.75rem"
+                    }
+
+                },
+                {
+                    bg_src:"/img/volume/home/intro_green.png",
+                    state:1,
+                    bg_title:"志愿填报家长预习卡",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "为高考志愿填报提供智能化服务",
+                        "让家长提前预习高考志愿填报流程",
+                        "推荐给学生更适合填报的院校、专业",
+                        "填报志愿更科学、更简单"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/20.png",
+                        height:"2.75rem"
+                    }
+                },
+            ],
+            //押题卷内容展示
+            activedata: {
+                prduct7: [
+                    {
+                        type: 1, //1实物 2线上 3电子
+                        title: "押题卷（A/B卷）8套2",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "临考押题分析课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书会员Plus",
+                        info: ""
+                    }
+                ],
+                //易错点押题卷（全国卷版）
+                prduct8: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·易错点押题卷（全国卷版）（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "“超级全能生”决胜高考联考大数据易错点分析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“超级全能生”2021高考全国卷地区3月线上联考（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子版个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期3个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "易错点押题卷名师课（1次）",
+                        info: ""
+                    },
+                ],
+                //易错点押题卷（新高考版）
+                prduct9: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·易错点押题卷（新高考版）（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "决胜新高考联考大数据易错点分析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”3月线上联考（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子版个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "图书38套会员卡（有效期3个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "易错点押题卷专家课（1次）",
+                        info: ""
+                    },
+                ],
+                //临考押题卷（全国卷版）
+                prduct10: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷(全国卷版)(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡(8张)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "五年高考真题高频备考手册(1册)",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷名师课（3科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸(6科)",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文(10篇)",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文(10篇)",
+                        info: ""
+                    }
+                ],
+                //临考押题卷 浙江专版
+                prduct11: [
+                    {
+                        type: 1, //1实物 2线上 3电子
+                        title: "高考命题预测与题·临考押题卷（浙江版）（6套）",
+                        info: ""
+                    },
+                    {
+                        type: 1, //1实物 2线上 3电子
+                        title: "临考押题卷答题卡（6张）",
+                        info: ""
+                    },
+                    {
+                        type: 1, //1实物 2线上 3电子
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1, //1实物 2线上 3电子
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1, //1实物 2线上 3电子
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 3, //1实物 2线上 3电子
+                        title: "个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 4, //1实物 2线上 3电子
+                        title: "临考押题卷名师课（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3, //1实物 2线上 3电子
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+
+                ],
+                // 临考押题卷 新高考版
+                prduct12: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    }
+                ],
+
+                // 中间态押题密盒 全国卷版 698）
+                prduct13: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（全国卷版）（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（8张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "5年高考真题高频考点备考手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷名师课（3科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（1科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    }
+                ],
+                // 中间态押题密盒 · 全国卷版（998）
+                prduct14: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（全国卷版）（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（8张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "5年高考真题高频考点备考手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷名师课（3科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（2科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    }
+                ],
+                // 中间态押题密盒 · 全国卷版（1298）
+                prduct15: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（全国卷版）（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（8张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "5年高考真题高频考点备考手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷名师课（3科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（3科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    }
+                ],
+                // 中间态押题密盒 · 全国卷版（1598）
+                prduct16: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（全国卷版）（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（8张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "5年高考真题高频考点备考手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷名师课（3科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type:3 ,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（4科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    }
+                ],
+                // 中间态押题密盒 · 全国卷版（1898）
+                prduct17: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（全国卷版）（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（8张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "5年高考真题高频考点备考手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷名师课（3科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（5科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    }
+                ],
+
+                // 中间态押题密盒 · XX省版（698）
+                prduct18: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（1科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+                ],
+                // 中间态押题密盒 · XX省版（998）
+                prduct19: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（2科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+                ],
+                // 中间态押题密盒 · XX省版（1298）
+                prduct20: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（3科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+
+                ],
+                // 中间态押题密盒 · XX省版（1598）
+                prduct21: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（4科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+
+                ],
+                // 中间态押题密盒 · XX省版（1898）
+                prduct22: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（5科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+
+                ],
+
+                // 中间态押题密盒 · 河北专版（698）
+                prduct23: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（1科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+
+                ],
+                // 中间态押题密盒 · 河北专版（998）
+                prduct24: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（2科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+
+                ],
+                // 中间态押题密盒 · 河北专版（1298）
+                prduct25: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（3科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+
+                ],
+                // 中间态押题密盒 · 河北专版（1598）
+                prduct26: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（4科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+
+                ],
+                // 中间态押题密盒 · 河北专版（1898）
+                prduct27: [
+                    {
+                        type: 1,
+                        title: "高考命题预测与题·临考押题卷（新高考版）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题卷答题卡（18张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "阅卷评分标准及解题攻略（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考解题规律与学解题方法手册（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”4月线上联考",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "电子个性化诊断报告（1次）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "图书38套会员卡（有效期6个月）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "临考押题卷专家课",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "临考15天熟背4页纸（6科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前背范文（10篇）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "填报志愿家长预习卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "名师押题课（5科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "考前作文密押",
+                        info: ""
+                    },
+
+                ],
+
+                // 中间态二轮重难点130分解决方案 · 新高考版
+                prduct28: [
+                    {
+                        type: 4,
+                        title: "【数学】直面高考：圆锥曲线定点问题思路精析",
+                        info: "<i>日期：1.23/1.30</i><i>时间：19:00 - 20:00</i><i>主讲：张兴凯</i> "
+                    },
+                    {
+                        type: 4,
+                        title: "【数学】必会技巧篇二：数列的求和与放缩",
+                        info: "<i>日期：1.24/1.31</i>  <i>时间：9:00 - 10:00</i> <i>主讲：张兴凯</i> "
+                    },
+                    {
+                        type: 4,
+                        title: "【语文】一节课看透高考语文作文的命题",
+                        info: "<i>日期：1.16/1.23</i>  <i>时间：19:00 - 20:00</i> <i>主讲：杨洋</i> "
+                    },
+                    {
+                        type: 4,
+                        title: "【语文】一节课看懂文学阅读的核心题目",
+                        info: "<i>日期：1.17/1.24</i>  <i>时间：9:00-10:00 </i><i>主讲：杨洋</i> "
+                    },
+                    {
+                        type: 4,
+                        title: "【英语】7选5一招制胜",
+                        info: "<i>日期：1.16/1.23</i> <i>时间：20:30 - 21:30</i><i>主讲：屈威呈</i> "
+                    },
+                    {
+                        type: 4,
+                        title: "【英语】阅读理解一击必中",
+                        info: "<i>日期：1.17/1.24</i>  <i>时间：10:30 - 11:30 </i><i>主讲：屈威呈</i> "
+                    },
+                    {
+                        type: 4,
+                        title: "【语文】一节课拿下今年最实用作文素材",
+                        info: "<i>日期：2021/2/16 </i> <i>时间：14:00 - 15:00</i> <i>主讲：杨洋</i>"
+                    },
+                    {
+                        type: 4,
+                        title: "【数学】必会技巧篇一：离心率问题方法合集",
+                        info: "<i>日期：2021/2/16</i>  <i>时间：15:30 - 16:30</i> <i>主讲：张兴凯</i> "
+                    },
+                    {
+                        type: 4,
+                        title: "【英语】完形填空极速通关",
+                        info: "<i>日期：2021/2/16</i>  <i>时间：17:00 - 18:00 </i><i>主讲：屈威呈</i> "
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”2月线上联考",
+                        info: ""
+                    },
+
+
+                ],
+                // 中间态二轮重难点130分解决方案 · 河北专版
+                prduct29: [
+                    {
+                        type: 4,
+                        title: "【英语】语法填空词汇选填技巧讲解课程",
+                        info: "<i>日期：2021/2/19 </i> <i>时间：15:30 - 16:30 </i><i>主讲：孙岩</i> "
+                    },
+                    {
+                        type: 4,
+                        title: "【数学】圆锥曲线（一）圆锥曲线两垂直弦的性质",
+                        info: "<i>日期：2021/2/19</i>  <i>时间：17:00 - 18:00</i> <i>主讲：王威</i>"
+                    },
+                    {
+                        type: 4,
+                        title: "【语文】2021新高考语文专项突破-信息类文本阅读",
+                        info: "<i>日期：2021/2/19</i>  <i>时间：19:00 - 20:00 </i><i>主讲：吕晶莹</i>"
+                    },
+                    {
+                        type: 4,
+                        title: "【英语】手把手带你写出万能黄金句型",
+                        info: "<i>日期：2021/2/20 </i> <i>时间：15:30 - 16:30 </i><i>主讲：孙岩</i>"
+                    },
+                    {
+                        type: 4,
+                        title: "【数学】圆锥曲线（二）数学同构式在圆锥曲线的妙用",
+                        info: "<i>日期：2021/2/20 </i> <i>时间：17:00 - 18:00</i> <i>主讲：王威</i>"
+                    },
+                    {
+                        type: 4,
+                        title: "【语文】2021新高考语文专项突破-古诗文阅读",
+                        info: "<i>日期：2021/2/20</i>  <i>时间：19:00:00 - 20:00 </i><i>主讲：吕晶莹</i>"
+                    },
+                    {
+                        type: 4,
+                        title: "【英语】阅读理解七选五技巧提升课程",
+                        info: "<i>日期：2021/2/21 </i> <i>时间：15:30 - 16:30  </i><i>主讲：孙岩</i>"
+                    },
+                    {
+                        type: 4,
+                        title: "【数学】导数——导数中的隐零点问题",
+                        info: "<i>日期：2021/2/21 </i> <i>时间：17:00 - 18:00 </i><i>主讲：王威</i>"
+                    },
+                    {
+                        type: 4,
+                        title: "【语文】2021新高考语文专项突破-写作",
+                        info: "<i>日期：2021/2/21 </i> <i>时间：19:00 - 20:00</i> <i>主讲：吕晶莹</i>"
+                    },
+                    {
+                        type: 2,
+                        title: "“决胜新高考·名校交流”2月线上联考",
+                        info: ""
+                    },
+
+                ],
+
+                // 《强基计划学科创新测评模拟卷》
+                prduct30: [
+                    {
+                        type: 1,
+                        title: "强基计划与自主招生真题汇编（蓝皮书主册，1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "中国高校强基计划指南（蓝皮书附册，1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "强基计划学科创新测评模拟卷（3套）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "模拟卷详解全析（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "强基计划培优特训提分卡（1张）",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "强基计划产品使用指南（1册）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "2021年强基计划备考指导公开课（4课时）",
+                        info: ""
+                    },
+                    {
+                        type: 4,
+                        title: "强基计划培优特训基础课（12课时/学科）",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "强基计划学科创新测评（1次/学科）",
+                        info: ""
+                    },
+                    {
+                        type: 3,
+                        title: "强基计划学科创新测评个性化诊断报告（1份/学科）",
+                        info: ""
+                    }
+
+                ],
+            }
+
+        },
+        methods: {
+            selectType(id){
+                TDAPP.onEvent("首页预订卡选择版本");
+                this.vid = id
+                active_id = parseInt(id)
+            },
+            // handlePayActive3(type){
+            //     TDAPP.onEvent("首页点击立即购买进入预订卡兑换页");
+            //     if (active_id == 0) {
+            //         this.$refs.newpopup.openData()
+            //     } else {
+            //         window.location.href = "/resexchange_card?n=<%=no%>&type=" + active_id
+            //     }
+            // },
+            handleClose(){
+                this.$refs.newpopup.clearData()
+            }
+        },
+        mounted() {
+            if (parseInt('<%=cardtype%>')) {
+                active_id = parseInt(parseInt('<%=cardtype%>'))
+            }
+
+            console.log(document.documentElement.clientWidth);
+            console.log( "<%=versionid%>" );
+            console.log( this.activedata.prduct<%=versionid%> );
+            let widtds = 120
+            if (document.documentElement.clientWidth > 1000) {
+                widtds = 380
+            }
+            var mySwiper2 = new Swiper('.swiper-container2', {
+                slidesPerView: 3,
+                spaceBetween: widtds,
+            })
+
+        },
+    });
+
+    let upgrade_id = parseInt('<%=versionid%>') + 1
+    let reserveprice = 0
+    let oldreserveprice = 0
+    let realcoupon = 0
+
+    <% if(typedata.versionOrder.data.version_list[0].type == 3){ %>
+        TDAPP.onEvent("预订卡首页");
+    <% } else { %>
+       <% if (active.length == 0) { %>
+            TDAPP.onEvent("普通卡首页");
+       <% }else{ %>
+            TDAPP.onEvent("普通卡已激活页");
+       <% } %>
+    <% } %>
+
+
+    function handleSelect() {
+        TDAPP.onEvent("首页点击选择押题卷版本");
+        if (active_id != 0) {
+            for (let i = 0; i < document.getElementsByClassName('type_single_block').length; i++) {
+                if (document.getElementsByClassName('type_single_block')[i].className == 'type_single_block active') {
+                    for (let p = 0; p < document.getElementsByClassName('isselectspan').length; p++) {
+                        document.getElementsByClassName('isselectspan')[p].innerHTML = document.getElementsByClassName(
+                            'type_single_block')[i].getElementsByTagName('p')[0].innerHTML
+                    }
+                }
+            }
+            document.getElementById('selecttype').style.display = 'none'
+            document.getElementById('isselecttype').style.display = 'block'
+        }
+        document.getElementById('typewind').style.display = 'none'
+    }
+
+    function payWX(res3) {
+        if (typeof WeixinJSBridge == "undefined") {
+            if (document.addEventListener) {
+                document.addEventListener('WeixinJSBridgeReady', onBridgeReady, false);
+            } else if (document.attachEvent) {
+                document.attachEvent('WeixinJSBridgeReady', onBridgeReady);
+                document.attachEvent('onWeixinJSBridgeReady', onBridgeReady);
+            }
+        } else {
+            this.onBridgeReady(res3);
+        }
+    }
+
+    function onBridgeReady(res2) {
+        var vm = this
+        let p = {
+            "appId": res2.appId, //公众号名称，由商户传入
+            "timeStamp": res2.timeStamp, //时间戳，自1970年以来的秒数
+            "nonceStr": res2.nonceStr, //随机串
+            "package": res2.package,
+            "signType": "MD5", //微信签名方式：
+            "paySign": res2.paySign //微信签名
+        };
+        WeixinJSBridge.invoke(
+            'getBrandWCPayRequest', p,
+            function (res) {
+                if (res.err_msg == "get_brand_wcpay_request:ok") {
+                    TDAPP.onEvent("首页普通卡激活成功");
+                    window.location.href = window.location.href + "?time=" + new Date()
+                } else {
+                    TDAPP.onEvent("首页普通卡激活失败");
+                    alert('支付失败,请刷新页面重试！');
+                }
+            }
+        );
+    }
+
+    function handleimActive() {
+        TDAPP.onEvent("首页点击付费激活");
+        document.getElementById('loadingback').style.display = "block"
+        axios.post('/dealActivation', {
+            no: parseInt('<%= no %>'),
+            vid: parseInt('<%=typedata.versionOrder.data.version_list[0].id%>'),
+            uid: 0,
+            price: 0,
+            type: 1,
+            coupon: 0,
+            oprice: parseFloat('<%=returnprice%>'),
+            nprice: parseFloat('<%=returnprice%>'),
+            user:''
+        }).then(res2 => {
+            document.getElementById('loadingback').style.display = "none"
+            if (res2.data.activaInfo.dealVation.res_code == 1) {
+                if ('<%= uid%>' == 789780) {
+                    res2.data.activaInfo.dealVation.data.token = '<%=token %>'
+                    axios.post('http://api.tledu100.com/exam_signup/api/v2/dealerActivation/wxPayTest',res2.data.activaInfo.dealVation.data).then(res3 => {
+                        if (res3.data.res_code == 1) {
+                            // this.testPay()
+                            window.location.href = window.location.href + "?time=" + new Date()
+                        }else{
+                            document.getElementById('loadingback').style.display = "none"
+                            alert(res3.data.msg)
+                        }
+                    })
+                }else{
+                    payWX(res2.data.activaInfo.dealVation.data.pay_params)
+                }
+            } else {
+                alert(res2.data.activaInfo.dealVation.msg)
+            }
+        })
+    }
+
+
+    function handleUp() {
+        TDAPP.onEvent("首页点击去升级");
+        window.location.href = "/up?n=<%=no%>"
+    }
+
+    function upSelectType(id, price) {
+        event.stopPropagation();
+        for (let t = 0; t < document.getElementsByClassName('select_sheet_single').length; t++) {
+            if (document.getElementsByClassName('select_sheet_single')[t].className != "select_sheet_single noactive") {
+                document.getElementsByClassName('select_sheet_single')[t].className = "select_sheet_single"
+            }
+        }
+        document.getElementById('selectid' + id).className = "select_sheet_single active"
+        upgrade_id = parseInt(id)
+    }
+
+
+    function hideUpWind() {
+        document.getElementById('upgrademain').style.display = 'none'
+    }
+
+    function handleExchange() {
+        TDAPP.onEvent("首页点击兑换押题卷");
+        window.location.href = '/newexchange_card?n=<%= no %>'
+    }
+
+    function handleReservation() {
+        TDAPP.onEvent("首页点击领取预订卡");
+        window.location.href = '/reservation?n=<%= no %>'
+    }
+
+    function handleReceive() {
+        TDAPP.onEvent("首页点击领取预订卡");
+        window.location.href = '/reservation?n=<%= no %>'
+    }
+
+    function handleReserPay() {
+        TDAPP.onEvent("首页点击确认支付");
+        if (reserveprice <= 0) {
+            alert('支付金额错误');
+        } else {
+            document.getElementById('loadingback').style.display = "block"
+            axios.post('/dealActivation', {
+                no: parseInt('<%= no %>'),
+                vid: active_id,
+                uid: 0,
+                price: 0,
+                type: 1,
+                coupon: realcoupon,
+                oprice: oldreserveprice,
+                nprice: reserveprice,
+                user:''
+            }).then(res2 => {
+                document.getElementById('loadingback').style.display = "none"
+                if (res2.data.activaInfo.dealVation.res_code == 1) {
+                    payWX(res2.data.activaInfo.dealVation.data.pay_params)
+                } else {
+                    alert(res2.data.activaInfo.dealVation.msg)
+                }
+            })
+        }
+    }
+
+    function handleConsultation(type) {
+        if (type == 1) {
+           <% if (typedata.versionOrder.data.version_list[0].type == 3) { %>
+                TDAPP.onEvent("首页预订卡点击在线咨询");
+                window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020预订卡未付费"
+           <% }else{ %>
+                TDAPP.onEvent("首页普通卡点击在线咨询");
+                window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020普通卡未付费"
+           <% } %>
+        }else{
+            TDAPP.onEvent("普通卡激活成功页点击在线咨询");
+            window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020普通卡已付费"
+        }
+        // window.location.href = "https://cschat-ccs.aliyun.com/index.htm?tntInstId=_1BRUMCe&scene=SCE00003729"
+
+    }
+
+    var mySwiper = new Swiper('.swiper-container', {
+        pagination: {
+            el: '.swiper-pagination',
+        },
+    })
+
+    function handleActive(){
+        window.location.href = "/reactive?n=<%=no%>"
+    }
+</script>
+<!-- vue 主题内容展示  END  -->
+<style type="text/css">
+    .swiper-container{
+      --swiper-theme-color: #06433D;
+    }
+</style>
+
+<!--扫卡日志 ajax-->
+<script>
+    function setLogs() {
+        axios.post('https://api.tledu100.com/exam_signup/api/v2/log/setLog', {
+            token: "<%=token%>",
+            event_name: "open_topic",
+            event_value: "topicsheet_new",
+            event_args: '<%=no%>'
+        }).then(res => {
+            if (res.data.res_code === 1) {
+            } else if (res.data.res_code < -900) {
+                axios.get("/clear_token").then(res => {
+                    if (res.data.res_code == 1) {
+                        window.location.reload()
+                    }
+                })
+            }
+        })
+    }
+    setLogs();
+</script>
+<!--扫卡日志ajax  END-->
+</html>

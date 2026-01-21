@@ -1,0 +1,914 @@
+
+
+.content{
+    width:1000px;
+    margin:0 auto;
+    height:600px;
+}
+.logo{
+    height:600px;
+    background:  #F8E71C;
+    width:100%;
+    text-align: center;
+    .content{
+        height:600px;
+        position: relative;
+    }
+    .logo_top{
+        span{
+            color: #000000;
+            display:block
+        }
+        .logo_top_span:nth-child(1){
+            font-family: DFCaiDai-W7-WINP-BF;
+            font-size: 20px;
+            position: relative;
+            top:107px;
+            color: #000000;
+            letter-spacing: 7px;
+            text-align: center;
+        }
+        .follwing{
+            img{
+                width:1003px;
+                height:auto;
+                display:block;
+            }
+            height:120px;
+            font-family: MF-XingYan-XinChaoNoncommercial-Regular;
+            position: relative;
+            top:122px;
+            font-size: 110px;
+            color: #000000;
+            letter-spacing: 6.73px;
+            text-align: center;
+        }
+    }
+    .logo_botton{
+        position: relative;
+        top:200px;
+        span{
+            margin:0 auto;
+            width:416.8px;
+            // height:152px;
+            display:block;
+            padding:20px 30px;
+            border: 4px solid #000000;
+            font-family: PingFangSC-Medium;
+            font-size: 48px;
+            box-sizing: content-box;
+        }
+        .lines{
+            display:none;
+            width:76px;
+             height:4px;
+            background: #000000;
+             margin-top:30px;
+        }
+    }
+    img{
+        width:274px;
+        height:296px;
+        position: absolute;
+        bottom:0px;
+        right:0px;
+    }
+}
+
+.article{
+    text-align: center;
+    .content{
+        height:393px;
+        position: relative;
+        .wang{
+            width:175px;
+            height:35px;
+            display:block;
+            margin:0 auto;
+            position: relative;
+            top:33px;
+        }
+        .title_course{
+            width:582px;
+            margin:0 auto;
+            margin-top:30px;
+            height:50px;
+            display:flex;
+            flex-direction: row;
+            justify-content: space-around;
+            .title_icon{
+                display:block;
+
+                width:42px;
+                height:168px;
+                font-family: LucidaGrande-Bold;
+                font-size: 176px;
+                color: #F8E71C;
+                text-align: center;
+                img{
+                    width:42px;
+                    height:35px;
+                }
+                .title_img1{
+                    position: relative;
+                    top:-100px;
+                }
+                .title_img2{
+                    position: relative;
+                    top:-90px;
+                }
+            }
+            .course_title{
+                margin-top:32px;
+                display:block;
+                width:480px;
+
+                font-family: PingFangSC-Regular;
+                font-size: 23.23px;
+                color: #4A4A4A;
+                text-align: center;
+            }
+        }
+    .title_middle{
+        margin-top:20px;
+        font-family: PingFangSC-Regular;
+        font-size: 21.78px;
+        color: #4A4A4A;
+        text-align: center;
+        span{
+            background: url("/img/yellow.jpg") repeat-x 0 16px;
+        } 
+    }
+    .title_buttom{
+        margin-top:18px;
+        font-family: Arial-BoldMT;
+        font-size: 21.78px;
+        color: #4A4A4A;
+        text-align: center;
+        line-height: 36.3px;
+        .num_color{
+            font-weight: 600;
+            font-size: 30px;
+            color: #F5A623;
+        }
+        .font_color{
+            opacity: 0.42;
+            background: rgba(248, 231, 28,0.5);
+        }
+    }
+}
+}
+.course_feature{
+    position: relative;
+    margin-top:1px;
+    height:330px;
+    background: #F8E71C;
+    .content{
+        height:393px;
+        position: relative; 
+        .course_top{
+            position: relative;
+            top:25px;
+            margin:0 auto;
+            height:47px;
+            width:210px;
+            background: #FFFFFF;
+            border:1px;
+            span{
+                height:44px;
+                line-height: 23px;
+                width:196px;
+                display:block;
+                position: relative;
+                top:8px;
+                margin:0 auto;
+                box-sizing: border-box;
+                text-align: center;
+                background: #F8E71C;
+                border: 2px solid #000000;
+                font-family: PingFangSC-Medium;
+                font-size: 48px;
+                color: #000000;
+                text-align: center;
+                img{
+                    width:96px;
+                    height:24px;
+                    
+                }
+            }
+        }
+        .course_middle{
+            position: relative;
+             top:50px;           
+            display:flex;
+            flex-direction: row;
+            float:left;
+            div{
+                position: relative;
+                top:0px;
+                width:140px;
+                margin-left:18.5px;
+                height:87px;
+                line-height:30px !important;
+                font-size: 22.44px;
+                padding:10px 12px 10px 12px;
+                background: #FFFFFF;
+                box-shadow: 2px 2px 5px 0 rgba(0,0,0,0.20);
+                border-radius: 13.2px;
+                text-align: center;
+                span{
+                    position: relative;
+                    top:10px;
+                    font-family: PingFangSC-Regular;
+                    
+                    line-height:18px;
+                    color: #000000;
+                    letter-spacing: -0.66px;
+                    text-align: center;
+                    background: url("/img/yellow.jpg") repeat-x 0 21px;
+                }
+            }
+           
+        }
+        .course_bottom{
+            position: absolute;
+            width:100%;
+            height:118px;
+            bottom:15px;
+            z-index: 1000;
+            .course_inner{
+                // overflow: hidden;
+                position: relative;
+                width:461px;
+                height:100%;
+                margin:0 auto;
+                overflow: hidden;
+                background: #FFFFFF;
+                box-shadow: 0 2px 21px 0 ;
+                border-radius:30px;
+                padding-top:20px;
+                p{
+                    text-align: left;
+                    padding-left:30px;
+                    line-height: 25px;
+                    font-family: PingFangSC-Regular;
+                    font-size: 16px;
+                    color: #4A4A4A;
+                }
+                .icon_name{
+                    position: absolute;
+                    left:355px;
+                    bottom:46px;
+                    width:25px;
+                    height:70px;
+                    background: #FFFFFF;
+                    border: 1px solid #000000;
+                    border-radius: 8px;
+                    text-align: center;
+                    span{
+                        display:block;
+                        height:70px;
+                        width:25px;                
+                        margin-top:3px ;
+                        margin-left:-5px ;
+                        line-height: 40px;
+                        background: #F8E71C;
+                        border: 1px solid #000000;
+                        border-radius: 8px;
+                        font-family: PingFangSC-Regular;
+                        font-size: 16px;
+                        color: #000000;
+                    }
+                }
+                img{
+                    position: relative;
+                    left:410px;
+                    bottom:285px;
+                    width:155px;
+                    height:336px;
+                    display:block;
+                   
+                }
+            }
+        }
+    }
+   
+}
+
+.sponsor{
+    height:585px;
+    position: relative;
+    .content{
+        height:585px;
+        position: relative; 
+    }
+    .sponsor_top{
+        margin:0 auto;
+
+        height:47px;
+        .news{
+            text-align: center;
+            position: relative;
+            top:-20px;
+            margin-bottom:33px;
+        }
+        .sponsor_shop{
+            display:flex;
+            position: relative;
+            left:190px;
+            width:660px;
+            flex-direction: row;
+            align-items:flex-end;
+            img{
+                display:block;
+                float:left;
+            }
+        }
+        .shop1{
+            width:619px
+        }
+        .shop2{
+            width:440px
+        }
+    }
+    .sponsor_buttom{
+        position: absolute;
+        right:152px;
+        top:229px;
+        width:330px;
+        height:304px;
+        background: #F8E71C;
+        border: 1px solid #4A4A4A;
+        text-align: center;
+        div{
+            width:330px;
+            height:304px;
+            margin-top:10px;
+            margin-left:-10px;
+            line-height: 20px;
+            background: #FFFFFF;
+            border: 1px solid #4A4A4A;
+            font-family: PingFangSC-Regular;
+            font-size: 15px;
+            color: #000000;
+            padding-top:12px;
+            img{
+                width:306px;
+                height:173px;
+                display: block;
+                margin-left:12px;
+            }
+            span{
+                display: block;
+            }
+            .sponsor_span1{
+                margin:25px auto;
+                font-family: PingFangSC-Medium;
+                font-size: 19px;
+                color: #000000;
+                text-align: center;
+            }
+            .sponsor_span2{
+                width:152px;
+                height:27px;
+                margin:25px auto;
+                background: #F8E71C;
+                border: 1px solid #000000;
+                font-family: PingFangSC-Regular;
+                font-size: 14px;
+                line-height: 27px;
+                color: #000000;
+              
+            }
+        }
+    }
+}
+
+
+
+.video{
+    margin-top:25px;
+    height:364px;
+    // background: #F8E71C;
+    padding:45px 18px;
+    .content{
+        height:364px;
+        position: relative; 
+        span{
+            display:block;
+        }
+        .title{
+            text-align: center;
+            height:60px;
+            img{
+                display:block;
+                margin:0 auto
+            }
+        }
+        .video_title{
+            font-family: PingFangSC-Regular;
+            font-size: 20px;
+            color: #000000;
+            text-align: center;
+            line-height: 28px;
+            margin:0 auto;
+        }
+        .titlec{
+            width:580px;
+            height:64px;
+            font-size: 15px;
+            font-weight: 500;
+            padding:15px 40px 0px 40px;
+            line-height:25px;
+            margin-top:19px;
+            border: 2px solid #000000;
+        }
+        .video_course_total{
+            margin-top:20px;
+            display:flex;
+            flex-direction: row;
+            justify-content: space-around;
+            .video_course{
+                width:180px;
+                height:180px;
+                box-shadow: 4px 4px 10px 0 rgba(0,0,0,0.10);
+                border-radius: 5px;
+                .video_left{
+                    width:180px;
+                    height:100px;
+                    background: #f89;
+                    span{
+                        width:97px;
+                        height:36px;
+                        padding:9px 0 0 10px;
+                        line-height: 15px;
+                        font-family: PingFangSC-Medium;
+                        font-size: 13px;
+                        color: #FFFFFF;
+                        position: relative;
+                        cursor: pointer;
+                        .begin_video{
+                            position: absolute;
+                            z-index: 20;
+                            width:50px;
+                            top:30px;
+                            left:60px;
+                        }
+                    }
+                }
+                .video_right{
+                    background: #FFFFFF;
+                    width:160px;
+                    height:60px;
+                    padding: 10px;
+                    .video_right_title{
+                        
+                        line-height:16px;
+                        // margin-top:12.5px;
+                        // margin-left:7.5px;
+                        
+                    }
+                    .video_right_title:nth-child(1){
+                        font-family: PingFangSC-Medium;
+                        font-size: 11.52px;
+                        font-weight: bold;
+                        color: #000000;
+                    }
+                    .video_right_title:nth-child(2){
+                        font-family: PingFangSC-Regular;
+                        font-size: 10.08px;
+                        height:32px;
+                        color: #4A4A4A;
+                    }
+                    .video_right_title:nth-child(3){
+                        font-family: PingFangSC-Regular;
+                        font-size: 10.8px;
+                        color: #4A4A4A;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.member_feedback{
+    height:2400px;
+    .content{
+        position: relative; 
+        .feedback_top{
+            position: relative;
+            top:25px;
+            margin:0 auto;
+            height:47px;
+            width:210px;
+            background:#F8E71C 100%;
+            border:1px;
+            span{
+                height:44px;
+                line-height: 23px;
+                width:196px;
+                display:block;
+                position: relative;
+                top:12px;
+                margin:0 auto;
+                box-sizing: border-box;
+                text-align: center;
+                background: #fff;
+                border: 2px solid #000000;
+                font-family: PingFangSC-Medium;
+                font-size: 48px;
+                color: #000000;
+                text-align: center;
+                img{
+                    width:96px;
+                    height:24px;
+                    
+                }
+            }
+            }
+        .feedback_picture{
+            position: relative;
+            top:66px;
+            .picture_overlay{
+                position: relative;
+                width:625px;
+                height:250px;
+                margin:0 auto;
+                img{
+                    position: absolute;
+                    background: #F5A623;
+                    display: block;     
+                    border:2px solid #000000;
+                    box-shadow: 4px 4px 4px 0 rgba(0,0,0,0.25);
+                }
+                .photo1{
+                    top:0;
+                    height:168px;
+                    width:229px; 
+                    left:25px;
+                    z-index: 10;
+                }
+                .photo2{
+                    z-index: 11;
+                    right:5px;
+                    height:158px;
+                    width:219px; 
+                    top:20px;
+                }
+                .photo3{
+                    height:162px;
+                    width:220px; 
+                    top:51px;
+                    left:211px;
+                }
+            
+            }
+            .wx_picture{
+                width:650px;
+                margin:0px auto;
+                display:flex;
+                flex-direction: row;
+                justify-content: space-around;
+                .wx_photo{
+                    width:286px;
+                    margin:20px auto;
+                    padding:10px;
+                    background: rgba(74,74,74,0.50);
+                    border: 1px solid #979797;
+                    border-radius: 10px;
+                }
+                img{
+                    width:100%;
+                    height:100%;
+                    display:block;
+                }
+                .wx_photo1{
+                    height:710px;
+                }
+                .wx_photo2{
+                    height:550px;
+                }
+                .wx_photo3{
+                    height:545px;
+                }
+                .wx_photo4{
+                    height:545px;
+                }
+            }
+        }
+        .feedback_guide{
+            width:569px;
+            height:175.5px;
+            margin:80px auto;
+            .feedback_guide_top{
+                margin:0 auto;
+                height: 89px;
+                width:221px;
+                background: #FFFFFF;
+                border: 1px solid #000000;
+                border-radius: 100px;
+                font-family: PingFangSC-Medium;
+                font-size: 24px;
+                color: #000000;
+                text-align: center;
+                line-height:45px;
+                font-weight: 500;
+                img{
+                    width:96px;
+                    height:24px;
+                }
+            }
+            .feedback_guide_bottom{
+                margin-top:-44.5px;
+                height: 131px;
+                width:569px;
+                background: #F8E71C;
+                box-shadow: 0 5px 10px 0 rgba(0,0,0,0.16);
+                border-radius:16px;
+                text-align: center;
+                .empty{
+                    height:32px;
+                }
+                .feedback_guide_bottom_t{
+                    width:498px;
+                    margin:0 auto;
+        
+                    font-family: PingFangSC-Medium;
+                    font-size: 16px;
+                    color: #000000;
+                    text-align: center;
+                    line-height: 27px;
+                }
+                .feedback_guide_bottom_b{
+                    font-family: PingFangSC-Medium;
+                    font-size:15px;
+                    font-weight: 600;
+                    color: #000000;
+                    line-height: 32px;
+                }
+            }
+        }
+        .issue{
+            width:1000px;
+            height:355px;
+            margin:0 auto;
+            background: #FFFFFF;
+            box-shadow: 0 2px 10px 0 rgba(0,0,0,0.16);
+            border-radius: 16px;
+            padding:10px;
+            .bulb{
+                text-align: center;
+                height:54px;
+                img{
+                    display:block;
+                    margin:-34px auto;
+                    width:54px;
+                    height:54px;
+                }
+                position: relative;
+                top:0;
+                margin:0 auto;
+            }
+            .issue_title{
+                margin-top:30px;
+                margin-bottom:28px;
+                display: block;
+                color: #000000;
+                text-align: center;
+                font-family: MF-XingYanNoncommercial-Regular;
+                font-size: 24px;
+                color: #000000;
+                text-align: center;
+                font-weight: 600;
+            }
+            .answetion_title{
+                display:flex;
+                flex-direction: row;
+                justify-content: space-around;
+                width:1000px;
+                .answetion{   
+                    position: relative;  
+                    .answetion_inner{
+                        margin-top:15px;
+                        margin-left:15px;
+                        width:270px;
+                        display:flex;
+                        flex-direction: row;
+                    
+                        .answetion_left{
+                            width:30px;
+                            .alphabet{
+                                display:block;
+                                width:28px;
+                                height:28px;
+                                border-radius: 28px;
+                                img{
+                                    position: relative;
+                                    display:block;
+                                    top:-15px;    
+                                    width:28px;
+                                    height:28px; 
+                                }
+                            }
+                        }
+                        .content_sapn{
+                           
+                            padding:0px;
+                            margin:0px;
+                            font-family: PingFangSC-Regular;
+                            font-size: 18px;
+                            width:221px;
+                            color: #000000;
+                            line-height: 24px;
+                            margin-top:-15px;
+                            margin-left:15px;
+                        }
+                        .yellow_color{
+                           
+                        //    display: inline;
+                           
+                        //     background: url("/img/yellow.jpg") repeat-x 0 28px;
+                        }
+                    }
+                    .deshod{
+                        position: absolute;
+                        left:220px;
+                        top:100px;
+                        width: 186px;
+                        height: 2px;
+                        background-image: linear-gradient(to right, #9B9B9B 0%, #9B9B9B 50%, transparent 50%);
+                        background-size: 12px 1px;
+                        transform: rotate(90deg);
+                        background-repeat: repeat-x;
+                    }
+                }
+            }
+        }
+        
+    }
+}
+
+.q_code{
+    height:460px;
+    background: #F8E71C;
+    .content{
+        width:408.4px;
+        height:170.8px;
+        position: relative;
+        top:56px;
+        background: #FFFFFF;
+        padding:18px 0;
+        box-shadow: 0 0 20px 0 rgba(0,0,0,0.10);
+        span{
+            display:block;
+            text-align: center;
+            font-family: PingFangSC-Medium;
+            color: #000000;
+            text-align: center;
+        }
+        .q_code_span1{
+            position: absolute;
+            bottom:-20px;
+            left:27.6px;
+            width:353px;
+            height:43px;
+            line-height:43px;
+            font-family: PingFangSC-Medium;
+            font-size: 18.43px;
+            color: #000000;
+            letter-spacing: 0.74px;
+            background: #F8E71C;
+            box-shadow: 0 0 8px 0 rgba(0,0,0,0.15);
+            border-radius: 10px;
+        } 
+        .code_span{
+            display:flex;
+            flex-direction: row;
+            justify-content: space-between;
+            .q_code_span3{
+                width:147px;
+                height:147px;
+                background: #f89;
+                margin:12px 30px;
+                img{
+                    width:147px;
+                     height:147px;
+                     display:block;
+                }
+            } 
+            .q_code_span4{
+                img{
+                    width:39px;
+                    height:31px;
+                    position: relative;
+                    top:10px;
+                    // right:10px;
+                }
+                text-align: left;
+                font-family: PingFangSC-Regular;
+                font-size: 18px;
+                color: #000000;
+                letter-spacing: 0;
+                line-height: 30px;
+            }
+        } 
+       
+    } 
+}
+.q_code_middle{
+    margin-top:96px;
+    height:192px;
+    background: #F8E71C;
+    .content{
+        width:408.4px;
+        height:170.8px;
+        position: relative;
+        top:-66px;
+        background: #FFFFFF;
+        padding:18px 0;
+        box-shadow: 0 0 20px 0 rgba(0,0,0,0.10);
+        span{
+            display:block;
+            text-align: center;
+            font-family: PingFangSC-Medium;
+            color: #000000;
+            text-align: center;
+        }
+        .q_code_span1{
+            position: absolute;
+            bottom:-20px;
+            left:27.6px;
+            width:353px;
+            height:43px;
+            line-height:43px;
+            font-family: PingFangSC-Medium;
+            font-size: 18.43px;
+            color: #000000;
+            letter-spacing: 0.74px;
+            background: #F8E71C;
+            box-shadow: 0 0 8px 0 rgba(0,0,0,0.15);
+            border-radius: 10px;
+        } 
+        .code_span{
+            display:flex;
+            flex-direction: row;
+            justify-content: space-between;
+            .q_code_span3{
+                width:147px;
+                height:147px;
+                background: #f89;
+                margin:12px 30px;
+                img{
+                    width:147px;
+                     height:147px;
+                     display:block;
+                }
+            } 
+            .q_code_span4{
+                img{
+                    width:39px;
+                    height:31px;
+                    position: relative;
+                    top:10px;
+                    // right:10px;
+                }
+                text-align: left;
+                font-family: PingFangSC-Regular;
+                font-size: 18px;
+                color: #000000;
+                letter-spacing: 0;
+                line-height: 30px;
+            }
+        } 
+       
+    }
+}
+.video_begin{
+    .empty{
+        height:175px;
+        span{
+            cursor: pointer;
+            position: absolute;
+            right:10px;
+            top:10px;
+            width:30px;
+            height:30px;
+            display:block;
+            font-size: 30px;
+             border-radius: 15px;
+             text-align: center;
+             line-height: 27px;
+            color:white;
+            border:1px solid white
+        }
+    }
+    display:none;
+    z-index: 3000;
+    overflow: auto;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.8);
+}

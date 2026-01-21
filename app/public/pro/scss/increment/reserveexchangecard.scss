@@ -1,0 +1,795 @@
+body {
+    margin: 0;
+    padding: 0;
+
+    p {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.auth_header {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 0.4rem;
+    height: 3rem;
+    width: 100%;
+
+    .auth_header_main {
+        display: flex;
+        align-items: center;
+    }
+
+    .title {
+        font-family: PingFangSC-Medium;
+        font-size: 0.28rem;
+        color: #FFFFFF;
+        letter-spacing: 0;
+        margin-left: 0.2rem;
+    }
+
+    .left {
+        width: 1rem;
+        height: 1rem;
+        // border: 0.02rem solid #333333;
+        border-radius: 50%;
+        margin-left: 0.2rem;
+
+        img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+    }
+
+    .right {
+        font-family: PingFangSC-Medium;
+        font-size: 0.28rem;
+        color: #FFFFFF;
+        letter-spacing: 0;
+    }
+}
+
+.exchange_main {
+    input {
+        width: 5.32rem;
+        height: 0.88rem;
+        margin: 0 auto;
+        margin-top: 1.6rem;
+        display: block;
+        font-size: 0.28rem;
+        padding-left: 0.2rem;
+        border: 0.02rem solid #bbbbbb;
+    }
+
+    .desc {
+        font-size: 0.24rem;
+        text-align: center;
+        margin-top: 0.42rem;
+        margin-bottom: 1.82rem;
+        color: #101010;
+    }
+
+    .to_exchange {
+        width: 4.16rem;
+        height: 0.9rem;
+        margin: 0 auto;
+        border: 0.02rem solid #bbbbbb;
+        border-radius: 0.08rem;
+
+        p {
+            font-size: 0.28rem;
+            text-align: center;
+            line-height: 0.9rem;
+        }
+    }
+}
+
+.exchange_success {
+    position: absolute;
+    width: 6.9rem;
+    top: 1.66rem;
+    left: 0;
+    right: 0;
+    margin: auto;
+
+    .exchange_success_top {
+        width: 6.9rem;
+        height: 2.66rem;
+        background: #FFFFFF;
+        box-shadow: 0 0 0.1rem 0 #ECF0F6;
+        border-radius: 0.08rem;
+        border-radius: 0.08rem;
+        display: flex;
+        align-items: center;
+
+        .card_top {
+            width: 2.2rem;
+            height: 2.18rem;
+            margin-left: 0.6rem;
+            margin-right: 0.3rem;
+        }
+
+        .exchange_success_top_right {
+            width: 3.52rem;
+
+            .title {
+                font-family: PingFangSC-Regular;
+                font-size: 0.3rem;
+                color: #000000;
+                letter-spacing: 0.0062rem;
+                line-height: 0.44rem;
+            }
+        }
+
+        .exchange_success_top_right_end {
+            display: flex;
+            align-items: center;
+            margin-top: 0.4rem;
+
+            img {
+                width: 0.52rem;
+                height: 0.52rem;
+                margin-right: 0.2rem;
+                margin-left: auto;
+            }
+
+            p {
+                font-family: PingFangSC-Regular;
+                font-size: 0.4rem;
+                color: #000000;
+                margin-right: auto;
+            }
+        }
+    }
+
+    .user_desc {
+        background: #FFFFFF;
+        box-shadow: 0 0 0.1rem 0 #ECF0F6;
+        border-radius: 0.08rem;
+        border-radius: 0.08rem;
+        width: 6.9rem;
+        height: 1.84rem;
+        margin-top: 0.3rem;
+        margin-bottom: 0.3rem;
+
+        .user_desc_top {
+            display: flex;
+            align-items: center;
+            padding-top: 0.44rem;
+
+            img {
+                width: 0.36rem;
+                margin-left: 0.4rem;
+                margin-right: 0.3rem;
+            }
+
+            .name {
+                margin-right: 0.3rem;
+            }
+
+            p {
+                font-family: PingFangSC-Medium;
+                font-size: 0.32rem;
+                color: #000000;
+                letter-spacing: 0;
+            }
+        }
+
+        .user_desc_end {
+            font-family: PingFangSC-Regular;
+            font-size: 0.28rem;
+            color: #000000;
+            letter-spacing: 0;
+            margin-left: 1.06rem;
+            margin-top: 0.2rem;
+        }
+    }
+
+    .pay_desc {
+        width: 6.9rem;
+        height: 3.16rem;
+        padding-top: 0.4rem;
+        background: #FFFFFF;
+        box-shadow: 0 0 0.1rem 0 #ECF0F6;
+        border-radius: 0.08rem;
+        border-radius: 0.08rem;
+
+        .pay_single {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.3rem;
+
+            .left {
+                margin-left: 0.4rem;
+                margin-right: auto;
+            }
+
+            .right {
+                margin-right: 0.4rem;
+            }
+
+            p {
+                font-family: PingFangSC-Regular;
+                font-size: 0.3rem;
+                color: #000000;
+                letter-spacing: 0;
+            }
+        }
+    }
+
+    /* 赠送的礼物 */
+    .win_block {
+        padding: 0.4rem;
+        margin-top: 0.3rem;
+        background: #FFFFFF;
+        box-shadow: 0 0 0.1rem 0 #ECF0F6;
+        border-radius: 0.08rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .win_block .ques {
+        font-family: PingFangSC-Medium;
+        font-size: 0.32rem;
+        color: #000000;
+    }
+
+    .win_block .detail {
+        font-family: PingFangSC-Regular;
+        font-size: 0.24rem;
+        color: #8C9095;
+        line-height: 0.44rem;
+    }
+
+    .win_block .qcord {
+        font-family: PingFangSC-Regular;
+        font-size: 0.3rem;
+        color: #007266;
+        margin: 0rem auto;
+        margin-top: 0.4rem;
+        width: 4rem;
+        text-align: center;
+    }
+
+    .win_block .qcord .user_qcode {
+        width: 4rem;
+        margin: 0 auto;
+    }
+
+    .win_block .qcord .fingerprint {
+        width: 0.48rem;
+        margin-right: 0.2rem;
+        margin: 0.1rem auto;
+        vertical-align: middle;
+    }
+
+    .win_block .small_character {
+        margin: 0.6rem 0 0.2rem 0;
+        font-family: PingFangSC-Regular;
+        font-size: 0.3rem;
+        color: #000000;
+        text-align: center;
+    }
+
+    .win_block .account {
+        margin-top: 0.2rem;
+        font-family: PingFangSC-Regular;
+        font-size: 0.3rem;
+        color: #007266;
+        letter-spacing: 0;
+        background: #F1F7F7;
+        border-radius: 0.08rem;
+        width: 4rem;
+        height: 0.6rem;
+        text-align: left;
+        line-height: 0.6rem;
+        margin: 0 auto;
+        padding-left: 0.2rem;
+    }
+}
+
+.logistics {
+    width: 6.9rem;
+    height: 1.84rem;
+    background: #FFFFFF;
+    box-shadow: 0 0 0.1rem 0 #ECF0F6;
+    border-radius: 0.08rem;
+    border-radius: 0.08rem;
+
+    .logistics_top {
+        display: flex;
+        align-items: center;
+        padding-top: 0.44rem;
+        margin-top: 0.3rem;
+        margin-bottom: 0.3rem;
+
+        img {
+            width: 0.36rem;
+            // height: 0.36rem;
+            margin-right: 0.3rem;
+            margin-left: 0.4rem;
+        }
+
+        .desc {
+            font-family: PingFangSC-Medium;
+            font-size: 0.32rem;
+            color: #000000;
+            letter-spacing: 0;
+            margin-right: auto;
+        }
+
+        .lineserve {
+            width: 1.4rem;
+            height: 0.38rem;
+            border: 0.02rem solid #8C9095;
+            border-radius: 0.08rem;
+            border-radius: 0.08rem;
+            margin-right: 0.4rem;
+
+            p {
+                font-family: PingFangSC-Regular;
+                font-size: 0.24rem;
+                color: #000000;
+                letter-spacing: 0;
+                text-align: center;
+                line-height: 0.38rem;
+            }
+
+        }
+
+    }
+
+    .logistics_end {
+        font-family: PingFangSC-Regular;
+        font-size: 0.28rem;
+        color: #000000;
+        letter-spacing: 0;
+        margin-left: 1.06rem;
+    }
+}
+
+.exchange_wind {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(147, 147, 147, 0.52);
+    z-index: 2;
+
+    .exchange_wind_main {
+        width: 5.4rem;
+        height: 3.56rem;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        background-color: rgba(255, 255, 255, 0.8);
+        border-radius: 0.26rem;
+
+        .top {
+            border-bottom: 0.02rem solid #333333;
+            height: 2.58rem;
+            text-align: center;
+            line-height: 2.58rem;
+            font-size: 0.34rem;
+
+        }
+
+        .end {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin-top: 0.22rem;
+            font-size: 0.34rem;
+            color: #0076FF;
+        }
+    }
+}
+
+.exchange_info {
+    // width: 4.92rem;
+    margin: 0 auto;
+
+    .exchange_info_top {
+        margin-bottom: 0.6rem;
+
+        p {
+            font-family: PingFangSC-Regular;
+            font-size: 0.32rem;
+            color: #000000;
+            letter-spacing: 0;
+            text-align: center;
+        }
+
+        img {
+            width: 3.92rem;
+            height: 3rem;
+            display: block;
+            margin: 0 auto;
+            margin-top: 0.4rem;
+            margin-bottom: 0.4rem;
+        }
+    }
+
+    .title {
+        font-size: 0.4rem;
+        margin-top: 0.32rem;
+        margin-bottom: 0.4rem;
+        text-align: center;
+        color: #101010;
+    }
+
+    .single_block {
+
+        // margin-bottom: 1.02rem;
+        .dangers {
+            font-family: PingFangSC-Regular;
+            font-size: 0.28rem;
+            color: #E02020;
+            letter-spacing: 0;
+            line-height: 0.52rem;
+            width: 6.3rem;
+            display: block;
+            margin: 0 auto;
+            margin-bottom: 0.4rem;
+            margin-top: 0.4rem;
+        }
+
+        .single_block_title {
+            height: 0.8rem;
+            background: #F1F1F1;
+            width: 100%;
+            margin-bottom: 0.4rem;
+
+            p {
+                font-family: PingFangSC-Regular;
+                font-size: 0.32rem;
+                color: #8C9095;
+                letter-spacing: 0.02rem;
+                margin-left: 0.6rem;
+                line-height: 0.8rem;
+            }
+        }
+
+        // input {
+        //     border: none;
+        //     border-bottom: 0.02rem solid #191919;
+        //     width: 4.92rem;
+        //     font-size: 0.28rem;
+        //     margin-bottom: 0.42rem;
+        //     color: #827e7e;
+        // }
+
+        .input_btn {
+            display: flex;
+            align-items: center;
+            
+            margin-bottom: 0.3rem;
+            .selectblock_title{
+                margin: 0;
+                margin-left: auto;  
+            }
+
+
+            // border: none;
+            // // border-bottom: 0.02rem solid #191919;
+            // width: 4.92rem;
+            // font-size: 0.28rem;
+            // margin-bottom: 0.42rem;
+            // display: flex;
+            // align-items: center;
+            // color: #827e7e;
+            // p{
+            //     margin-bottom: 0;
+            //     color: #827e7e;
+            // }
+        }
+    }
+
+    .middle_block {
+        font-size: 0.28rem;
+        margin-bottom: 0.88rem;
+
+        p {
+            margin-bottom: 0.32rem;
+        }
+    }
+
+    .exchange_info_btn {
+        width: 100%;
+        height: 1rem;
+        background: #FFFFFF;
+        border: 0.02rem solid #DCE2E9;
+        display: flex;
+        align-items: center;
+        margin-top: 1.4rem;
+
+        // p {
+        //     font-size: 0.28rem;
+        //     text-align: center;
+        //     line-height: 0.6rem;
+        // }
+        .exchange_info_btn_left {
+            display: flex;
+            align-items: center;
+            margin-left: 0.6rem;
+            margin-right: auto;
+
+            .desc {
+                font-family: PingFangSC-Regular;
+                font-size: 0.3rem;
+                color: #000000;
+                letter-spacing: 0;
+            }
+
+            .paynumber {
+                font-family: PingFangSC-Regular;
+                font-size: 0.36rem;
+                color: #E02020;
+                letter-spacing: 0;
+            }
+        }
+
+        .exchange_info_btn_right {
+            width: 2.48rem;
+            height: 0.72rem;
+            background: #007266;
+            margin-right: 0.6rem;
+            border-radius: 0.36rem;
+            border-radius: 0.36rem;
+
+            p {
+                font-family: PingFangSC-Regular;
+                font-size: 0.32rem;
+                color: #FFFFFF;
+                letter-spacing: 0.02rem;
+                text-align: center;
+                line-height: 0.72rem;
+            }
+        }
+    }
+}
+
+.back_bar {
+    height: 1.12rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 0.02rem solid #bbbbbb;
+    background: #ffffff;
+    z-index: 1;
+
+    p {
+        font-size: 0.28rem;
+        text-align: center;
+        line-height: 1.12rem;
+    }
+}
+
+.block {
+    height: 1.32rem;
+    width: 100%;
+}
+
+.star {
+    font-size: 0.28rem;
+    color: #E02020;
+    margin-right: 0.1rem;
+    margin-left: auto;
+}
+
+.input_btn_main {
+    margin-top: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.selectblock_title {
+    display: flex;
+    align-items: center;
+
+    .name {
+        font-family: PingFangSC-Regular;
+        font-size: 0.32rem;
+        color: #000000;
+        letter-spacing: 0;
+        line-height: 0.44rem;
+    }
+}
+
+.selectblock {
+    display: flex;
+    align-items: center;
+    width: 4.54rem;
+    height: 0.8rem;
+    background: #FFFFFF;
+    border: 0.02rem solid #DCE2E9;
+    border-radius: 0.04rem;
+    border-radius: 0.04rem;
+    font-family: PingFangSC-Regular;
+    font-size: 0.32rem;
+    color: #000000;
+    letter-spacing: 0.02rem;
+    padding-left: 0.4rem;
+
+    margin-right: 0.6rem;
+    p {
+        font-family: PingFangSC-Regular;
+        font-size: 0.32rem;
+        color: #C8CED6;
+        letter-spacing: 0.02rem;
+        // margin-left: 0.4rem;
+    }
+
+    img {
+        width: 0.12rem;
+        height: 0.2rem;
+        margin-left: auto;
+        margin-right: 0.4rem;
+    }
+
+
+}
+
+.selectblock_title {
+    margin-bottom: 0.3rem;
+
+    textarea {
+        width: 4.14rem;
+        height: 1.8rem;
+        border: none;
+        background: #FFFFFF;
+        border: 0.02rem solid #DCE2E9;
+        border-radius: 0.04rem;
+        border-radius: 0.04rem;
+        font-family: PingFangSC-Regular;
+        font-size: 0.32rem;
+        color: #000000;
+        letter-spacing: 0.02rem;
+        padding-left: 0.4rem;
+        margin-right: 0.6rem;
+        padding-top: 0.18rem;
+        padding-right: 0.4rem;
+    }
+
+    input {
+        width: 4.54rem;
+        height: 0.8rem;
+        border: none;
+        background: #FFFFFF;
+        border: 0.02rem solid #DCE2E9;
+        border-radius: 0.04rem;
+        border-radius: 0.04rem;
+        font-family: PingFangSC-Regular;
+        font-size: 0.32rem;
+        color: #000000;
+        letter-spacing: 0.02rem;
+        padding-left: 0.4rem;
+        margin-right: 0.6rem;
+    }
+}
+
+.single_block_pay {
+    width: 6.3rem;
+    margin: 0 auto;
+    margin-top: 0.4rem;
+
+    .single_block_pay_single {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.4rem;
+
+        p {
+            font-family: PingFangSC-Regular;
+            font-size: 0.32rem;
+            color: #000000;
+            letter-spacing: 0;
+        }
+
+        .paynumber {
+            margin-left: auto;
+        }
+
+        .red {
+            font-family: PingFangSC-Regular;
+            font-size: 0.32rem;
+            color: #E02020;
+            letter-spacing: 0;
+            text-align: right;
+        }
+
+    }
+
+    .center {
+        border-bottom: 0.02rem solid #DCE2E9;
+        padding-bottom: 0.4rem;
+    }
+}
+
+.application {
+    font-family: PingFangSC-Medium;
+    font-size: 0.4rem;
+    color: #06433C;
+    letter-spacing: 0.02rem;
+    text-align: center;
+}
+
+.icon_left::before,
+.icon_right::after {
+    background-image: linear-gradient(90deg, #FFFFFF 0%, #06433C 100%);
+    content: "";
+    vertical-align: middle;
+    display: inline-block;
+    width: 0.51rem;
+    height: 0.03rem;
+}
+
+.icon_left::after,
+.icon_right::before {
+    vertical-align: middle;
+    content: "";
+    background: #06433C;
+    display: inline-block;
+    width: 0.08rem;
+    height: 0.08rem;
+}
+
+.icon_left::before {
+    margin-right: 0.06rem;
+}
+
+.icon_left::after {
+    margin-right: 0.42rem;
+}
+
+.icon_right::before {
+    margin-left: 0.42rem;
+}
+
+.icon_right::after {
+    margin-left: 0.06rem;
+    background-image: linear-gradient(-90deg, #FFFFFF 0%, #06433C 100%);
+}
+
+.pay_suc{
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.70);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    .pay_suc_main{
+        width: 4rem;
+        height: 2.76rem;
+        background: #FFFFFF;
+border-radius: 0.08rem;
+border-radius: 0.08rem;
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+margin: auto;
+img{
+    width: 1.16rem;
+    height: 1.16rem;
+    margin: 0 auto;
+    display: block;
+    margin-top: 0.4rem;
+    margin-bottom: 0.3rem;
+}
+p{
+    font-family: PingFangSC-Regular;
+font-size: 0.36rem;
+color: #000000;
+letter-spacing: 0;
+text-align: center;
+}
+    }
+}

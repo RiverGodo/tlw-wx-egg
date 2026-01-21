@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>线上联考查分</title>
+  <% include ../component/common_meta.html %>
+  <link rel="stylesheet" href="/css/total/score_rank.css">
+</head>
+
+<body>
+  <div id="app" v-cloak>
+    <div class="header">
+      <img class="r" src="/img/sup_s.png" alt="">
+      <p class="m1">{{title_name1}}</p>
+      <p class="m2">{{title_name2}}</p>
+    </div>
+    <div class="content">
+      <div class="_border">
+        <div class="rank">
+          <div class="my_rank"> 您好！您参与的是{{pro_info}}<span
+              style="color: #00A874">{{type}}{{subject_type}}</span>考试，总得分为：<span
+              style="color: #00A874">{{score_info.sumScore}}</span>，您在{{provinceName}}排名情况如下：</div>
+          <div id="myChart" class="echarts"></div>
+          <div class="h6">您在本省<span>排名前{{toPercent}}</span></div>
+          <!-- <p class="less" v-if="show_less">
+            您本次考试成绩距离{{provinceName}}高考一本分数线<span style="color: #00A874">{{score_info.scoreGap}}</span>分，
+            由于本次联考试卷难度较高考稍大，因此您的考分相对偏低。
+            现在距离高考还有<span id="time" style="color: #00A874">{{timeShow}}</span>天，还请继续加油哦！
+          </p>
+          <p class="more" v-if="!show_less">
+            您本次考试成绩超过{{provinceName}}高考一本分数线<span style="color: #00A874">{{score_info.scoreGap}}</span>分，
+            恭喜您在本次联考中取得了优异的成绩,请继续保持。
+            现在距离高考还有<span id="time" style="color: #00A874">{{timeShow}}</span>天，还请继续加油哦！
+          </p> -->
+        </div>
+        <!-- <div class="service" style="position:relative">
+                    <div style="display:none" class="join_club">
+                        <img :src="qun_url" alt="">
+                        <div style="margin-bottom: 20px;">扫描二维码加群</div>
+                        <div @click=close>关闭</div>
+                    </div>
+                    <div class="title">个性化诊断服务</div>
+                    <div class="contener" style="text-indent: 0.6rem">需要个性化分析与诊断服务的同学注意啦！现在申请加入联考答疑学习群，将试卷或问题拍照上传后，可以申请专业的答疑老师进行解答与分析，群内还会分享高考各阶段的复习资料，欢迎你加入！</div>
+                    <div class="join" @click=join_club>立即加入</div>
+                </div> -->
+        <div class="subject_low" style="font-size:36px">
+          <!-- <div class="pd">您此次考试 <span style="color: #F6BC02">{{subject}}</span>成绩偏低，建议进行一些针对性的复习，因此为您推荐了一些提分课程，希望对您的复习有所帮助：
+                    </div> -->
+          <div class="pd" style="color: #fff">
+            系统计算并分析了你的成绩与排名，发现以下复习资料超级适合你哦~<br>
+            快去选1本吧！<br>
+            希望下次排名可以更高哦~
+          </div>
+          <img class="down_arrow1" src="/img/down_arrow.png" alt="">
+        </div>
+        <div class="recommend_other">
+          <div style="position:relative;overflow: hidden;" class="item" v-for="item in book_list_show" @click=jumpUrlBook(item.link)>
+            <img :src="item.url" width="100%" height="100%" alt="">
+          </div>
+          <!-- <div style="position:relative" class="item" v-for="item in class_list" @click=jumpUrl(item.book_id,item.price)>
+                        <div class="showCode" style="display:none">
+                            <div @click=close_code class="show-code-close">X</div>
+                            <img class="_header" :src=item.teacher_img_url alt="">
+                            <div class="_title">
+                                <span class="subject">{{item.subject_short_name}}</span>
+                                <span class="grade">{{item.grade_name}}</span>
+                                <span class="class_name" style="width: 3.8rem;">{{item.title}}</span>
+                            </div>
+                            <img class="code" :src="item.qrcode_url" alt="">
+                            <div class="_close">长按扫描小程序码</div>
+                        </div>
+                        <div>
+                            <div class="class_info">
+                                <span class="subject">{{item.subject_short_name}}</span>
+                                <span class="grade">{{item.grade_name}}</span>
+                                <span class="class_name">{{item.title}}</span>
+                            </div>
+                            <div class="goods_info">
+                                <div class="heads"><img class="head" :src="!!item.teacher_img_url ? item.teacher_img_url : '/img/tl.jpg'" alt=""></div>
+                                <div class="teacher">
+                                    <div class="author">{{item.teacher_name}}</div>
+                                    <div class="bug_count">
+                                        <span class="people" style="margin-right:20px;">{{item.buy_count < 100 ? (100 + item.buy_count) : item.buy_count}}人报名</span>
+                                        <img style="width: 40px;height: 30px;" src="/img/visit.png" alt="">
+                                        <span class="people">{{item.read_count}}</span>
+                                    </div>
+                                </div>
+                                <div class="price">
+                                    <div v-if="price" class="_price"><span class="now_price">¥{{item.price}}</span><span
+                                            class="before" style="text-decoration:line-through">¥{{item.original_price}}</span></div>
+                                    <div v-if="free" class="_price" style="color:#2EBF07;font-size: 31px;letter-spacing: 0.25px;text-align: center;font-family: PingFangSC-Medium;">免费</div>
+                                    <div v-if="xuefen" class="study_score"><img src="/img/subject-detail-credit.png"
+                                            alt="">
+                                        学分抵</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> -->
+        </div>
+      </div>
+      <div class="footer">
+        <img class="leaf1" src="/img/leaf1.png" alt="">
+        <img class="leaf2" src="/img/leaf2.png" alt="">
+      </div>
+    </div>
+
+    <script src="/js/view-mode.js"></script>
+    <script src="https://sfile.tledu100.com/js/libs/echarts.common.min.js"></script>
+    <script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+    <script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+    <script>
+      var app = new Vue({
+        el: '#app',
+        data: {
+          grade: ["高一", "高二", "高三", "初一", "初二", "初三", "小学", "其他", "高中", "初中"],
+          subject_name: ['语', '数', '英', '史', '地', '政', '物', '化', '生', '科', '文综', '理综', '基', '其他'],
+          grade_name: "",
+          timeShow: 0,
+          type: "",
+          subject: "",
+          subject_type: '',
+          show_less: false,
+          xuefen: false,
+          curriculum_id_list: [],
+          book_list_show:[],
+          book_list: {
+            lk: [{
+                url: "https://sfile.tledu100.com/tl-english-web/prod_img/f949df30dde811e9843967d47cbdc1ba.png",
+                link: "https://shop42498212.youzan.com/v2/goods/35z9j5oymrxa4"
+              },
+              {
+                url: "https://sfile.tledu100.com/tl-english-web/prod_img/09b228a0dde911e9843967d47cbdc1ba.png",
+                link: "https://shop42498212.youzan.com/v2/goods/2fu7kgarzkq18"
+              },
+              {
+                url: "https://sfile.tledu100.com/tl-english-web/prod_img/16145320dde911e9843967d47cbdc1ba.png",
+                link: "https://shop42498212.youzan.com/v2/goods/365e7ollvk9e4"
+              }
+            ],
+            wk: [{
+                url: "https://sfile.tledu100.com/tl-english-web/prod_img/213d8870dde911e9843967d47cbdc1ba.png",
+                
+                link: "https://shop42498212.youzan.com/v2/goods/2xfay4dehdqcc"
+              },
+              {
+                url: "https://sfile.tledu100.com/tl-english-web/prod_img/30840e30dde911e9843967d47cbdc1ba.png",
+                link: "https://shop42498212.youzan.com/v2/goods/35z8hklwy40x8"
+                
+              },
+              {
+                url: "https://sfile.tledu100.com/tl-english-web/prod_img/3ada3c10dde911e9843967d47cbdc1ba.png",
+                
+                link: "https://shop42498212.youzan.com/v2/goods/2fxv7rm9v0c1o"
+              }
+            ],
+            zj: [{
+                url: "https://sfile.tledu100.com/tl-english-web/prod_img/4514cba0dde911e9843967d47cbdc1ba.png",
+                link: "https://shop42498212.youzan.com/v2/goods/2g0bjzez9dr1o"
+              },
+              {
+                url: "https://sfile.tledu100.com/tl-english-web/prod_img/50bca6d0dde911e9843967d47cbdc1ba.png",
+                link: "https://shop42498212.youzan.com/v2/goods/27a9btaia8xu4"
+              },
+              {
+                url: "https://sfile.tledu100.com/tl-english-web/prod_img/5be9acb0dde911e9843967d47cbdc1ba.png",
+                link: "https://shop42498212.youzan.com/v2/goods/2xlhvosl61p4s"
+              }
+            ]
+          },
+          class_list: [],
+          provinceName: "",
+          score_info: {
+            sumScore: 0,
+            scoreGap: 0,
+            percent: 0,
+            subjectList: []
+          },
+          pro_info: '“超级全能生”2019高考全国卷26省2018年12月联考',
+          title_name1: '',
+          title_name2: '',
+          qun_url: '/img/lk_search.jpg'
+        },
+        computed: {
+          toPercent() {
+            var point = this.score_info.percent
+            if (point == 0) {
+              return 0;
+            }
+            var str = Number(point * 100).toFixed();
+            str += "%";
+            return str
+          }
+        },
+        mounted() {
+          this.setLog("open_page", "score_rank", 0) //记录打开页面
+          this.get_time()
+          //获取学生排名信息
+          let id = window.location.search.split("=")[1];
+          axios.post('https://api.tledu100.com/exam_signup/api/v2/nceeQuery/getUserLkpmData', {
+            pm_id: Number(id),
+            token: "<%=token%>"
+          }).then(res => {
+            if (res.data.res_code === 1) {
+              this.score_info = res.data.data
+              this.type = this.score_info.exam_type;
+              this.subject_type = this.score_info.subject_type;
+              this.subject = this.score_info.subjectList.join(",");
+              this.pro_info = this.score_info.pageInfo.lk_name;
+              this.title_name1 = this.score_info.pageInfo.title_name1;
+              this.title_name2 = this.score_info.pageInfo.title_name2;
+              this.qun_url = this.score_info.pageInfo.qun_url;
+              this.provinceName = this.score_info.province;
+              if (this.score_info.courselist.length > 5) {
+                this.curriculum_id_list = this.score_info.courselist.slice(5)
+                this.class_detail()
+              }
+              if (this.score_info.scoreGap <= 0) {
+                this.show_less = true
+                this.score_info.scoreGap = 0 - this.score_info.scoreGap
+              } else {
+                this.show_less = false
+              }
+              this.drawLine();
+              // 判断推荐书籍
+              if(this.subject_type == "文科"){
+                this.book_list_show = this.book_list.wk
+              }
+              else if(this.subject_type == "理科"){
+                this.book_list_show = this.book_list.lk
+              }else{
+                this.book_list_show = this.book_list.zj
+              }
+            }
+          })
+        },
+        methods: {
+          class_detail() {
+            axios.post("https://api.tledu100.com/exam_signup/api/book/getCurriculumListByIds", {
+              curriculum_id_list: this.curriculum_id_list
+            }).then(res => {
+              if (res.data.res_code == 1) {
+                this.class_list = res.data.msg
+                this.class_list.forEach((item, index) => {
+                  if (!item.teacher_name) {
+                    item.teacher_name = "暂无教师"
+                  }
+                  if (item.point_price != 0) {
+                    this.xuefen = !this.xuefen
+                  }
+                  if (item.price != 0) {
+                    this.free = false
+                    this.price = true
+                  }
+                  if (item.title.length >= 13) {
+                    item.title = item.title.substr(0, 15) + ".."
+                    this.grade.forEach((item1, index) => {
+                      item.grade_id == index ? item.grade_name = item1 : ""
+                    })
+                    this.subject_name.forEach((item1, index) => {
+                      item.subject_id == index ? item.subject_name = item1 : ""
+                    })
+                  }
+                })
+              }
+            })
+          },
+          drawLine() {
+            // 基于准备好的dom，初始化echarts实例
+            let myChart = echarts.init(document.getElementById('myChart'))
+            // 绘制图表
+            myChart.setOption({
+              tooltip: {
+                trigger: 'axis'
+              },
+              title: {
+                left: 'center',
+                text: '我的分数' + this.score_info.sumScore,
+                textStyle: {
+                  color: 'red',
+                  fontStyle: 'normal',
+                  fontWeight: 'bold',
+                  fontFamily: 'sans-serif',
+                  fontSize: 22
+                }
+              },
+              xAxis: {
+                type: 'category',
+                axisLabel: {
+                  interval: 6,
+                  showMinLabel: true,
+                  showMaxLabel: true,
+                  fontSize: 22
+                },
+                data: this.score_section(),
+                name: "分数",
+                nameTextStyle: {
+                  color: "red",
+                  fontSize: 22,
+                  padding: 0
+                }
+              },
+              yAxis: {
+                axisLabel: {
+                  interval: 0,
+                  min: 1,
+                  fontSize: 22,
+                  margin: 2
+                },
+                type: "value",
+                name: "各分段人数",
+                nameTextStyle: {
+                  color: "red",
+                  fontSize: 22,
+                  padding: 10
+                }
+              },
+              grid: {
+                left: 85
+              },
+              series: [{
+                symbolSize: 10,
+                data: this.user_count(),
+                type: 'line',
+                symbol: 'none',
+                smooth: true,
+                markLine: {
+                  lineStyle: {
+                    normal: {
+                      type: 'solid',
+                      color: 'red',
+                    },
+                  },
+                  data: [
+                    [{
+                        name: '',
+                        yAxis: 0,
+                        xAxis: this.get_student_section(),
+                        symbol: 'circle'
+                      },
+                      {
+                        name: '',
+                        yAxis: this.get_height(),
+                        xAxis: this.get_student_section(),
+                        symbol: 'circle'
+                      },
+                    ],
+                  ],
+                }
+              }, ]
+            });
+          },
+          //获取每个分段人数
+          user_count() {
+            let arr = []
+            this.score_info.lkUserCount.forEach(item => {
+              arr.push(item.user_count)
+            });
+            return arr
+          },
+          //获取所有分段
+          score_section() {
+            let arr = []
+            var str = ""
+            this.score_info.lkUserCount.forEach(item => {
+              str = item.end_score
+              arr.push(str)
+            });
+            return arr
+          },
+          //获取学生分数对应分段
+          get_student_section() {
+            var str = ""
+            this.score_info.lkUserCount.forEach(item => {
+              if (this.score_info.sumScore >= item.start_score && this.score_info.sumScore <= item.end_score)
+                str = item.end_score
+            });
+            return str
+          },
+          //获取分数对应高度
+          get_height() {
+            var count = null
+            this.score_info.lkUserCount.forEach(item => {
+              if (this.score_info.sumScore >= item.start_score && this.score_info.sumScore <= item.end_score)
+                count = item.user_count
+            });
+            return count
+          },
+          join_club() {
+            document.querySelector('.join_club').style.display = 'block';
+            this.setLog("function_web", "jia_qun", 0)
+          },
+          close() {
+            document.querySelector('.join_club').style.display = 'none';
+          },
+          jumpUrlBook(url) {
+            window.location.href = url
+          },
+          jumpUrl(book_id, price) {
+            window.event ? window.event.cancelBubble = true : e.stopPropagation();
+            if (price > 0) {
+              if (book_id === 2991) {
+                window.location.href = "/tlmall/detail?exam_id=111&o=list&sale_id=1"
+              } else if (book_id === 2930) {
+                window.location.href = "/tlmall/detail?exam_id=110&o=list&sale_id=1"
+              }
+            } else {
+              document.querySelector(".showCode").style.display = "block"
+            }
+            this.setLog("function_web", "click_lessons", book_id)
+          },
+          close_code() {
+            window.event ? window.event.cancelBubble = true : e.stopPropagation();
+            document.querySelector(".showCode").style.display = "none"
+          },
+          //高考倒计时
+          get_time() {
+            var timedate = new Date("6,6,2020");
+            var now = new Date();
+            var date = timedate.getTime() - now.getTime(); //得出的为毫秒
+            var time = Math.ceil(date / (1000 * 60 * 60 * 24)); //1000 * 60 * 60 * 24一天的秒数
+            if (time > 0) {
+              this.timeShow = time
+            }
+          },
+          //记录点击推荐课程日志
+          setLog(_event_name, _event_value, _event_args) {
+            let id = window.location.search.split("=")[1];
+            axios.post('https://api.tledu100.com/exam_signup/api/v2/log/setLog', {
+              token: "<%=token%>",
+              event_name: _event_name,
+              event_value: _event_value,
+              event_args: _event_args == 0 ? "id=" + id : _event_args,
+            }).then(res => {
+              if (res.data.res_code === 1) {} else if (res.data.res_code < -900) {
+                axios.get("/clear_token").then(res => {
+                  if (res.data.res_code == 1) {
+                    // window.location.reload()
+                  }
+                })
+              }
+            })
+          }
+        }
+      })
+    </script>
+</body>
+
+</html>

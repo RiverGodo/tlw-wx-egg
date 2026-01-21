@@ -1,0 +1,28 @@
+<script>
+     Vue.component('orthogon-tag', {
+     props:{
+          tag:{
+               type:String,
+               default:"01"
+          },
+          title:{
+               type:String,
+               default:"适用地区"
+          },
+          content:{
+               type:String,
+               default:"全国卷I/全国卷II、III"
+          }
+     },
+     template: ` 
+     <div class="orthogon_tag">
+         <div class="tag">
+               <span>{{tag}}</span>
+         </div>
+         <div class="title">{{title}}</div>
+         <div class="content">{{content}}</div>
+     </div>
+     `
+ })
+
+</script>

@@ -1,0 +1,229 @@
+.bg {
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7); }
+  .bg img {
+    display: block;
+    width: 60%;
+    margin: 0.6rem auto; }
+
+.content img {
+  vertical-align: middle;
+  width: 100%; }
+
+.exam {
+  text-align: center;
+  background: #d8d8d8; }
+  .exam .examEnter {
+    padding: 0.1rem  0.4rem 0.7rem;
+    background: #082245;
+    color: #fff;
+    text-align: left; }
+    .exam .examEnter p {
+      font-size: 0.28rem;
+      line-height: 0.5rem;
+      padding-bottom: 0.4rem; }
+      .exam .examEnter p strong {
+        color: #e2c151; }
+    .exam .examEnter a {
+      text-decoration: none;
+      height: 0.6rem;
+      display: inline-block;
+      background: transparent;
+      text-align: center;
+      line-height: 0.62rem;
+      -webkit-border-radius: 2rem;
+      border-radius: 2rem;
+      font-size: 0.28rem; }
+  .exam .share {
+    width: 1.8rem;
+    border: 2px solid #fff;
+    color: #fff;
+    margin-right: 0.3rem; }
+  .exam .want {
+    width: 3rem;
+    border: 2px solid #e2c151;
+    color: #e2c151; }
+
+.shareWant {
+  font-size: 0;
+  text-align: center; }
+  .shareWant img {
+    width: 0.36rem;
+    margin-right: 0.2rem; }
+
+.advantage {
+  background: #f5f5f5;
+  height: 8.2rem;
+  padding-left: 0.1rem; }
+  .advantage li {
+    font-size: 0.28rem;
+    line-height: 0.52rem;
+    height: 2.34rem;
+    width: 22%;
+    background: #028058;
+    color: #fff;
+    float: left;
+    margin-left: 2%;
+    margin-bottom: 2%;
+    padding: 0.5rem 0.1rem;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    text-align: center; }
+  .advantage h2 {
+    font-size: 0.4rem;
+    text-align: center;
+    height: 2.8rem;
+    line-height: 2.8rem;
+    margin-left: -0.1rem; }
+  .advantage strong {
+    font-size: 1.2rem;
+    color: #028058; }
+
+.arrange img {
+  width: 100%;
+  vertical-align: middle; }
+
+header {
+  width: 100%;
+  height: 8.72rem;
+  background: #124A3C;
+  -webkit-background-size: 100% 100%;
+  background-size: 100% 100%; }
+
+header .swiper-container {
+  width: 95%;
+  padding-top: 0.5rem; }
+
+header .swiper-slide {
+  background-position: center;
+  -webkit-background-size: 130% 120%;
+  background-size: 130% 120%;
+  width: 60%; }
+
+header .swiper-slide img {
+  display: block;
+  width: 100%; }
+
+header .swiper-button-next, .swiper-button-prev {
+  width: 10%;
+  height: 2rem; }
+
+.grant {
+  height: 100%;
+  width: 100%;
+  text-align: center;
+  background: #f5f5f5;
+  padding-top: 1rem; }
+  .grant img {
+    margin-bottom: 0.4rem;
+    width: 80%; }
+  .grant p {
+    border: 1px solid #2d62ab;
+    width: 6.85rem;
+    height: 1.84rem;
+    -webkit-border-radius: 0.05rem;
+    border-radius: 0.05rem;
+    margin: 0.2rem auto 0;
+    font-size: 0.28rem;
+    padding: 0.2rem;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    line-height: 0.5rem;
+    text-align: left; }
+    @media screen and (max-width: 640px) {
+      .grant p {
+        width: 6.2rem; } }
+    .grant p strong {
+      color: #ef6e30;
+      font-size: 0.4rem; }
+  .grant span {
+    padding: 0.32rem 0 0.7rem;
+    display: block;
+    margin: 0 auto;
+    font-size: 0.23rem;
+    color: #376093; }
+    @media screen and (max-width: 640px) {
+      .grant span {
+        line-height: 0.4rem;
+        padding: 0.32rem 0 0 0; } }
+
+.student ul {
+  height: 4.2rem;
+  background: #00aa73;
+  font-size: 0.26rem;
+  padding: 0.56rem 0.4rem;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box; }
+
+.student li {
+  color: #fff;
+  line-height: 0.56rem; }
+
+.super {
+  padding: 0.80rem 0.56rem 0.62rem;
+  background: #072344;
+  color: #fff;
+  font-size: 0.24rem;
+  margin-bottom: 1.1rem; }
+  .super h2 {
+    height: 2rem;
+    font-size: 0.42rem;
+    text-align: center;
+    line-height: 2rem; }
+  .super img {
+    width: 1.5rem;
+    margin-right: 0.5rem; }
+    @media screen and (max-width: 640px) {
+      .super img {
+        width: 1.2rem;
+        margin-right: 0.3rem; } }
+  .super p {
+    line-height: 0.52rem; }
+  .super strong {
+    color: #FFC107;
+    font-weight: 400; }
+  .super ul {
+    height: 1.56rem;
+    padding-top: 0.44rem; }
+  .super li {
+    float: left;
+    padding: 0 0.22rem;
+    background: #525233;
+    -webkit-border-radius: 0.3rem;
+    border-radius: 0.3rem;
+    margin-right: 0.21rem;
+    margin-bottom: 0.2rem;
+    height: 0.36rem;
+    line-height: 0.36rem; }
+  .super .commun {
+    margin-right: 0; }
+
+.sign {
+  height: 1.1rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  z-index: 998; }
+  .sign a {
+    display: block;
+    text-decoration: none;
+    height: 0.7rem;
+    width: 94%;
+    text-align: center;
+    line-height: 0.7rem;
+    background: #2e9270;
+    border: 1px solid #2e9270;
+    color: #fff;
+    -webkit-border-radius: 0.05rem;
+    border-radius: 0.05rem;
+    font-size: 0.34rem;
+    margin: 0.22rem auto 0; }
+    @media screen and (max-width: 640px) {
+      .sign a {
+        width: 6rem; } }

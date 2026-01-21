@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>我的订单</title>
+  <link rel="stylesheet" href="/css/total/order_list.css">
+  <% include ../component/_common_tongji.html %>
+  <% include ../component/common_meta.html %>
+</head>
+
+<body>
+  <div class="pcStyle">
+    <div class="content">
+      <div class="person">
+        <div class="per_left">
+          <img src='/img/9_02.png' alt="">
+          <p><%=user_info.userInfo.realname%></p>
+          <span><%=user_info.userInfo.phone%></span>
+        </div>
+        <a href="/tlmall/address?address_origin=order">
+          <div class="address">
+            收货地址
+          </div>
+        </a>
+        
+      </div>
+      <div class="per_right">
+        <p class="money">助学金
+          <span onclick="handleGetShareMoney()"><%=user_info.userInfo.total_money%></span></p>
+        <p class="invitation">成功邀请
+          <span><%=user_info.userInfo.count%></span> 位好友</p>
+      </div>
+      <div class="my_order">
+        我的订单
+      </div>
+      <% user_info.userInfo.order_info.forEach(function(item){ %>
+        <a class="order_detail" href="/tlmall/order_detail?order_id=<%=item.order_id%>">
+          <div class="order_list">
+            <p class="title"> <%=item.exam_name%></p>
+            <p class="order_info"><% if(item.subject) {%><span><%=item.subject%></span><%}%>
+            <p>￥<%=item.order_price%></p>
+            <img src="/img/right.png" alt="">
+            <% if(item.state==0){ %>
+              <span class="fail_pay" >未支付</span>
+            <%}%>
+          </div>
+        </a>
+      <%})%>
+    </div>
+  </div>
+  <% include ../component/common_js.html %>
+  <!-- Initialize Swiper -->
+  <script>    
+    function handleGetShareMoney(){
+      location.href = '/tlmall/check_detail';
+    }
+  </script>
+  <!-- 控制电脑还是手机的显示效果 -->
+  <script src="/js/view-mode.js" ></script> 
+</body>
+</html>

@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel='stylesheet' href='/css/increment/topicsheet.css' />
+    <link rel="stylesheet" href="https://jhyl-static-file.oss-cn-hangzhou.aliyuncs.com/mtta_web_test/js/swiper.min.css">
+    <link rel="stylesheet" href="/css/vue_component.css">
+    <title>图书押题卷系统</title>
+    <% include ../component/common_meta.html %>
+</head>
+
+<body>
+    <div id="app"  v-cloak>
+        <tips-modal :is-show="this.paysuccess" ref="references"  :page-type="pagetype" ></tips-modal>
+        <% include ../component/common_loading.html %>
+        <% if(active.length == 0 || typedata.versionOrder.data.version_list[0].type == 3){ %>
+        <div class="swiper-container swiper1">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="/img/increment/swiper/swiper1.png" alt=""></div>
+                <div class="swiper-slide"><img src="/img/increment/swiper/swiper2.png" alt=""></div>
+                <div class="swiper-slide"><img src="/img/increment/swiper/swiper3.png" alt=""></div>
+                <div class="swiper-slide"><img src="/img/increment/swiper/swiper4.png" alt=""></div>
+                <div class="swiper-slide"><img src="/img/increment/swiper/swiper5.png" alt=""></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+        <div class="selectblock">
+            <div class="maindesc">
+                <% if(typedata.versionOrder.data.version_list[0].type == 3 ){ %>
+                    <% if(active.length != 0){ %>
+                        <div class="version">
+                            <div class="img">
+                                <% if(active[0].version_id == 2){ %>
+                                    <img src="/img/volume/card/card2.png">
+                                <% }else if(active[0].version_id == 3){ %>
+                                    <img src="/img/volume/card/card3.png">
+                                <% }else if(active[0].version_id == 4){ %>
+                                    <img src="/img/volume/card/card4.png">
+                                <% }else if(active[0].version_id == 5){ %>
+                                    <img src="/img/volume/card/card5.png">
+                                <% } %>
+                            </div>
+                            <div class="title">
+                                2020高考命题预测与题临考押题卷【<%=active[0].version_name%>版】
+                            </div >
+                        </div>
+                    <% }else{ %>
+                        <div class="application"><span class="icon_left"></span>选择版本<span  class="icon_right"></span></div>
+                            <div v-if="showswiper" style="margin-left: 0.3rem;" class="swiper-container2 swiper2">
+                                <div class="swiper-wrapper">
+                                    <div v-if="vid != <%=realtypedata.versionOrder.data.version_list[0].id %>" @click="selectType('<%=realtypedata.versionOrder.data.version_list[0].id %>')" class="swiper-slide">
+                                        <swiper-vo-item img-src="/img/increment/edition/editiong.jpg" title="2020高考命题预测与题临考押题卷高级版"
+                                            :bg-img="swiperbg[0]" :btn-title="swipertitle[0]">
+                                        </swiper-vo-item>
+                                    </div>
+                                    <div v-else class="swiper-slide">
+                                        <swiper-vo-item img-src="/img/increment/edition/editiong.jpg" title="2020高考命题预测与题临考押题卷高级版"
+                                            :btn-title="swipertitle2[0]">
+                                        </swiper-vo-item>
+                                    </div>
+                                    <div v-if="vid != <%=realtypedata.versionOrder.data.version_list[1].id %>" @click="selectType('<%=realtypedata.versionOrder.data.version_list[1].id %>')"  class="swiper-slide">
+                                        <swiper-vo-item img-src="/img/increment/edition/editionc.jpg" title="2020高考命题预测与题临考押题卷超级版"
+                                            :bg-img="swiperbg[1]" :btn-title="swipertitle[1]">
+                                        </swiper-vo-item>
+                                    </div>
+                                    <div v-else  class="swiper-slide">
+                                        <swiper-vo-item img-src="/img/increment/edition/editionc.jpg" title="2020高考命题预测与题临考押题卷超级版"
+                                            :btn-title="swipertitle2[1]">
+                                        </swiper-vo-item>
+                                    </div>
+                                    <div v-if="vid != <%=realtypedata.versionOrder.data.version_list[2].id %>" @click="selectType('<%=realtypedata.versionOrder.data.version_list[2].id %>')" class="swiper-slide">
+                                        <swiper-vo-item img-src="/img/increment/edition/editionq.jpg" title="2020高考命题预测与题临考押题卷全能版"
+                                            :bg-img="swiperbg[2]" :btn-title="swipertitle[2]">
+                                        </swiper-vo-item>
+                                    </div>
+                                    <div v-else class="swiper-slide">
+                                        <swiper-vo-item img-src="/img/increment/edition/editionq.jpg" title="2020高考命题预测与题临考押题卷全能版"
+                                            :btn-title="swipertitle2[2]">
+                                        </swiper-vo-item>
+                                    </div>
+                                    <div v-if="vid != <%=realtypedata.versionOrder.data.version_list[3].id %>" @click="selectType('<%=realtypedata.versionOrder.data.version_list[3].id %>')" class="swiper-slide">
+                                        <swiper-vo-item img-src="/img/increment/edition/editionj.jpg" title="2020高考命题预测与题临考押题卷决胜版"
+                                            :bg-img="swiperbg[3]" :btn-title="swipertitle[3]">
+                                        </swiper-vo-item>
+                                    </div>
+                                    <div v-else class="swiper-slide">
+                                        <swiper-vo-item img-src="/img/increment/edition/editionj.jpg" title="2020高考命题预测与题临考押题卷决胜版"
+                                            :btn-title="swipertitle2[3]">
+                                        </swiper-vo-item>
+                                    </div>
+                                    <div class="swiper-slide"></div>
+                                </div>
+                            </div>
+                    <% } %>
+                <% }else{ %>
+                    <div class="version">
+                        <div class="img">
+                            <% if(typedata.versionOrder.data.version_list[0].id == 2){ %>
+                                <img src="/img/volume/card/card2.png">
+                            <% }else if(typedata.versionOrder.data.version_list[0].id == 3){ %>
+                                <img src="/img/volume/card/card3.png">
+                            <% }else if(typedata.versionOrder.data.version_list[0].id == 4){ %>
+                                <img src="/img/volume/card/card4.png">
+                            <% }else if(typedata.versionOrder.data.version_list[0].id == 5){ %>
+                                <img src="/img/volume/card/card5.png">
+                            <% } %>
+                        </div>
+                        <div class="title">
+                            2020高考命题预测与题临考押题卷【<%=typedata.versionOrder.data.version_list[0].name%>版】
+                        </div >
+                    </div>
+                <% } %>
+                <div class="application"><span class="icon_left"></span>产品详情<span  class="icon_right"></span></div>
+                <img class="yati" src="/img/increment/yatibanner.jpg" alt="">
+                <p class="upnumber">一套真正能<span>提分</span>的押题卷是怎样的？</p>
+                <vo-intro-item info-src="/img/increment/voitro1.png" font-src="/img/increment/voitro1end.png"
+                    content="高考从一模二模数据中，发现备考盲区，给考生设置高考陷阱。我们从全国联考中，发现大部分考生会在哪些命题陷阱上栽跟头，还原真实高考，达到命题的统一。"></vo-intro-item>
+                <vo-intro-item info-src="/img/increment/voitro2end.png" font-src="/img/increment/voitro2.png"
+                    content="历经17个环节、200+小时在线教研、89天打磨而成基于五年高考命题规律研究及2019-2020学年350万人次联考数据，形成重难点命题知识图谱、易错点命题知识图谱、2020年命题趋势图谱。">
+                </vo-intro-item>
+                <vo-intro-item info-src="/img/increment/voitro3end.png" font-src="/img/increment/voitro3.png"
+                    content="以“超级全能生”联考350万2020届考生联考大数据为支撑，用数据告诉你，高考可能在哪里给你“下套”！</br></br>“超级全能生”是教学考试杂志社、图书38套、课程帮等相关单位共同创建的联考品牌。它依托教学考试杂志社的中高考命题和备考研究成果，借助图书38套的专业教辅出版与推广渠道，结合课程帮5年来专注新高考改革地区解决方案与技术服务平台。</br></br>其备考命题团队在试题研发过程中，招募教研团队3000余人，完成研发项目80多个、参与教师4082人次、教研2321次、教研时长3120小时、研发成果1500多套。自2015年以来，在全国已成功组织了数十次大型考试，吸引了数千所学校、数百万考生参与。">
+                </vo-intro-item>
+                <div class="application"><span class="icon_left"></span>产品组成<span  class="icon_right"></span></div>
+                <product-item bg-src="/img/increment/titleback/greenback.png" bg-title="高级版包含内容" bg-color="#F1F9F7" border-color="#DAEEEA"
+                    :product-item="productData.prduct1"></product-item>
+                <product-item bg-src="/img/increment/titleback/originback.png" bg-title="超级版包含内容（包括以上内容↑）"  bg-color="#FFFAEB" border-color="#F8ECC5"
+                    :product-item="productData.prduct2"></product-item>
+                <product-item bg-src="/img/increment/titleback/blueback.png" bg-title="全能版包含内容（包括以上内容↑）" bg-color="#E6F8FF" border-color="#CBEAF7"
+                    :product-item="productData.prduct3"></product-item>
+                <product-item bg-src="/img/increment/titleback/populback.png" bg-title="决胜版包含内容（包括以上内容↑）" bg-color="#F8F6FF" border-color="#E2DEEF"
+                    :product-item="productData.prduct4"></product-item>
+                    <div class="application"><span class="icon_left"></span>产品介绍<span  class="icon_right"></span></div>
+                <template v-for="item in product_intro.slice(0,this.shownumber)">
+                    <product-intro-item style="margin-top:20px" :bg-src="item.bg_src" :tab-color="item.tab_color" :middle="item.middle" :state="item.state" :bg-title="item.bg_title" :product-item="item.product_item"> </product-intro-item>
+                </template>
+                <div v-show="shownumber == 4" @click="shownumber = 20" class="morebtn">
+                    <p>查看更多介绍</p>
+                </div>
+                <div class="application"><span class="icon_left"></span>适用范围<span  class="icon_right"></span></div>
+                <div class="endflex">
+                    <orthogon-tag ></orthogon-tag>
+                    <orthogon-tag tag="02" title="适用人群" content="2020届高考考生"></orthogon-tag>
+                </div>
+                <div class="application"><span class="icon_left"></span>适用科目<span  class="icon_right"></span></div>
+                <div class="endflex">
+                    <orthogon-tag title="文科" content="语、数、英、文科综合"></orthogon-tag>
+                    <orthogon-tag tag="02" title="理科" content="语、数、英、理科综合"></orthogon-tag>
+                </div>
+                <img class="deliverytime" src="/img/increment/deliverytime.png" alt="">
+                <img class="everyyear" src="/img/increment/everyyear.jpg" alt="">
+            </div>
+
+            <div id="typewind" style="display: none;" class="type_wind">
+                <div class="type_wind_main">
+                    <img src="<%=avatar%>" alt="">
+                    <p class="title">选择押题卷版本</p>
+                    <% for (let j = 0; j < realtypedata.versionOrder.data.version_list.length; j++) { %>
+                    <div onclick="selectType('<%=realtypedata.versionOrder.data.version_list[j].id %>','<%=realtypedata.versionOrder.data.version_list[j].price %>')"
+                        id='select<%=realtypedata.versionOrder.data.version_list[j].id %>' class="type_single_block">
+                        <p> <%=realtypedata.versionOrder.data.version_list[j].name %></p>
+                    </div>
+                    <% } %>
+                    <div class="buttom_select">
+                        <p onclick="handleSelect()">确认</p>
+                        <p @click="handlePayActive3('<%= coupon %>')">立即激活</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tabbar">
+                <div class="tabbar_first">
+                    <div onclick="handleConsultation(1)" class="right">
+                        <img src="/img/increment/linetell.png" alt="">
+                        <p>在线咨询</p>
+                    </div>
+                    <% if(typedata.versionOrder.data.version_list[0].type == 3){ %>
+                        <% if(active.length != 0){ %>
+                            <% if(active[0].is_exchange == 0){ %>
+                                <div @click="handleActive()" class="left">
+                                    <p>立即兑换</p>
+                                </div>
+                            <% }else{ %>
+                                <div @click="handlePayActive3('<%= coupon %>')" class="left">
+                                    <p>立即购买</p>
+                                </div>
+                            <% } %>
+                        <% }else{ %>
+                            <div @click="handlePayActive3('<%= coupon %>')" class="left">
+                                <p>立即购买</p>
+                            </div>
+                        <% } %>
+                    <% }else{ %>
+                        <div onclick="handleimActive()" class="left">
+                            <p>付费激活</p>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        <% }else{ %>
+        <div style="background:url(/img/increment/authheader.png) no-repeat; background-size: 100%;"
+            class="topic_issheet_top">
+            <div class="topic_issheet_top_left">
+                <img src="<%=avatar%>" alt="">
+                <p><%=name%></p>
+            </div>
+        </div>
+        <div class="topic_issheet">
+            <div class="topic_from">
+                <img class="card_header_img" src="/img/increment/activetsetpaper.png" alt="">
+                <div class="topic_from_right">
+                    <p class="tops_title">2020高考命题预测与题临考押题卷【{{swipername[<%=versionid%>]}}】</p>
+                </div>
+            </div>
+            <div class="myget">
+                <div class="application"><span class="icon_left"></span>包含以下内容<span  class="icon_right"></span></div>
+                <div class="myget_main">
+                    <product-item :bg-color="activeBack.back<%=versionid%>" :border-color="activeBack.border<%=versionid%>"  :product-item="activedata.prduct<%=versionid%>"></product-item>
+                </div>
+                <div class="to_upgrade">
+                    <% if(versionid === 5){ %>
+                       
+                    <% }else{ %>
+                        <img class="upimg" src="/img/increment/moretype.png" alt="">
+                        <div onclick="handleUp()" class="up_btn">
+                            <p >去升级</p>
+                            <img src="/img/increment/greenrightarrow.png" alt="">
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+            <div class="tabbar">
+                <div class="tabbar_first">
+                    <div onclick="handleConsultation(2)" class="right">
+                        <img src="/img/increment/linetell.png" alt="">
+                        <p>在线咨询</p>
+                    </div>
+                    <div onclick="handleExchange()" class="left">
+                        <p>兑换押题卷</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="display: none;" onclick="hideUpWind()" id="upgrademain" class="upgrade_main">
+            <p class="upgrade_title">请选择升级版本</p>
+            <div class="select_sheet">
+                <% for(let p = 0; p < realtypedata.versionOrder.data.version_list.length; p++){ %>
+                <% if(versionid + 1 === realtypedata.versionOrder.data.version_list[p].id ){ %>
+                <div onclick="upSelectType('<%= realtypedata.versionOrder.data.version_list[p].id %>','<%= realtypedata.versionOrder.data.version_list[p].price %>')"
+                    id="selectid<%= realtypedata.versionOrder.data.version_list[p].id %>"
+                    class="select_sheet_single active">
+                    <p> <%= realtypedata.versionOrder.data.version_list[p].name %></p>
+                </div>
+                <% }else{ %>
+                <% if(versionid >=  realtypedata.versionOrder.data.version_list[p].id){ %>
+                <div id="selectid<%= realtypedata.versionOrder.data.version_list[p].id %>"
+                    class="select_sheet_single noactive">
+                    <p> <%= realtypedata.versionOrder.data.version_list[p].name %></p>
+                </div>
+                <% }else{ %>
+                <div onclick="upSelectType('<%= realtypedata.versionOrder.data.version_list[p].id %>','<%= realtypedata.versionOrder.data.version_list[p].price %>')"
+                    id="selectid<%= realtypedata.versionOrder.data.version_list[p].id %>" class="select_sheet_single">
+                    <p> <%= realtypedata.versionOrder.data.version_list[p].name %></p>
+                </div>
+                <% } %>
+                <% } %>
+                <% } %>
+            </div>
+            <div class="sheet_text">
+
+            </div>
+            <div class="sheet_btn">
+                <p onclick="handlesuUpdata()">确认升级</p>
+            </div>
+
+        </div>
+        <div style="display: none;" id="upsuccess" class="upgrade_wind">
+            <div class="upgrade_wind_main">
+                <div class="top">
+                    <p class="title">升级成功</p>
+                    <p class="desc">您的押题卷版本已升级至全能版</p>
+                </div>
+                <div onclick="hideUpSuccess()" class="end">
+                    <p>确认</p>
+                </div>
+            </div>
+        </div>
+        <% } %>
+        <div class="block">
+
+        </div>
+        <% if(typedata.versionOrder.data.version_list[0].type == 3){ %>
+        <div onclick="handleReservation()" class="suspension">
+            <img src="/img/increment/floatwindow.png" alt="">
+        </div>
+        <% } %>
+        <div style="display:none" class="checkWxpay">
+            <p class="title">确认支付？</p>
+            <div class="checkWxpay_btn">
+                <div class="left">
+                    <p>取消</p>
+                </div>
+                <div class="right">
+                    <p>确认</p>
+                </div>
+            </div>
+        </div>
+        <div id="reservationwind" style="display: none;" class="reservation_wind">
+            <div class="reservation_main">
+                <img class="top_img" src="<%=avatar%>" alt="">
+                <p class="title">2020高考命题预测与题临考押题卷【<span class="isselectspan"></span>】</p>
+                <div class="center_type">
+                    <div class="pay_center">
+                        <p>价格：<span id="realprice"></span></p>
+                    </div>
+                    <div class="pay_card">
+                        <p class="typeleft">优惠券：</p>
+                        <div class="pay_card_right">
+                            <% if(coupon == 0){ %>
+                                <p onclick="handleReceive()">去领取</p>
+                            <% }else{ %>
+                                <p id="discount">-5元</p>
+                            <% } %>
+                            <img src="" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="select_center">
+                    <% if(coupon == 0){ %>
+                        <p>价格 ¥<span id="countprice"></span></p>
+                    <% }else{ %>
+                        <p>劵后价格 ¥<span id="discountprice"></span></p>
+                    <% } %>
+                </div>
+                <div onclick="handleReserPay()" class="pay_btn">
+                    <p>确认支付</p>
+                </div>
+            </div>
+        </div>
+        <popup ref="newpopup">
+            <div class="single_pop_top">
+                <div @click="selectType('<%=realtypedata.versionOrder.data.version_list[0].id %>')" class="single_pop">
+                    <img class="single_pop_img" src="/img/increment/edition/editiong.jpg" alt="">
+                    <div class="single_pop_right">
+                        <p>2020高考命题预测与题临考押题卷【高级版】</p>
+                        <img v-show="vid == <%=realtypedata.versionOrder.data.version_list[0].id %>" src="/img/increment/select2.png" alt="">
+                    </div>
+                </div>
+                <div @click="selectType('<%=realtypedata.versionOrder.data.version_list[1].id %>')" class="single_pop">
+                    <img class="single_pop_img" src="/img/increment/edition/editionc.jpg" alt="">
+                    <div class="single_pop_right">
+                        <p>2020高考命题预测与题临考押题卷【超级版】</p>
+                        <img v-show="vid == <%=realtypedata.versionOrder.data.version_list[1].id %>" src="/img/increment/select2.png" alt="">
+                    </div>
+                </div>
+                <div @click="selectType('<%=realtypedata.versionOrder.data.version_list[2].id %>')" class="single_pop">
+                    <img class="single_pop_img" src="/img/increment/edition/editionq.jpg" alt="">
+                    <div class="single_pop_right">
+                        <p>2020高考命题预测与题临考押题卷【全能版】</p>
+                        <img v-show="vid == <%=realtypedata.versionOrder.data.version_list[2].id %>" src="/img/increment/select2.png" alt="">
+                    </div>
+                </div>
+                <div @click="selectType('<%=realtypedata.versionOrder.data.version_list[3].id %>')" class="single_pop">
+                    <img class="single_pop_img" src="/img/increment/edition/editionj.jpg" alt="">
+                    <div class="single_pop_right">
+                        <p>2020高考命题预测与题临考押题卷【决胜版】</p>
+                        <img v-show="vid == <%=realtypedata.versionOrder.data.version_list[3].id %>" src="/img/increment/select2.png" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="single_pop_end">
+                <div @click="handleClose()" class="single_pop_end_left">
+                    <p>确定</p>
+                </div>
+                <div @click="handlePayActive3('<%= coupon %>')" class="single_pop_end_right">
+                    <p>立即购买</p>
+                </div>
+            </div>
+        </popup>
+    </div>
+
+</body>
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src="https://jhyl-static-file.oss-cn-hangzhou.aliyuncs.com/mtta_web_test/js/swiper.min.js"> </script>
+<script src="https://jic.talkingdata.com/app/h5/v1?appid=BB76658DE86D4C6FAC53D5AB1AD6E616&vc=1.0"></script>
+<% include ../component/component/vo-intro-item.html %>
+<% include ../component/component/swiper-vo-item.html %>
+<% include ../component/component/product-item.html %>
+<% include ../component/component/product-intro-item.html %>
+<% include ../component/component/orthogon-tag.html %>
+<% include ../component/component/tips-modal.html %>
+<% include ../component/component/popup.html %>
+
+<script src="/js/number.js"></script>
+<script>
+    let active_id = 0
+    var app = new Vue({
+        el: '#app',
+        data: {
+            paysuccess:false,
+            ceshi: 123,
+            vid:parseInt('<%=cardtype%>'),
+            pagetype:2,
+            shownumber:4,
+            showswiper:true,
+            activeBack:{
+                back2:"#F1F9F7",
+                border2:"#DAEEEA",
+                back3:"#FFFAEB",
+                border3:"#F8ECC5",
+                back4:"#E6F8FF",
+                border4:"#CBEAF7",
+                back5:"#F8F6FF",
+                border5:"#E2DEEF"
+            },
+            swipername1:{
+                name2:"高级版",
+                name3:"超级版",
+                name4:"全能版",
+                name5:"决胜版"
+            },
+            swipername:["","","高级版","超级版","全能版","决胜版"],
+            productData: {
+                prduct1: [{
+                        type: 1, //1实物 2线上 3电子
+                        title: "押题卷（A/B卷）8套",
+                        info: "每科2套，共8套，高度贴合高考卷，100%原创，A卷B卷互相补充"
+                    },
+                    {
+                        type: 1,
+                        title: "标准答题卡",
+                        info: "8张，标准双色印刷，仿真演练手不生"
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册",
+                        info: "文科/理科，逐题详解，深度剖析，规范答题，明确评分标准"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题解题方法手册",
+                        info: "文科/理科，解密高考命题规律，揭示答题套路方法"
+                    },
+                    {
+                        type: 1,
+                        title: "高考阅卷评分标准及解密攻略",
+                        info: "解读高考评分标准，针对性考场得分攻略"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题逻辑与图-知识图谱",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-重难点手册",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-易错点手册",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "个性化诊断报告",
+                        info: "在线测评，个性诊断，检查知识漏洞"
+                    },
+                    {
+                        type: 2,
+                        title: "临考押题分析课",
+                        info: "语文、数学、英语，串讲押题卷、命题逻辑、高度分析重难点、解密出题陷阱"
+                    },
+                    {
+                        type: 3,
+                        title: "图书会员Plus",
+                        info: "会员每月专属50元优惠券，免费会员专属内容，定期领取高考资料包"
+                    }
+                ],
+                prduct2: [{
+                        type: 1,
+                        title: "临考急救单词卡",
+                        info: "甄选500-700个高频重难点课标词，方便携带，考前多背5~10分"
+                    },
+                    {
+                        type: 1,
+                        title: "临考15天必背4页纸",
+                        info: "将高中3年的学科考点浓缩在4页纸上，临考梳理知识点，攻克主要考点"
+                    },
+                    {
+                        type: 3,
+                        title: "命题人密卷提取卡",
+                        info: "每科1套，共4套，考前10天，综合市场上押题卷内容，进行临考“反押题”，特别结合新热点及新素材命制形成密卷"
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前必背范文",
+                        info: "高分作文范例，借鉴得分亮点，规避失分原因，让你的作文高分出道！"
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前必背范文",
+                        info: "精选常考话题作文范文，借鉴金句、精彩用词，明确考生得分点"
+                    },
+                    {
+                        type: 2,
+                        title: "在线答疑辅导",
+                        info: "语文、数学、英语，针对押题卷进行考生答疑辅导，让考生真正“吃透”每一道题"
+                    },
+                    {
+                        type: 2,
+                        title: "在线特训营",
+                        info: "语文、数学、英语，每科7天在线特训，高考重点专项题型集中练，高效进行能力提升"
+                    },
+                    {
+                        type: 3,
+                        title: "志愿填报家长预习卡",
+                        info: "为高考志愿填报提供智能化服务，推荐给学生更适合填报的院校、专业"
+                    },
+                    {
+                        type: 1,
+                        title: "状元福卡",
+                        info: "精美状元福卡，寓意考生考试顺利、金榜题名"
+                    }
+                ],
+                prduct3: [{
+                        type: 2,
+                        title: "英语作文批改权益5次",
+                        info: "图书资深合作教师，对考生英语作文进行精心批改"
+                    },
+                    {
+                        type: 2,
+                        title: "语文作文批改权益5次",
+                        info: "图书资深合作教师，对考生语文作文进行精心批改"
+                    }
+                ],
+                prduct4: [{
+                        type: 1,
+                        title: "临考押题重难点卷（A/B卷）",
+                        info: "每科2套，共12套，总结学生答题中易失分点、重难点，包含高考命题重难点手册"
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题易错点卷（A/B卷）",
+                        info: "每科2套，共12套，提取易错点知识形成细目表，包含高考命题易错点手册"
+                    },
+                    {
+                        type: 2,
+                        title: "考前抢分课",
+                        info: "三主科名师授课，讲解考前要抓的考点重点、题型解题策略"
+                    }
+                ]
+            },
+            swiperbg:[
+                "linear-gradient(170deg, #39CCC3 0%, #0B887B 100%)",
+                "linear-gradient(173deg, #FFCF68 0%, #E1755A 100%)",
+                "linear-gradient(173deg, #8EE0F2 0%, #2B8AAF 100%)",
+                "linear-gradient(173deg, #8DA3D8 0%, #5C699D 100%)"
+            ],
+            swipertitle:[
+                "选择高级版",
+                "选择超级版",
+                "选择全能版",
+                "选择决胜版"
+            ],
+            swipertitle2:[
+                "已选高级版",
+                "已选超级版",
+                "已选全能版",
+                "已选决胜版"
+            ],
+            product_intro:[
+                {
+                    bg_src:"/img/volume/home/intro_red.png",
+                    state:1,
+                    bg_title:"图书38套联合教学考试杂志社原创A、B两套押题卷",
+                    tab_color:"linear-gradient(0deg, #F0586C 0%, #D60506 100%)",
+                    product_item:[
+                        "以2020年《考试大纲》《考试说明》为依据",
+                        "以“超级全能生”联考大数据为依托",
+                        "300位高考命题研究专家及高三教师",
+                        "历经17个环节、200+小时在线教研、89天打磨而成",
+                        "A卷B卷互相映衬补充，押题双保险"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/1.png",
+                        height:"2.49rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_yellow.png",
+                    state:2,
+                    bg_title:"标准答题卡 答题、涂卡提前练",
+                    tab_color:"linear-gradient(0deg, #EFBA18 1%, #E59700 99%);",
+                    product_item:[
+                        "完全依照高考真题答题卡标准制作",
+                        "双色印刷，考前仿真演练",
+                        "提前避免因涂卡错误而丢分"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/2.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_suntan.png",
+                    state:1,
+                    bg_title:"答案全能解析手册 思路清晰、答题规范",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "帮助考生掌握解题思路，进行规范答题",
+                        "明了评分标准的答案详解",
+                        "通过命题、审题、解析三方人员的不同视角，为学生从不同角度解题提供新思路"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/3.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_green.png",
+                    state:1,
+                    bg_title:"高考命题解题方法手册 敲黑板、划重点",
+                    tab_color:" linear-gradient(0deg, #2F6A63 3%, #003D35 97%)",
+                    product_item:[
+                        "押题卷命题及审题老师联合《教学考试》杂志作者",
+                        "总结各科疑难知识，典型方法、解题技巧",
+                        "帮助考生在考前记忆重点、练习解题方法技巧"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/4.png",
+                        height:"2.49rem"
+                    }
+                    
+                },
+
+                {
+                    bg_src:"/img/volume/home/intro_red.png",
+                    state:2,
+                    bg_title:"高考阅卷评分标准及解题攻略",
+                    tab_color:"linear-gradient(0deg, #F0586C 0%, #D60506 100%)",
+                    product_item:[
+                        "特聘教学经验丰富的学科教师",
+                        "对试卷进行全方位分析",
+                        "解读试卷评分标准",
+                        "指点考前试卷答题技巧"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/5.png",
+                        height:"2.83rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_suntan.png",
+                    state:1,
+                    bg_title:"个性化诊断报告 检查知识漏洞",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "选择“录答案”，将所做答案录入系统，系统才能给出成绩和诊断哦。",
+                        "选择“看解析”，可以看试题的详细解析，还可将错题加入错题本呢。",
+                        "选择“看诊断”，里面有针对本套试卷答题情况的详细诊断和排名哦。",
+                        "针对不足查漏补缺，请看“错题本”",
+                        "分析能力差距，总结知识漏洞",
+                        "考前“临阵磨枪”，助力提分"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/6.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_yellow.png",
+                    state:1,
+                    bg_title:"临考押题分析课 换个角度看问题",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "经验丰富的学科教师对试卷进行精细解析",
+                        "解读试卷命题逻辑、集中分析重难点",
+                        "解密出题陷阱、预测高考趋势",
+                        "帮助考生提高应试能力"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/7.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_green.png",
+                    state:1,
+                    bg_title:"命题人密卷",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "临考综合分析市面已有押题卷内容",
+                        "针对高考命题组“反押题”过程",
+                        "高考前10天推送",
+                        "进行补充出题，更权威、更科学"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/8.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_red.png",
+                    state:1,
+                    bg_title:"临考押题重难点卷（A/B卷）",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "分析近五年高考真题命题规律",
+                        "总结学生答题中易失分点、重难点",
+                        "提取重难点知识作为前期命制试卷的细目表",
+                        "帮助学生临考冲刺，预测押题"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/9.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_yellow.png",
+                    state:2,
+                    bg_title:"临考押题易错点卷（A/B卷）",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "分析近五年高考真题命题规律",
+                        "总结学生答题中知识掌握情况",
+                        "提取易错点知识形成细目表",
+                        "命制试卷帮助学生临考冲刺，预测押题"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/10.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_suntan.png",
+                    state:1,
+                    bg_title:"临考急救单词卡",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "甄选高频重难点课标词",
+                        "卡片印刷，方便携带",
+                        "考前再次巩固重点单词"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/11.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_green.png",
+                    state:1,
+                    bg_title:"临考15天熟背4页纸",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "梳理高三各学科重要核心知识点",
+                        "将高中三年的学科考点以“大细目”分类",
+                        "每个大细目下附带具体知识",
+                        "临考梳理知识点，攻克主要考点"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/12.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_red.png",
+                    state:1,
+                    bg_title:"临考押题重难点卷（A/B卷）",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "语文、数学、英语",
+                        "每科7天考前特训营",
+                        "高考重点专项题型集中练",
+                        "高效进行能力提升"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/13.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_yellow.png",
+                    state:1,
+                    bg_title:"在线答疑辅导",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "3主科针对临考押题卷",
+                        "进行考生针对性答疑辅导",
+                        "让考生真正“吃透”每一道题"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/14.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_suntan.png",
+                    state:1,
+                    bg_title:"语文/英语考前背范文",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "高分作文范例",
+                        "借鉴得分亮点",
+                        "借鉴金句、精彩用词",
+                        "明确考生得分点"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/15.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_green.png",
+                    state:1,
+                    bg_title:"作文批改权益 语文、英语各5次",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "图书资深合作教师",
+                        "对考生作文进行精心批改",
+                        "助力作文更上一层楼"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/16.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_red.png",
+                    state:1,
+                    bg_title:"考前抢分课",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "3主科进行名师授课",
+                        "讲解考前要抓的考点重点、题型解题策略",
+                        "汲取课程精华",
+                        "在不该丢分的地方1分不丢"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/17.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_yellow.png",
+                    state:1,
+                    bg_title:"图书会员Plus",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "会员每月专属50元优惠券",
+                        "购书及其他产品可立即抵扣",
+                        "免费浏览会员专属内容",
+                        "定期领取高考资料包"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/18.png",
+                        height:"1.8rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_suntan.png",
+                    state:1,
+                    bg_title:"状元福卡",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "精美状元福卡",
+                        "随身携带",
+                        "寓意考生考试顺利、金榜题名"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/19.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+                {
+                    bg_src:"/img/volume/home/intro_green.png",
+                    state:1,
+                    bg_title:"志愿填报家长预习卡",
+                    tab_color:"linear-gradient(0deg, #C79F68 3%, #A27D47 97%)",
+                    product_item:[
+                        "为高考志愿填报提供智能化服务",
+                        "让家长提前预习高考志愿填报流程",
+                        "推荐给学生更适合填报的院校、专业",
+                        "填报志愿更科学、更简单"
+                    ],
+                    middle:{
+                        img:"/img/increment/prductionillustration/20.png",
+                        height:"2.75rem"
+                    }
+                    
+                },
+
+                
+            ],
+            activedata:{
+                prduct2:[
+                {
+                        type: 1, //1实物 2线上 3电子
+                        title: "押题卷（A/B卷）8套",
+                        info: "每科2套，共8套，高度贴合高考卷，100%原创，A卷B卷互相补充"
+                    },
+                    {
+                        type: 1,
+                        title: "标准答题卡",
+                        info: "8张，标准双色印刷，仿真演练手不生"
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册",
+                        info: "文科/理科，逐题详解，深度剖析，规范答题，明确评分标准"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题解题方法手册",
+                        info: "文科/理科，解密高考命题规律，揭示答题套路方法"
+                    },
+                    {
+                        type: 1,
+                        title: "高考阅卷评分标准及解密攻略",
+                        info: "解读高考评分标准，针对性考场得分攻略"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题逻辑与图-知识图谱",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-重难点手册",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-易错点手册",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "个性化诊断报告",
+                        info: "在线测评，个性诊断，检查知识漏洞"
+                    },
+                    {
+                        type: 2,
+                        title: "临考押题分析课",
+                        info: "语文、数学、英语，串讲押题卷、命题逻辑、高度分析重难点、解密出题陷阱"
+                    },
+                    {
+                        type: 3,
+                        title: "图书会员Plus",
+                        info: "会员每月专属50元优惠券，免费会员专属内容，定期领取高考资料包"
+                    }
+                ],
+                prduct3:[
+                {
+                        type: 1, //1实物 2线上 3电子
+                        title: "押题卷（A/B卷）8套",
+                        info: "每科2套，共8套，高度贴合高考卷，100%原创，A卷B卷互相补充"
+                    },
+                    {
+                        type: 1,
+                        title: "标准答题卡",
+                        info: "8张，标准双色印刷，仿真演练手不生"
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册",
+                        info: "文科/理科，逐题详解，深度剖析，规范答题，明确评分标准"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题解题方法手册",
+                        info: "文科/理科，解密高考命题规律，揭示答题套路方法"
+                    },
+                    {
+                        type: 1,
+                        title: "高考阅卷评分标准及解密攻略",
+                        info: "解读高考评分标准，针对性考场得分攻略"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题逻辑与图-知识图谱",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-重难点手册",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-易错点手册",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "个性化诊断报告",
+                        info: "在线测评，个性诊断，检查知识漏洞"
+                    },
+                    {
+                        type: 2,
+                        title: "临考押题分析课",
+                        info: "语文、数学、英语，串讲押题卷、命题逻辑、高度分析重难点、解密出题陷阱"
+                    },
+                    {
+                        type: 3,
+                        title: "图书会员Plus",
+                        info: "会员每月专属50元优惠券，免费会员专属内容，定期领取高考资料包"
+                    },
+                    {
+                        type: 1,
+                        title: "临考急救单词卡",
+                        info: "甄选500-700个高频重难点课标词，方便携带，考前多背5~10分"
+                    },
+                    {
+                        type: 1,
+                        title: "临考15天必背4页纸",
+                        info: "将高中3年的学科考点浓缩在4页纸上，临考梳理知识点，攻克主要考点"
+                    },
+                    {
+                        type: 3,
+                        title: "命题人密卷提取卡",
+                        info: "每科1套，共4套，考前10天，综合市场上押题卷内容，进行临考“反押题”，特别结合新热点及新素材命制形成密卷"
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前必背范文",
+                        info: "高分作文范例，借鉴得分亮点，规避失分原因，让你的作文高分出道！"
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前必背范文",
+                        info: "精选常考话题作文范文，借鉴金句、精彩用词，明确考生得分点"
+                    },
+                    {
+                        type: 2,
+                        title: "在线答疑辅导",
+                        info: "语文、数学、英语，针对押题卷进行考生答疑辅导，让考生真正“吃透”每一道题"
+                    },
+                    {
+                        type: 2,
+                        title: "在线特训营",
+                        info: "语文、数学、英语，每科7天在线特训，高考重点专项题型集中练，高效进行能力提升"
+                    },
+                    {
+                        type: 3,
+                        title: "志愿填报家长预习卡",
+                        info: "为高考志愿填报提供智能化服务，推荐给学生更适合填报的院校、专业"
+                    },
+                    {
+                        type: 1,
+                        title: "状元福卡",
+                        info: "精美状元福卡，寓意考生考试顺利、金榜题名"
+                    }
+                ],
+                prduct4:[
+                {
+                        type: 1, //1实物 2线上 3电子
+                        title: "押题卷（A/B卷）8套",
+                        info: "每科2套，共8套，高度贴合高考卷，100%原创，A卷B卷互相补充"
+                    },
+                    {
+                        type: 1,
+                        title: "标准答题卡",
+                        info: "8张，标准双色印刷，仿真演练手不生"
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册",
+                        info: "文科/理科，逐题详解，深度剖析，规范答题，明确评分标准"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题解题方法手册",
+                        info: "文科/理科，解密高考命题规律，揭示答题套路方法"
+                    },
+                    {
+                        type: 1,
+                        title: "高考阅卷评分标准及解密攻略",
+                        info: "解读高考评分标准，针对性考场得分攻略"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题逻辑与图-知识图谱",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-重难点手册",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-易错点手册",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "个性化诊断报告",
+                        info: "在线测评，个性诊断，检查知识漏洞"
+                    },
+                    {
+                        type: 2,
+                        title: "临考押题分析课",
+                        info: "语文、数学、英语，串讲押题卷、命题逻辑、高度分析重难点、解密出题陷阱"
+                    },
+                    {
+                        type: 3,
+                        title: "图书会员Plus",
+                        info: "会员每月专属50元优惠券，免费会员专属内容，定期领取高考资料包"
+                    },
+                    {
+                        type: 1,
+                        title: "临考急救单词卡",
+                        info: "甄选500-700个高频重难点课标词，方便携带，考前多背5~10分"
+                    },
+                    {
+                        type: 1,
+                        title: "临考15天必背4页纸",
+                        info: "将高中3年的学科考点浓缩在4页纸上，临考梳理知识点，攻克主要考点"
+                    },
+                    {
+                        type: 3,
+                        title: "命题人密卷提取卡",
+                        info: "每科1套，共4套，考前10天，综合市场上押题卷内容，进行临考“反押题”，特别结合新热点及新素材命制形成密卷"
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前必背范文",
+                        info: "高分作文范例，借鉴得分亮点，规避失分原因，让你的作文高分出道！"
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前必背范文",
+                        info: "精选常考话题作文范文，借鉴金句、精彩用词，明确考生得分点"
+                    },
+                    {
+                        type: 2,
+                        title: "在线答疑辅导",
+                        info: "语文、数学、英语，针对押题卷进行考生答疑辅导，让考生真正“吃透”每一道题"
+                    },
+                    {
+                        type: 2,
+                        title: "在线特训营",
+                        info: "语文、数学、英语，每科7天在线特训，高考重点专项题型集中练，高效进行能力提升"
+                    },
+                    {
+                        type: 3,
+                        title: "志愿填报家长预习卡",
+                        info: "为高考志愿填报提供智能化服务，推荐给学生更适合填报的院校、专业"
+                    },
+                    {
+                        type: 1,
+                        title: "状元福卡",
+                        info: "精美状元福卡，寓意考生考试顺利、金榜题名"
+                    },
+                    {
+                        type: 2,
+                        title: "英语作文批改权益5次",
+                        info: "图书资深合作教师，对考生英语作文进行精心批改"
+                    },
+                    {
+                        type: 2,
+                        title: "语文作文批改权益5次",
+                        info: "图书资深合作教师，对考生语文作文进行精心批改"
+                    }
+                ],
+                prduct5:[
+                {
+                        type: 1, //1实物 2线上 3电子
+                        title: "押题卷（A/B卷）8套",
+                        info: "每科2套，共8套，高度贴合高考卷，100%原创，A卷B卷互相补充"
+                    },
+                    {
+                        type: 1,
+                        title: "标准答题卡",
+                        info: "8张，标准双色印刷，仿真演练手不生"
+                    },
+                    {
+                        type: 1,
+                        title: "答案全能解析手册",
+                        info: "文科/理科，逐题详解，深度剖析，规范答题，明确评分标准"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题解题方法手册",
+                        info: "文科/理科，解密高考命题规律，揭示答题套路方法"
+                    },
+                    {
+                        type: 1,
+                        title: "高考阅卷评分标准及解密攻略",
+                        info: "解读高考评分标准，针对性考场得分攻略"
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题逻辑与图-知识图谱",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-重难点手册",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "高考命题规律与学-易错点手册",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "个性化诊断报告",
+                        info: "在线测评，个性诊断，检查知识漏洞"
+                    },
+                    {
+                        type: 2,
+                        title: "临考押题分析课",
+                        info: "语文、数学、英语，串讲押题卷、命题逻辑、高度分析重难点、解密出题陷阱"
+                    },
+                    {
+                        type: 3,
+                        title: "图书会员Plus",
+                        info: "会员每月专属50元优惠券，免费会员专属内容，定期领取高考资料包"
+                    },
+                    {
+                        type: 1,
+                        title: "临考急救单词卡",
+                        info: "甄选500-700个高频重难点课标词，方便携带，考前多背5~10分"
+                    },
+                    {
+                        type: 1,
+                        title: "临考15天必背4页纸",
+                        info: "将高中3年的学科考点浓缩在4页纸上，临考梳理知识点，攻克主要考点"
+                    },
+                    {
+                        type: 3,
+                        title: "命题人密卷提取卡",
+                        info: "每科1套，共4套，考前10天，综合市场上押题卷内容，进行临考“反押题”，特别结合新热点及新素材命制形成密卷"
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前必背范文",
+                        info: "高分作文范例，借鉴得分亮点，规避失分原因，让你的作文高分出道！"
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前必背范文",
+                        info: "精选常考话题作文范文，借鉴金句、精彩用词，明确考生得分点"
+                    },
+                    {
+                        type: 2,
+                        title: "在线答疑辅导",
+                        info: "语文、数学、英语，针对押题卷进行考生答疑辅导，让考生真正“吃透”每一道题"
+                    },
+                    {
+                        type: 2,
+                        title: "在线特训营",
+                        info: "语文、数学、英语，每科7天在线特训，高考重点专项题型集中练，高效进行能力提升"
+                    },
+                    {
+                        type: 3,
+                        title: "志愿填报家长预习卡",
+                        info: "为高考志愿填报提供智能化服务，推荐给学生更适合填报的院校、专业"
+                    },
+                    {
+                        type: 1,
+                        title: "状元福卡",
+                        info: "精美状元福卡，寓意考生考试顺利、金榜题名"
+                    },
+                    {
+                        type: 2,
+                        title: "英语作文批改权益5次",
+                        info: "图书资深合作教师，对考生英语作文进行精心批改"
+                    },
+                    {
+                        type: 2,
+                        title: "语文作文批改权益5次",
+                        info: "图书资深合作教师，对考生语文作文进行精心批改"
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题重难点卷（A/B卷）",
+                        info: "每科2套，共12套，总结学生答题中易失分点、重难点，包含高考命题重难点手册"
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题易错点卷（A/B卷）",
+                        info: "每科2套，共12套，提取易错点知识形成细目表，包含高考命题易错点手册"
+                    },
+                    {
+                        type: 2,
+                        title: "考前抢分课",
+                        info: "三主科名师授课，讲解考前要抓的考点重点、题型解题策略"
+                    }
+                ]
+            }
+              
+        },
+        methods: {
+            selectType(id){
+                TDAPP.onEvent("首页预订卡选择版本");
+                this.vid = id
+                active_id = parseInt(id)
+            },
+            handlePayActive3(type){
+                TDAPP.onEvent("首页点击立即购买进入预订卡兑换页");
+                if (active_id == 0) {
+                    this.$refs.newpopup.openData()
+                } else {
+                    window.location.href = "/resexchange_card?n=<%=no%>&type=" + active_id
+                }
+            },
+            handleClose(){
+                this.$refs.newpopup.clearData()
+            }
+        },
+        mounted() {
+            if (parseInt('<%=cardtype%>')) {
+                active_id = parseInt(parseInt('<%=cardtype%>'))
+            }
+            // console.log(document.documentElement.clientWidth);
+            let widtds = 120
+            if (document.documentElement.clientWidth > 1000) {
+                widtds = 380
+            }
+            var mySwiper2 = new Swiper('.swiper-container2', {
+                slidesPerView: 3,
+                spaceBetween: widtds,
+            })
+            
+        },
+    })
+   
+    let upgrade_id = parseInt('<%=versionid%>') + 1
+    let reserveprice = 0
+    let oldreserveprice = 0
+    let realcoupon = 0
+
+    <% if(typedata.versionOrder.data.version_list[0].type == 3){ %>
+        TDAPP.onEvent("预订卡首页");
+    <% } else { %>
+       <% if (active.length == 0) { %>
+            TDAPP.onEvent("普通卡首页"); 
+       <% }else{ %>
+            TDAPP.onEvent("普通卡已激活页");
+       <% } %>
+    <% } %>
+       
+
+    function handleSelect() {
+        TDAPP.onEvent("首页点击选择押题卷版本");
+        if (active_id != 0) {
+            for (let i = 0; i < document.getElementsByClassName('type_single_block').length; i++) {
+                if (document.getElementsByClassName('type_single_block')[i].className == 'type_single_block active') {
+                    for (let p = 0; p < document.getElementsByClassName('isselectspan').length; p++) {
+                        document.getElementsByClassName('isselectspan')[p].innerHTML = document.getElementsByClassName(
+                            'type_single_block')[i].getElementsByTagName('p')[0].innerHTML
+                    }
+                }
+            }
+            document.getElementById('selecttype').style.display = 'none'
+            document.getElementById('isselecttype').style.display = 'block'
+        }
+        document.getElementById('typewind').style.display = 'none'
+    }
+
+    function payWX(res3) {
+        if (typeof WeixinJSBridge == "undefined") {
+            if (document.addEventListener) {
+                document.addEventListener('WeixinJSBridgeReady', onBridgeReady, false);
+            } else if (document.attachEvent) {
+                document.attachEvent('WeixinJSBridgeReady', onBridgeReady);
+                document.attachEvent('onWeixinJSBridgeReady', onBridgeReady);
+            }
+        } else {
+            this.onBridgeReady(res3);
+        }
+    }
+
+    function onBridgeReady(res2) {
+        var vm = this
+        let p = {
+            "appId": res2.appId, //公众号名称，由商户传入     
+            "timeStamp": res2.timeStamp, //时间戳，自1970年以来的秒数     
+            "nonceStr": res2.nonceStr, //随机串     
+            "package": res2.package,
+            "signType": "MD5", //微信签名方式：     
+            "paySign": res2.paySign //微信签名 
+        };
+        WeixinJSBridge.invoke(
+            'getBrandWCPayRequest', p,
+            function (res) {
+                if (res.err_msg == "get_brand_wcpay_request:ok") {
+                    TDAPP.onEvent("首页普通卡激活成功");
+                    window.location.href = window.location.href + "?time=" + new Date()
+                } else {
+                    TDAPP.onEvent("首页普通卡激活失败");
+                    alert('支付失败,请刷新页面重试！');
+                }
+            }
+        );
+    }
+
+    function handleimActive() {
+        TDAPP.onEvent("首页点击付费激活");
+        document.getElementById('loadingback').style.display = "block"
+        axios.post('/dealActivation', {
+            no: parseInt('<%= no %>'),
+            vid: parseInt('<%=typedata.versionOrder.data.version_list[0].id%>'),
+            uid: 0,
+            price: 0,
+            type: 1,
+            coupon: 0,
+            oprice: parseFloat('<%=returnprice%>'),
+            nprice: parseFloat('<%=returnprice%>'),
+            user:''
+        }).then(res2 => {
+            document.getElementById('loadingback').style.display = "none"
+            if (res2.data.activaInfo.dealVation.res_code == 1) {
+                if ('<%= uid%>' == 789780) {
+                    res2.data.activaInfo.dealVation.data.token = '<%=token %>'
+                    axios.post('http://api.tledu100.com/exam_signup/api/v2/dealerActivation/wxPayTest',res2.data.activaInfo.dealVation.data).then(res3 => {
+                        if (res3.data.res_code == 1) {
+                            // this.testPay()
+                            window.location.href = window.location.href + "?time=" + new Date()
+                        }else{
+                            document.getElementById('loadingback').style.display = "none"
+                            alert(res3.data.msg)
+                        }
+                    })
+                }else{
+                    payWX(res2.data.activaInfo.dealVation.data.pay_params)
+                }
+            } else {
+                alert(res2.data.activaInfo.dealVation.msg)
+            }
+        })
+    }
+
+
+    function handleUp() {
+        TDAPP.onEvent("首页点击去升级");
+        window.location.href = "/up?n=<%=no%>"
+    }
+
+    function handlesuUpdata() {
+        TDAPP.onEvent("首页点击确认升级");
+        let prices = 0
+        let prices1 = 0
+        let prices2 = 0
+        let ads = JSON.parse('<%- JSON.stringify(realtypedata.versionOrder.data.version_list) %>')
+        for (let h = 0; h < ads.length; h++) {
+            if (ads[h].id == upgrade_id) {
+                prices1 = ads[h].price
+            }
+            if (ads[h].id == parseInt('<%=versionid%>')) {
+                prices2 = ads[h].price
+            }
+        }
+        prices = prices1 - prices2
+        document.getElementById('loadingback').style.display = "block"
+        axios.post('/dealActivation', {
+            no: parseInt('<%= no %>'),
+            vid: parseInt('<%=versionid%>'),
+            uid: upgrade_id,
+            price: prices,
+            type: 2,
+            coupon: 0,
+            oprice: prices,
+            nprice: prices,
+            user:''
+        }).then(res => {
+            document.getElementById('loadingback').style.display = "none"
+            if (res.data.activaInfo.dealVation.res_code == 1) {
+                payWX(res.data.activaInfo.dealVation.data.pay_params)
+            } else {
+                alert(res.data.activaInfo.dealVation.msg)
+            }
+        })
+
+    }
+
+    function upSelectType(id, price) {
+        event.stopPropagation();
+        for (let t = 0; t < document.getElementsByClassName('select_sheet_single').length; t++) {
+            if (document.getElementsByClassName('select_sheet_single')[t].className != "select_sheet_single noactive") {
+                document.getElementsByClassName('select_sheet_single')[t].className = "select_sheet_single"
+            }
+        }
+        document.getElementById('selectid' + id).className = "select_sheet_single active"
+        upgrade_id = parseInt(id)
+    }
+
+    function hideUpSuccess() {
+        document.getElementById('upsuccess').style.display = "none"
+    }
+
+    function hideUpWind() {
+        document.getElementById('upgrademain').style.display = 'none'
+    }
+
+    function handleExchange() {
+        TDAPP.onEvent("首页点击兑换押题卷");
+        window.location.href = '/exchange_card?n=<%= no %>'
+    }
+
+    function handleReservation() {
+        TDAPP.onEvent("首页点击领取预订卡");
+        window.location.href = '/reservation?n=<%= no %>'
+    }
+
+    function handleReceive() {
+        TDAPP.onEvent("首页点击领取预订卡");
+        window.location.href = '/reservation?n=<%= no %>'
+    }
+
+    function handleReserPay() {
+        TDAPP.onEvent("首页点击确认支付");
+        if (reserveprice <= 0) {
+            alert('支付金额错误');
+        } else {
+            document.getElementById('loadingback').style.display = "block"
+            axios.post('/dealActivation', {
+                no: parseInt('<%= no %>'),
+                vid: active_id,
+                uid: 0,
+                price: 0,
+                type: 1,
+                coupon: realcoupon,
+                oprice: oldreserveprice,
+                nprice: reserveprice,
+                user:''
+            }).then(res2 => {
+                document.getElementById('loadingback').style.display = "none"
+                if (res2.data.activaInfo.dealVation.res_code == 1) {
+                    payWX(res2.data.activaInfo.dealVation.data.pay_params)
+                } else {
+                    alert(res2.data.activaInfo.dealVation.msg)
+                }
+            })
+        }
+    }
+
+    function handleConsultation(type) {
+        if (type == 1) {
+           <% if (typedata.versionOrder.data.version_list[0].type == 3) { %>
+                TDAPP.onEvent("首页预订卡点击在线咨询");
+                window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020预订卡未付费"
+           <% }else{ %>
+                TDAPP.onEvent("首页普通卡点击在线咨询");
+                window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020普通卡未付费"
+           <% } %>
+        }else{
+            TDAPP.onEvent("普通卡激活成功页点击在线咨询");
+            window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020普通卡已付费"
+        }
+        // window.location.href = "https://cschat-ccs.aliyun.com/index.htm?tntInstId=_1BRUMCe&scene=SCE00003729"
+        
+    }
+
+    var mySwiper = new Swiper('.swiper-container', {
+        pagination: {
+            el: '.swiper-pagination',
+        },
+    })
+   
+    function handleActive(){
+        window.location.href = "/reactive?n=<%=no%>"
+    }
+</script>
+<style type="text/css">
+    .swiper-container{
+      --swiper-theme-color: #06433D;
+    }
+</style>
+
+</html>

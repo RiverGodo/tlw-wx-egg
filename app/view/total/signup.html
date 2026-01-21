@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="/css/total/signup.css">
+  <title>订单支付</title>
+  <% include ../component/common_meta.html %>
+</head>
+
+<body class="pcStyle">
+  <div id="app" style="height:100%">
+    <div v-if="false" style="font-size:0.3rem;" id="show">您的浏览器版本太低请升级浏览器或者使用Chrome浏览器</div>
+    <div v-cloak class="cloak">
+      <div class="pay">
+        <div class="top">
+          <img :src="title_img" alt="">
+          <p class="yd">
+            <%=exam_detail.examDetail.title%>
+          </p>
+          <p class="price">价格：
+            <span>¥
+              <%=exam_detail.examDetail.single_price%></span>
+          </p>
+          <% if(exam_detail.show.showprice){%>
+          <p class="price original_price">原价：¥
+            <%=exam_detail.examDetail.single_original_price%>
+            <%}%>
+          </p>
+        </div>
+        <p class="desc">
+          <%=exam_detail.examDetail.exam_detail%>
+        </p>
+        <%if(!jd_cash && exam_id !="69"){%>
+        <div class="number">
+          <span>购买数量</span>
+          <div class="num">
+            <!-- <span class="num_reduce" @click="handleNumReduce">-</span> -->
+            <span class="num_change">{{signUpInfo.exam_count}}</span>
+            <!-- <span class="num_add" @click="handleNumAdd">+</span> -->
+          </div>
+        </div>
+        <%}%>
+        <%if(exam_detail.show.showUserInfo){%>
+        <div class="no_book">
+          <% include ../signup/yy/userInfo.html %>
+        </div>
+        <%}%>
+        <%if(exam_detail.show.showaddress){%>
+        <div class="infomation">
+          <div class="line line_address">添加收货地址</div>
+          <div @click="handleAddAddress">
+            <p v-if="signUpInfo.user_info.address==''">添加收货地址
+              <img src="/img/right.png" alt="">
+            </p>
+            <div class="address" v-if="signUpInfo.user_info.address != ''">
+              <p>{{signUpInfo.user_addrInfo.real_name}}&nbsp;{{signUpInfo.user_addrInfo.phone}}</p>
+              <span>{{signUpInfo.user_info.address}}</span>
+              <img src="/img/right.png" alt="">
+            </div>
+          </div>
+        </div>
+        <%}%>
+        <%if(exam_detail.show.showSubject){%>
+        <div>
+          <div class="infomation">
+            <div class="line">学科</div>
+            <p style="border-top: 0.02rem solid #EBEBEB;">
+              学科：
+              <%=exam_detail.subject_name%>
+            </p>
+          </div>
+        </div>
+        <%}%>
+
+        <%if(exam_detail.show.show_exam_type){%>
+        <div class="infomation">
+          <div class="line line_address">选择试卷类型</div>
+          <div>
+            <p @click="selectVersion('version')">版本：<span>{{signUpInfo.user_info.select_version}}</span>
+              <img src="/img/right.png" alt="">
+            </p>
+          </div>
+          <div @click="selectVersion(show_qs_save)">
+            <p>学科：<span v-for="item in select_project" style="margin-right:0.2rem">{{item}}</span>
+              <img src="/img/right.png" alt="">
+            </p>
+          </div>
+        </div>
+        <%}%>
+        <%if(exam_detail.show.show_area){%>
+        <div class="infomation">
+          <div class="line line_address">请选择你的所在地区</div>
+          <div>
+            <p @click="handleChooseRegion()">选择:
+              <span v-for="item in signUpInfo.user_info.select_region" style="margin-left:0.2rem">{{item}}</span>
+              <img src="/img/right.png" alt="">
+            </p>
+          </div>
+        </div>
+        <div class="mode_region" v-if="show_region" @click.self.prevent="handleModeFalse">
+          <div class="choose_area">
+            <h3>选择省份/地区
+              <button @click="handleModeFalse">×</button>
+            </h3>
+            <h5 v-if="!show_selected">热门城市</h5>
+            <div v-if="!show_selected" class="line_hot_city">
+              <div class="selected_hot_city">
+                <div v-for="(item,index) in hot_ciry" @click="handleChooseHot(item.code,item.name,item.pro_code,item.pro_name)">{{item.name}}</div>
+              </div>
+            </div>
+            <h5 v-if="show_selected">已选择</h5>
+            <div v-if="show_selected" class="line">
+              <div class="selected_region">
+                <div v-for="(item,index) in region_arr" :class="{unselected:regionStyle[index]}" @click="selectedRegion(index)">{{item}}</div>
+              </div>
+            </div>
+            <h5>选择城市</h5>
+            <div style="height: 100%;overflow: auto;">
+              <ul v-if="show_province">
+                <li v-for="item in province_list" @click="handleChooseXZCity(item.code,item.name)">{{item.name}}
+                  <img src="/img/right.png" alt="">
+                </li>
+              </ul>
+              <ul v-if="show_city">
+                <li v-for="item in city_list" @click="handleChooseXZArea(item.code,item.province_code,item.name)">{{item.name}}
+                  <img src="/img/right.png" alt="">
+                </li>
+              </ul>
+              <ul v-if="show_area">
+                <li v-for="item in area_list" @click="handleGetAreaName(item.name,item.code)">{{item.name}}
+                  <img src="/img/right.png" alt="">
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="infomation" v-if="show_area_special">
+          <div class="line line_address">请选择联考类型</div>
+          <div>
+            <p class="input_radio">选择:
+              <label class="radio_label" @click="signUpInfo.user_info.user_select='1'">
+                <input class="radio_radio" type="radio" @click="signUpInfo.user_info.GCT_type='线上联考';" name="demo-radio">
+                <span class="radio_radioInput"></span>线上联考
+              </label>
+              <label class="radio_label" @click="signUpInfo.user_info.user_select='2'">
+                <input class="radio_radio" type="radio" @click="signUpInfo.user_info.GCT_type='线下联考'" name="demo-radio">
+                <span class="radio_radioInput"></span>线下联考
+              </label>
+            </p>
+          </div>
+        </div>
+        <%}%>
+
+        <%if(!jd_cash){%>
+<!--        支付信息 div -->
+        <% include ../signup/footer_pay_type.html %>
+        <div class="line">支付信息</div>
+        <div class="pay_info">
+          <p>
+            <span class="goods_title">商品价格</span>
+            <span class="goods_price">￥
+              <%=exam_detail.examDetail.single_original_price%> x
+              {{signUpInfo.exam_count}}=￥{{(exam_detail.single_original_price*signUpInfo.exam_count).toFixed(2)}}</span>
+          </p>
+          <p>
+            <span class="goods_title">折扣优惠</span>
+            <span class="goods_price">-￥{{((exam_detail.single_original_price-exam_detail.single_price)*signUpInfo.exam_count).toFixed(2)}}</span>
+          </p>
+          <p>
+            <span class="goods_title">运费</span>
+            <span class="goods_price">+￥0</span>
+          </p>
+          <p>
+            <span class="goods_title">优惠</span>
+            <span class="goods_price">-￥{{pay_mode.yh_money}}</span>
+
+          </p>
+          <p class="payInfo_line"></p>
+          <p class="goods_price">需支付：
+            <span>￥{{(exam_detail.single_price*signUpInfo.exam_count-pay_mode.yh_money).toFixed(2)}}</span>
+          </p>
+          <p class="lxkf">支付中如果遇到任何问题</p>
+          <p class="lxkf">请添加秦老师微信：tianli-xiaoqiao</p>
+        </div>
+<!--        支付信息 div END -->
+        <%}%>
+        <div class="empty"></div>
+        <footer v-if="pay" class="pcStyle">
+          <div class="footerBorder">
+            <%if(!jd_cash){%>
+            <button class="replace df_url_btn" @click="handleReplace" id="id_copy" data-clipboard-action="copy" v-if="show_payment"
+              data-clipboard-target="#df_url">代付款</!DOCTYPE>
+            <button @click="handleSubmit" :style="{flex:2,marginRight:pay_right}">立即支付</button>
+            <%}else{%>
+            <button @click="handleCash" :style="{flex:1,marginRight:pay_right}">立即兑换</button>
+            <%}%>
+          </div>
+
+        </footer>
+        <div class="pop_window" v-if="show_shadow" @click="handleCancel"></div>
+        <div>
+          <div class="select_project" v-show="show_shadow" :style="{left:select_project_left,right:select_project_right}">
+            <div class="project_title">
+              {{project_title}}
+            </div>
+            <div class="project_list" id="project_list" style="text-overflow:ellipsis;z-index:290" v-show="show_version">
+              <span class="pro_span" v-for="(item,index) in subject_vesion" :style="{marginLeft:pc_marginLeft}" @click="selectProject(index,item,$event,subject_vesion,'version')">{{item}}</span>
+            </div>
+            <div class="project_list" style="text-overflow:ellipsis;z-index:200" id="project_list" v-show=" show_qs =='qxs'">
+              <span class="pro_span" :style="{marginLeft:pc_marginLeft}">语文<img src="/img/choose.png" alt=""/></span>
+              <span class="pro_span" :style="{marginLeft:pc_marginLeft}">数学<img src="/img/choose.png" alt=""/></span>
+              <span class="pro_span" :style="{marginLeft:pc_marginLeft}">英语<img src="/img/choose.png" alt=""/></span>
+              <span class="pro_span" v-for="(item,index) in subject_detail" :style="{marginLeft:pc_marginLeft}" @click="selectSubject(index,item,$event)">{{item}}</span>
+              <div class="project_buy" @click="handleSave('qxs')">
+                保存
+              </div>
+            </div>
+            <div class="project_list" id="project_list" v-show="show_qs =='wl'">
+              <span class="pro_span" v-for="(item,index) in project_detail" :style="{marginLeft:pc_marginLeft}" @click="selectProject(index,item,$event,project_detail)">{{item}}</span>
+              <span></span>
+              <!-- <span class="typeCity" v-show="show_paper_one">适用地区：河北、河南、山西、山东、江西、福建、广东、湖南、湖北、安徽</span> -->
+              <!-- <span class="typeCity" v-show="show_paper_two">适用地区：黑龙江、吉林、辽宁、内蒙古、宁夏、青海、陕西、甘肃、重庆、新疆、四川、广西、贵州、云南、西藏</span> -->
+              <div class="project_buy" @click="handleSave('wl')">
+                保存
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode" v-if="mode">
+          <div class="pay_success" v-if="pay_success">
+            <img src="/img/ygsuccess02.jpg" alt="">
+            <%if(!jd_cash){%>
+            <p>支付成功</p>
+            <span>￥
+              <%=exam_detail.examDetail.price%></span>
+            <%}else{%>
+            <p>兑换成功</p>
+
+            <%}%>
+          </div>
+          <div class="pay_fail" v-if="pay_fail">
+            <img src="/img/fails.png" alt="" />
+            <%if(!jd_cash){%>
+            <p>支付失败，请重试</p>
+            <button style="border-right: 0.02rem solid #EEE;" @click="handleFail">取消</button>
+            <button @click="handleSubmit">重试</button>
+            <%}else{%>
+            <p>兑换失败，请重试</p>
+            <button style="border-right: 0.02rem solid #EEE;" @click="handleFail">取消</button>
+            <button @click="handleCash">重试</button>
+            <%}%>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% include ../component/common_js.html %>
+  <!-- 控制电脑还是手机的显示效果 -->
+  <script src="/js/view-mode.js"></script>
+  <script src="https://sfile.tledu100.com/js/libs/clipboard.min.js"></script>
+  <script src="/js/pay.js"></script>
+  <script>
+    <% if( exam_id == "166" ) { %>
+      var subject_vesion = [ "全国卷"];
+    <% } else{ %>
+      var subject_vesion = [  "全国卷", "浙江卷"];
+    <% } %>
+  </script>
+  <script>
+    var app = new Vue({
+      el: '#app',
+      data: {
+        my_invitation_code: '<%=user_info.my_invitation_code%>',
+        exam_detail: {
+          single_price: '<%=exam_detail.examDetail.single_price%>',
+          single_original_price: '<%=exam_detail.examDetail.single_original_price%>'  //原价
+        },
+        title_img: "/img/tl.jpg",
+        pay_mode: {
+          pay: '购买优惠：',
+          yh_money: '<%=exam_detail.payMode.yhmoney%>',
+        },
+        signUpInfo: {
+          user_addrInfo: {
+            real_name: '<%=user_info.user_addrInfo.real_name%>',
+            phone: '<%=user_info.user_addrInfo.phone%>',
+          },
+          user_info: {
+            real_name: '<%=user_info.userInfo.realname%>',
+            qq: '<%=user_info.userInfo.qq%>',
+            email: '<%=user_info.userInfo.email%>',
+            phone: '<%=user_info.userInfo.phone%>',
+            address: '<%=user_info.userInfo.address%>',
+            select_version: "请选择版本",
+            select_region: ["省份/地区"],
+            subject_arr: ["语文","数学","英语"],
+            project: ["请选择学科"],
+            user_select: "1",
+            wx_nickname: '<%=user_info.userInfo.addreswx_nicknames%>',
+            GCT_type: ""
+          },
+          exam_option: {
+            subject_name: ""
+          },
+          xg_code: "<%= jd_cash %>",
+          token: "<%= token %>",
+          exam_id: "<%= exam_id %>",
+          sale_id: "<%= sale_id %>",
+          receiving_info_id: '<%=user_info.receiving_info_id%>',  //接受人默认地址等信息
+          exam_count: 1,
+          origin: "<%= origin %>",
+          invitation_code: "<%= invitation_code %>",
+          pay_type: "<%= pay_type %>",
+          subject_id: "<%= subject_id %>",
+          return_url: 'https://m.tledu100.com/tlmall/signup?exam_id=<%= exam_id %>&sale_id=<%= sale_id %>',
+        },
+        regionStyle: [true, false, false],
+        select_project: ["请选择学科"],
+        project_title: "请选择版本",
+        subject_vesion: subject_vesion,
+      // subject_vesion: ["浙江省", "全国I卷", "全国II卷"],
+        subject_detail: ["物理", "化学", "生物", "政治", "历史", "地理", "技术"],
+        project_detail: ["文科", "理科"],
+        province_list: [], //省
+        city_list: [],//市
+        area_list: [],//县
+        region_arr: ["请选择", "", ""], //显示地区
+        hot_ciry: [
+          { code: "33", name: "浙江" },
+          { code: "34", name: "安徽" },
+          { code: "51", name: "四川" },
+          { code: "13", name: "河北" },
+          { code: "37", name: "山东" },
+          { code: "36", name: "江西" },
+          { code: "44", name: "广东" },
+          { code: "6101", name: "西安", pro_code: "61", pro_name: "陕西" },
+        ],
+        submiting: false,   // 支付
+        replace: false,  // 代付
+        pay: true,
+        pay_success: false,
+        pay_fail: false,
+        payMode: false,
+        mode: false, //支付成功或失败的弹框
+        show_payment: false,
+        show_selected: false,
+        show_qs: '',
+        show_qs_save: '',
+        show_region: "",
+        show_province: "",
+        show_city: "",
+        show_area: "",
+        choose_area: false,
+        pay_style: "right",
+        pay_right: "0.2rem",
+        show_version: true,
+        show_shadow: false,
+        show_paper_one: false,
+        show_paper_two: false,
+        show_area_special: false,
+        select_project_left: "0",
+        select_project_right: "0",
+        pc_marginLeft: "0.3rem",
+      },
+      mounted: function () {
+        //控制pc端显示
+        if (localStorage.getItem("is_pc") == "pc") {
+          this.select_project_left = "9.3rem";
+          this.select_project_right = "9.3rem";
+          this.pc_marginLeft = "0.7rem"
+        }
+        if (localStorage.getItem('select_region')) {
+          this.signUpInfo.user_info.select_region = localStorage.getItem('select_region');
+        }
+        if (localStorage.getItem('select_version')) {
+          this.signUpInfo.user_info.select_version  = localStorage.getItem('select_version');
+        }
+        if (localStorage.getItem('project')) {
+          this.select_project = localStorage.getItem('project');
+          this.signUpInfo.user_info.project[0] = this.select_project;
+        }
+        this.title_img = '<%=exam_detail.examDetail.titleImg%>' ?  '<%=exam_detail.examDetail.titleImg%>' : '/img/tl.jpg'
+        if ('<%=exam_detail.state%>' == -1) {
+          alert('该商品已下架');
+          window.location.replace('/tlmall');
+          return;
+        }
+        //如果详情页选择了科目，直接设置
+        <% if(exam_detail.show.showSubject){%>
+          this.signUpInfo.user_info.subject_arr=['<%=exam_detail.subject_name%>'];
+        <%}%>
+        //地址id存在，读取缓存数据
+        if (this.signUpInfo.receiving_info_id) {
+          if (localStorage.getItem('cache_email') && localStorage.getItem('cache_email') != '') {
+            this.signUpInfo.user_info.email = localStorage.getItem('cache_email');
+          }
+          if (localStorage.getItem('cache_qq') && localStorage.getItem('cache_qq') != '') {
+            this.signUpInfo.user_info.qq = localStorage.getItem('cache_qq');
+          }
+          if (localStorage.getItem('cache_wx_nickname') && localStorage.getItem('cache_wx_nickname') != '') {
+            this.signUpInfo.user_info.wx_nickname = localStorage.getItem('cache_wx_nickname');
+          }
+          if (localStorage.getItem('cache_realname') && localStorage.getItem('cache_realname') != '') {
+            this.signUpInfo.user_info.real_name = localStorage.getItem('cache_realname');
+          }
+          if (localStorage.getItem('cache_phone') && localStorage.getItem('cache_phone') != '') {
+            this.signUpInfo.user_info.phone = localStorage.getItem('cache_phone');
+          }
+        }  
+        <%if (jd_cash) {%>
+          this.pay_style = "right"
+          this.pay_right = "0.2rem"
+            <%}%>
+        <%if (pt == 'wechat') {%>
+          this.show_payment=true;
+          wxObj({
+            shareUrl: "https://m.tledu100.com/tlmall/detail?exam_id=<%= exam_id %>&sale_id=<%= sale_id %>",
+            title: '<%- wx_share.share_title %>',
+            desc: '<%= wx_share.share_desc %>',
+            link: '&',
+            imgUrl: '<%= wx_share.share_img_url %>'
+          });
+            // this.pay_style = "right"
+            // this.pay_right ="0.2rem"
+          <%} else {%>
+          this.pay_style = "right"
+          this.pay_right = "0.2rem"
+          // 在其他情况下设置meta标签
+          document.querySelector('meta[itemprop="name"]').setAttribute('content', '<%= wx_share.share_title %>')
+          document.querySelector('meta[itemprop="image"]').setAttribute('content', '<%= wx_share.share_img_url %>')
+          document.querySelector('meta[name="description"]').setAttribute('content', '<%= wx_share.share_desc %>')
+            <%}%>
+          //控制pc端显示
+          if (localStorage.getItem("is_pc") == "pc") {
+          if (document.getElementsByClassName("original_price")[0]) {
+            document.getElementsByClassName("original_price")[0].style.right = "9.3rem"
+          }
+        }
+      },
+      methods: {
+        // 数量减
+        handleNumReduce() {
+          if (this.signUpInfo.exam_count == 1) {
+            this.signUpInfo.exam_count = 1;
+            document.querySelector('.num_reduce').style.color = '#BDBFC2'
+            return;
+          }
+          this.signUpInfo.exam_count--;
+        },
+        // 数量加
+        handleNumAdd() {
+          this.signUpInfo.exam_count++;
+          document.querySelector('.num_reduce').style.color = '#6C7075';
+        },
+        // 取消支付
+        handleFail() {
+          this.mode = false;
+          this.pay_fail = false;
+        },
+        //点击收货地址跳转页面
+        handleAddAddress() {
+          window.localStorage.setItem('cache_qq', this.signUpInfo.user_info.qq)
+          window.localStorage.setItem('cache_wx_nickname', this.signUpInfo.user_info.wx_nickname)
+          window.localStorage.setItem('cache_email', this.signUpInfo.user_info.email)
+          window.localStorage.setItem('cache_realname', this.signUpInfo.user_info.real_name)
+          window.localStorage.setItem('cache_phone', this.signUpInfo.user_info.phone)
+          var query = window.location.search.substr(1);
+          var arr = query.split("&");
+          var url = ''
+          for (var i = 0; i < arr.length; i++) {
+            if (arr[i].indexOf('receiving_info_id') > -1) {
+            } else {
+              url += "&" + arr[i];
+            }
+          }
+          location.href = '/tlmall/address?address_origin=signup' + url;
+        },
+        // 代付款
+        handleReplace() {
+          if (this.replace) {
+            return;
+          }
+          if (this.pay_condition()) {
+            return;
+          };
+          this.replace = true
+          var vm = this;
+          api.post('/api/v2/exam/getPayForAnotherId', this.signUpInfo).then(res => {
+            var url = '/tlmall/another_pay?exam_id=<%= exam_id %>&pay_for_another_id=' + res.data.data;
+            location.href = url;
+            this.replace = false;
+          })
+        },
+        //选择具体科目(七选三)
+        selectSubject: function (_index, _name, _event) {
+          // if(this.signUpInfo.user_info.subject_arr.length==0){
+          //   this.signUpInfo.user_info.subject_arr.push("英语")
+          // }
+          var qs_node = _event.target
+          if (qs_node.className == "pro_span") {   //添加数组七选三
+              qs_node.className = "pro_span2"
+              qs_node.innerHTML = _name + "<img src = '/img/6_05.png'  />"
+              this.signUpInfo.user_info.subject_arr.push(_name)
+          } else {                                      //抛弃数组七选三
+              if (qs_node.tagName == "IMG") {
+                qs_node.parentNode.className = "pro_span"
+                qs_node.parentNode.innerHTML = _name
+              } else {
+                qs_node.className = "pro_span"
+                qs_node.innerHTML = _name
+              }
+              console.log( this.signUpInfo.user_info.subject_arr);
+              this.signUpInfo.user_info.subject_arr.splice(this.signUpInfo.user_info.subject_arr.indexOf(_name), 1);
+              console.log( this.signUpInfo.user_info.subject_arr);
+          }
+          this.select_project = this.signUpInfo.user_info.subject_arr
+        },
+        //选择具体科目（文科理科）和选择版本
+        selectProject: function (_index, _name, _event, _arr, _param) {
+          console.log(_name);
+          // if (this.signUpInfo.user_info.select_version == _name) {
+          // } else {
+            var node = ""
+            if (_event.target.tagName == "IMG") {
+              node = _event.target.parentNode
+            } else {
+              node = _event.target
+            }
+            for (var i = 0; i < _arr.length; i++) {
+              node.parentNode.children[i].innerHTML = _arr[i]
+              node.parentNode.children[i].className = "pro_span"
+            }
+            console.log(_name);
+            console.log(_arr);
+            if (_param == "version") {
+              this.signUpInfo.user_info.select_version = _name
+              localStorage.setItem('select_version',_name)
+              this.show_version = false
+              if ( <%= exam_id == "102" %> ){//12联考
+                if(_index == 0){
+                  this.show_paper_one = true
+                  this.show_paper_two = false
+                }else {
+                  this.show_paper_two = true
+                  this.show_paper_one = false
+                }
+                this.project_title = "请选择学科"
+                this.select_project = this.signUpInfo.user_info.project
+                this.show_qs = 'wl'
+                this.show_qs_save = this.show_qs
+              }
+              else if ( <%= exam_id == "166" %> ){//166 全国卷
+                  if(_index == 0){
+                    this.show_paper_one = true
+                    this.show_paper_two = false
+                  }else {
+                    this.show_paper_two = true
+                    this.show_paper_one = false
+                  }
+                  this.project_title = "请选择学科"
+                  this.select_project = this.signUpInfo.user_info.project
+                  this.show_qs = 'wl'
+                  this.show_qs_save = this.show_qs
+              }
+              else {
+                if (_index == 1) {
+                  this.project_title = "请选择学科（七选三）"
+                  this.select_project = this.signUpInfo.user_info.subject_arr
+                }
+                else {
+                  if (_index == 0) {
+                    this.show_paper_one = true
+                    this.show_paper_two = false
+                  } else {
+                    this.show_paper_two = true
+                    this.show_paper_one = false
+                  }
+                  this.project_title = "请选择学科"
+                  this.select_project = this.signUpInfo.user_info.project
+                }
+                this.show_qs = _index == 0 ? 'wl' :  'qxs' //选择好版本之后出现七选三还是文理科
+                this.show_qs_save = this.show_qs
+              }  
+            }else {
+              this.select_project = _name
+              this.signUpInfo.user_info.project[0] = _name
+              localStorage.setItem('project',_name)
+            }
+            node.className = "pro_span2"
+            node.innerHTML = _name + "<img src = '/img/6_05.png'  />"
+          // }
+        },
+        //取消七选三
+        handleCancel: function () {
+          this.show_shadow = false
+        },
+        //七选三保存
+        handleSave: function (_param) {
+          if (_param == 'qxs' && this.signUpInfo.user_info.subject_arr.length != 6) {
+            alert("请选择三门学科")
+            return false;
+          } else if (_param == 'wl' && this.signUpInfo.user_info.project[0] == "请选择学科") {
+            alert("请选择学科")
+            return false;
+          }
+          this.show_shadow = false
+        },
+        // 选择地址信息
+        handleChooseRegion() {
+          //控制移动端页面滑动穿透
+          document.body.style.overflow = "hidden"
+          document.body.style.width = "100%"
+          if (this.choose_area) {
+            return;
+          }
+          this.show_region = true;
+          var vm = this;
+          this.choose_area = true;
+          this.show_province = true;
+          this.show_city = false;
+          this.show_area = false;
+          if (this.region_arr[0] == "请选择") {
+            this.region_arr = ["请选择", "", ""]
+            this.region_code = ["", "", ""]
+          } else {
+            this.show_selected = true;
+          }
+          this.regionStyle = [true, false, false];
+          if (vm.province_list.length < 1) {
+            api.post('/api/base_info/getXZProvinceList').then(res => {
+              vm.province_list = res.data.msg;
+              this.choose_area = false;
+            }).catch(err => {
+              this.choose_area = false;
+              setLog('/api/base_info/getXZProvinceList:catch', JSON.stringify({
+
+              }), JSON.stringify(err));
+            })
+          } else {
+            this.choose_area = false;
+          }
+        },
+        //热门城市
+        handleChooseHot(_code, _name, _province_code, _province_name) {
+          if (_code == '6101') {
+            this.handleChooseXZCity(_province_code, _province_name)
+            this.handleChooseXZArea(_code, _province_code, _name)
+          } else {
+            this.handleChooseXZCity(_code, _name)
+          }
+        },
+        // 选择市
+        handleChooseXZCity(_province_code, _province_name) {
+          var vm = this;
+          this.show_province = false;
+          this.show_area = false;
+          this.show_city = true;
+          this.show_selected = true;
+          this.show_area_special = false
+          this.regionStyle = [false, true, false];
+
+          if (this.region_arr[0] != _province_name) {
+            this.region_arr[1] = "请选择"
+            this.region_arr[2] = ""
+          }
+          this.region_arr[0] = _province_name
+          this.region_code[0] = _province_code
+          if (this.signUpInfo.user_info.select_region[0] != _province_name) {
+            vm.city_list = [""]
+            this.signUpInfo.user_info.select_region = [""];
+            this.signUpInfo.user_info.select_region[0] = _province_name
+            api.post('/api/base_info/getXZCityList', {
+              province_code: _province_code
+            }).then(res => {
+              vm.city_list = res.data.msg;
+            }).catch(err => {
+              setLog('/api/base_info/getXZCityList:catch', JSON.stringify({
+                province_code: _province_code
+              }), JSON.stringify(err));
+            })
+          }
+        },
+        // 选择区
+        handleChooseXZArea(_city_code, _province_code, _city_name) {
+          this.show_area_special = _city_name == "西安市" ? true : false;  //  TODO 改                       
+          this.show_city = false;
+          this.show_province = false
+          this.show_area = true;
+          this.regionStyle = [false, false, true];
+          if (this.region_arr[1] != _city_name) {
+            this.region_arr[2] = "请选择"
+          }
+          this.region_arr[1] = _city_name
+          this.region_code[1] = _city_code
+          if (this.signUpInfo.user_info.select_region[1] != _city_name) {
+            this.signUpInfo.user_info.select_region.splice(2)
+            this.signUpInfo.user_info.select_region[1] = _city_name
+            var vm = this;
+            vm.area_lis = [""]
+            api.post('/api/base_info/getXZAreaList', {
+              province_code: _province_code,
+              city_code: _city_code
+            }).then(res => {
+              vm.area_list = res.data.msg;
+            }).catch(err => {
+              setLog('/api/base_info/getXZAreaList:catch', JSON.stringify({
+                province_code: _province_code,
+                city_code: _city_code
+              }), JSON.stringify(err));
+            })
+          }
+        },
+        handleGetAreaName(_area_name, _code) {
+          this.region_arr[2] = _area_name
+          this.region_code[2] = _code
+          this.signUpInfo.user_info.select_region[2] = _area_name
+          localStorage.setItem('select_region',this.signUpInfo.user_info.select_region)
+          document.body.style.overflow = "auto"
+          document.body.style.width = "auto"
+          this.show_region = false;
+          this.show_selected = false;
+        },
+        //修改已选择省市区
+        selectedRegion: function(_index) {
+          if (_index == 0) {
+            this.handleChooseRegion()
+          } else if (_index == 1) {
+            this.handleChooseXZCity(this.region_code[0], this.region_arr[0])
+          } else {
+            this.handleChooseXZArea(this.region_code[1], this.region_code[0], this.region_arr[1])
+          }
+        },
+        // 取消选择地区弹框
+        handleModeFalse() {
+          document.body.style.overflow = "auto"
+          document.body.style.width = "auto"
+          this.show_region = false;
+          this.show_selected = false;
+        },
+        //点击版版本或者学科
+        selectVersion: function (_param) {
+          this.show_shadow = true
+          if (_param == 'version') {
+            this.project_title = "请选择版本"
+            this.show_version = true
+            this.show_qs = ''
+          } else {
+            if (this.signUpInfo.user_info.select_version == "请选择版本") {
+              this.show_version = true
+              return false
+            }
+            this.show_version = false
+            this.show_qs = _param
+          }
+        },
+        //立即支付
+        handleSubmit: function () {
+          if (this.submiting) {
+            return;
+          }
+          if (this.pay_condition()) {
+            return;
+          };
+          var getOrder = '/api/v2/exam/getOrder';          // 根据支付类型判断查询接口。
+          var that = this;
+          this.submiting = true;
+          submit(this, '/api/v2/exam/buy', getOrder, "ownPay");   // 传入支付接口和查询订单接口
+        },
+        //兑换码支付
+        handleCash: function () {
+          if (this.submiting) {
+            return;
+          }
+          if (this.pay_condition()) {
+            return;
+          };
+          var that = this;
+          this.submiting = true;
+          submit(this, '/api/v2/exam/buyByCode', "cash");   // 传入支付接口和查询订单接口
+        },
+        //立即支付和代付条件
+        pay_condition: function() {
+          String.prototype.trim = function () {
+            return this.replace(/^\s\s*/, '').replace(/\s\s*$/, '');
+          }
+            //选择区域条件
+            <%if (exam_detail.show.show_area) {%>
+              if (this.signUpInfo.user_info.select_region[0] == "省份/地区" || this.signUpInfo.user_info.select_region.length < 3) {
+                alert("请补全您的地区信息")
+                return true;
+              }
+              if (this.show_area_special && this.signUpInfo.user_info.GCT_type == "") {
+                alert("请选择联考类型")
+                return true;
+              }
+            <%}%>
+            //学科条件
+            <%if (exam_detail.show.show_exam_type) {%>
+              if (this.signUpInfo.user_info.select_version == "请选择版本") {
+                this.selectVersion('version')
+                alert("请选择版本")
+                return true;
+              }
+              if (this.select_project == "请选择学科") {
+                this.selectVersion(this.show_qs_save)
+                alert("请选择学科")
+                return true;
+              }
+              if (this.project_title == "请选择学科（七选三）" && this.signUpInfo.user_info.subject_arr.length != 6) {
+                this.selectVersion(this.show_qs_save)
+                alert("请选择三门学科")
+                return true;
+              }
+            <%}%>
+                //姓名条件
+                <%if (exam_detail.show.showname) {%>
+                  if (this.signUpInfo.user_info.real_name.trim() == "") {
+              alert('姓名不能为空');
+              return true;
+            }
+            if (this.signUpInfo.user_info.real_name.trim().indexOf("'") > -1 || this.signUpInfo.user_info.real_name.trim().indexOf("\"") > -1) {
+              alert('姓名格式错误');
+              return true;
+            }
+            if (this.signUpInfo.user_info.real_name.trim().length > 6) {
+              alert('最多输入6个汉字或英文字母！');
+              return true;
+            }
+                <%}%>
+                //qq号条件
+                <%if (exam_detail.show.showqq) {%>
+                  if (this.signUpInfo.user_info.qq.trim() == '') {
+              alert('QQ号不能为空');
+              return true;
+            }
+            var QQReg = /^\d{5,10}$/
+            if (!QQReg.test(this.signUpInfo.user_info.qq.trim())) {
+              alert('QQ号格式不正确');
+              return true;
+            }
+                <%}%>
+                //微信昵称条件
+                <%if (exam_detail.show.show_wx_nickname) {%>
+                  if (this.signUpInfo.user_info.wx_nickname.trim() == '') {
+              alert('微信昵称不能为空');
+              return true;
+            }
+                <%}%>
+                // eamil条件
+                <%if (exam_detail.show.showemail) {%>
+                  if (this.signUpInfo.user_info.email.trim() == '') {
+              alert('邮箱不能为空');
+              return true;
+            }
+            var emailReg = /^[a-zA-Z0-9_-]+@([a-zA-Z0-9]+\.)+(com|cn|net|org)$/;
+            if (!emailReg.test(this.signUpInfo.user_info.email.trim())) {
+              alert('请输入正确的邮箱格式');
+              return true;
+            }
+                <%}%>
+                //手机号条件
+                <%if (exam_detail.show.showphone) {%>
+                  if (this.signUpInfo.user_info.phone.trim() == '') {
+              alert('手机号不能为空');
+              return true;
+            }
+            var phoneReg = /^[1][3,4,5,6,7,8,9][0-9]{9}$/
+            if (!phoneReg.test(this.signUpInfo.user_info.phone.trim())) {
+              alert('请输入正确的手机格式');
+              return true;
+            }
+            <%}%>
+            //地址条件
+            <%if (exam_detail.show.showaddress) {%>
+            if (this.signUpInfo.user_info.address.trim() == '') {
+              alert('地址不能为空');
+              return true;
+            }
+            <%}%>    
+          },
+        bodyScroll: function (event) {
+          event.preventDefault();
+        },
+          
+        },
+      })
+
+  </script>
+
+</body>
+
+</html>

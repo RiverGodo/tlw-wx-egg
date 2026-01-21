@@ -1,0 +1,129 @@
+.person {
+  padding: 0.5rem;
+  height: 2.4rem;
+  box-sizing: border-box;
+  position: relative;
+  background: #065455;
+  border-bottom: 0.01rem solid #ebebeb;
+}
+a{
+  text-decoration: none;
+}
+.per_left {
+  img {
+    float: left;
+    width: 1.4rem;
+    margin-right: 0.3rem;
+  }
+  p {
+    font-size: 0.4rem;
+    color: #fff;
+    padding-top: 0.2rem
+  }
+  span {
+    font-size: 0.28rem;
+    color: #fff;
+    margin-top: 0.4rem;
+    display: block;
+  }
+  strong {
+    color: #00a874;
+    font-weight: 400;
+  }
+}
+.address {
+  font-size: 0.28rem;
+  width: 1.6rem;
+  height: 0.48rem;
+  border: 0.02rem solid #FFFFFF;
+  border-radius: 1rem;
+  color: #fff;
+  text-align: center;
+  line-height: 0.48rem;
+  position: absolute;
+  top: 0.6rem;
+  right: 0.4rem;
+}
+.per_right {
+  padding: 0 0.4rem;
+  height: 1.6rem;
+}
+.money {
+  font-size: 0.28rem;
+  float: left;
+  margin-top: 0.5rem;
+  span {
+    color: #00A874;
+    font-size: 0.72rem;
+    vertical-align: middle;
+  }
+}
+.invitation {
+  float: right;
+  font-size: 0.28rem;
+  color: #9b9b9b;
+  margin-top: 0.7rem;
+}
+.my_order {
+  height: 0.72rem;
+  padding-left: 0.4rem;
+  background: #F5F5F5;
+  line-height: 0.72rem;
+  font-size: 0.3rem;
+  color: #6C7075;
+}
+.order_list {
+  padding: 0 0.4rem;
+  border-bottom: 0.02rem solid #EBEBEB;
+  padding-bottom: 0.4rem;
+  position: relative;
+  p{
+    font-size: 0.28rem;
+    color: #030303;
+  }
+  .order_info {
+    font-size: 0.28rem;
+    color: #9B9B9B;
+    margin-bottom: 0.3rem;
+  }
+  .title {
+    font-size: 0.36rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.3rem;
+    font-weight: 700;
+    line-height: 0.45rem;
+  }
+  img {
+    position: absolute;
+    right: 0.4rem;
+    top: 1.12rem;
+  }
+  
+  .tag {
+    position: absolute;
+    bottom: 0.36rem;
+    left: 1.6rem;
+    display: block;
+    height: 0.36rem;
+    border-radius: 0.04rem;
+    font-size: 0.26rem;
+    background: #00A874;
+    text-align: center;
+    line-height: 0.36rem;
+    color: #fff;
+    padding: 0 0.2rem;
+  }
+  .tag_actives {
+    background: #F35510;
+  }
+  .tag_active {
+    background: #00A874;
+  }
+}
+.fail_pay {
+  font-size: 0.28rem;
+  color: #F35510;
+  position: absolute;
+  left: 2.7rem;
+  bottom: 0.36rem;
+}

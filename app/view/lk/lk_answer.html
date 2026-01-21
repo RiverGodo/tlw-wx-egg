@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>超级全能生联考</title>
+  <% include ../component/common_meta.html %>
+  <% include ../component/_common_tongji.html %>
+  <link rel="stylesheet" href="/css/lk/lk_answer.css">
+</head>
+
+<body class="pcStyle">
+  <div id="app" style="background: white">
+    <div class="content">
+      <div class="top_title"><span>超级全能生二月联考 <%=exam_types%></span></div>
+      <span class="imgtip">(点击图片可放大浏览)</span>
+      <div class="middle">
+        <% for(var i=0;i<=url_arr.length-1;i++){%>
+        <img onclick="wxImage('<%=url_arr[i]%>')" src="<%=url_arr[i]%>" alt="">
+        <%}%>
+      </div>
+      <div class="bottom">
+        <img class="bg" src="/img/lk/buttom.png" alt="">
+        <div class="qrcode">
+            <img  src="/img/lk/er_code.jpg" alt="">
+            <span>扫码进联考答疑群领资料</span>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</body>
+<% include ../component/common_js.html %>
+<script>
+  function wxImage(_url) {
+    wx.previewImage({
+      current: _url, // 当前显示图片的http链接
+      urls: JSON.parse('<%- JSON.stringify(url_arr)%>')
+    });
+  }
+  function setLogs() {
+    axios.post('https://api.tledu100.com/exam_signup/api/v2/log/setLog', {
+      token: "<%=token%>",
+      event_name: "open_page",
+      event_value: "lk_answer",
+      event_args: '<%-logurl%>'
+    }).then(res => {
+      if (res.data.res_code === 1) {
+      } else if (res.data.res_code < -900) {
+        axios.get("/clear_token").then(res => {
+          if (res.data.res_code == 1) {
+            window.location.reload()
+          }
+        })
+      }
+    })
+  }
+  setLogs()
+</script>
+
+
+</html>

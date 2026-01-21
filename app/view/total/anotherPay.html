@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="/css/total/pay_another.css">
+  <title>代付订单详情</title>
+  <% include ../component/common_meta.html %>
+</head>
+
+<body>
+
+  <div id="app" style="height:100%">
+
+    <div v-if="false" style="font-size:0.3rem;" id="show">您的浏览器版本太低请升级浏览器或者使用Chrome浏览器</div>
+    <div v-cloak class="cloak">
+      <div>
+        <!-- state==0代表还未被支付 -->
+        <div class="pay">
+          <div class="top">
+            <img :src="title_img" alt="">
+            <p class="yd" style="height: 0.3rem;fontSize:0.3rem;"><%=payAnother.examDetail.title%></p>
+            <span style="color: #9B9B9B;font-size: 0.28rem;">购买数量：&nbsp;<%=payAnother.exam_count%></span>
+            <p class="price">价格：
+              <span>¥<%=payAnother.examDetail.original_price%></span>
+            </p>
+          </div>
+          <div class="line"></div>
+          <%if(payother == ''){%>
+          <div class="share">
+            <p class="replace_desc">通过微信代付请求发送给好友，即可让他帮你买单！</p>
+            <p class="pay_money">￥<%=payAnother.examDetail.original_price%></p>
+            <button class="send_relace_pay" @click="handleSendRelacePay">发送代付请求</button>
+            <div class="mode" v-if="shareMode" @click="handleShareFail">
+              <img src="/img/share.png" alt="" class="mode-share">
+            </div>
+          </div>
+          <%} else {%>
+          <div class="otherpay">
+            <p class="replace_desc">我挑选了一项学习服务，是时候该你仗义疏财啦，快帮我付个款吧～</p>
+            <p class="otherpay_money">
+              <span>代付金额</span> ￥<%=payAnother.examDetail.original_price%></p>
+            <p class="goods_name">收货人：<%=payAnother.examDetail.realname%></p>
+            <button @click="handleSubmit">豪爽代付</button>
+          </div>
+          <%}%>
+                <div class="explain">
+                  <p>说明：</p>
+                  <br>
+                  <p>1.对方需要开通微信支付才能帮你付款，如果未开通，请重新选择好友发送；</p>
+                  <p>2.如果你将来退款了，钱将退还到好友的微信账户里。</p>
+                </div>
+        </div>
+      </div>
+      <div class="mode" v-if="mode">
+        <div class="pay_success" v-if="pay_success">
+          <img src="/img/ygsuccess02.jpg" alt="">
+          <p>支付成功</p>
+          <span>￥<%=payAnother.examDetail.original_price%></span>
+        </div>
+        <div class="pay_fail" v-if="pay_fail">
+          <img src="/img/fails.png" alt="">
+          <p>支付失败，请重试</p>
+          <button style="border-right: 0.02rem solid #EEE;" @click="handleFail">取消</button>
+          <button @click="handleSubmit()">重试</button>
+        </div>
+      </div>
+      <div style="font-size:0.5rem;" v-if="state != 0">
+        <div class="mode">
+          <div class="pay_success payFinish">
+            <img src="/img/ygsuccess02.jpg" alt="">
+            <p>订单已支付完成</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <% include ../component/common_js.html %>
+  <script src="/js/pay.js"></script>
+  <script type="text/javascript" src="/js/wx_share.js"></script>
+  <script>
+    window.onload = function () {
+      var shareUrl = "https://m.tledu100.com/tlmall/another_pay?payother=otherpay&exam_id=<%=exam_id%>&pay_for_another_id=<%=pay_for_another_id%>&invitation_code=<%=payAnother.my_invitation_code%>";
+      wx_share(shareUrl, "<%=pt%>", JSON.parse('<%- JSON.stringify(wx_share)%>'));
+      var app = new Vue({
+        el: '#app',
+        data: {
+          state: "<%= payAnother.state %>",   // 支付狀
+          signUpInfo: {
+            pay_type: "<%=pay_type %>",
+            invitation_code: "<%= invitation_code %>",
+            return_url: 'https://m.tledu100.com/tlmall/another_pay?exam_id=<%= exam_id %>&titleImg=<%=payAnother.examDetail.titleImg%>&exam_count=<%=payAnother.exam_count%>&pay_for_another_id=<%= payAnother.user_id %>&original_price=<%=payAnother.examDetail.original_price%>&user_id=<%= payAnother.user_id %>',
+            origin: "<%= origin %>",
+            code: "<%= code %>",
+            token: "<%= token %>",
+            pay_for_another_id: "<%= pay_for_another_id %>",
+            user_id: "<%= payAnother.user_id %>" // 代付id
+          },
+          title_img: '<%=payAnother.examDetail.titleImg%>' ? '<%=payAnother.examDetail.titleImg%>' : '/img/tl.jpg',
+          pt: "<%= pt %>",
+          submiting: false,
+          pay_success: false,
+          pay_fail: false,
+          mode: false,//支付成功或失败的弹框
+          shareMode: false,
+          globalUrl: "",
+          my_invitation_code: "<%= payAnother.my_invitation_code %>"
+        },
+        mounted: function () {
+          var vm = this;
+          //如果已经授权登录就直接付款
+          if (this.pt == 'wechat' && this.signUpInfo.code != 'test') {
+            var get_order = '/api/v2/exam/getAnotherOrder';
+            submit(vm, '/api/v2/exam/payForAnother', get_order, "otherPay");
+          }
+           //支付成功后的带out_trade_no重新跳回
+          <%if (out_trade_no) {%> 
+            var params = {};
+            params.order_id = "<%= out_trade_no %>";
+            params.user_id = this.signUpInfo.user_id;
+            api.post('/api/v2/exam/getAnotherOrder', params)    //根据user_id,order_id查询代购订单
+              .then(function (response) {
+                var rs_data = response.data.data;
+                if (rs_data.state == 1) {
+                  vm.pay_success = true;
+                  vm.mode = true;
+                } else {
+                  vm.pay_fail = true;
+                  vm.mode = true;
+                  setLog('/api/v2/exam/getAnotherOrder:fail', JSON.stringify(params), JSON.stringify(response));
+                }
+              })
+              .catch(function (error) {
+                console.log(error);
+              });
+          <%}%>  
+      },
+        methods: {
+          //取消支付
+          handleFail() {
+            this.mode = false;
+            this.pay_fail = false
+          },
+          //发送代付请求
+          handleSendRelacePay() {
+            this.shareMode = true;
+          },
+          handleShareFail() {
+            this.shareMode = false;
+          },
+          //豪爽代付
+          handleSubmit() {
+            if (this.submiting) {
+              return;
+            }
+            if (this.pt == 'wechat') {
+              var BASE = "snsapi_base";
+              var USER_INFO = "snsapi_userinfo";
+              var APPID = 'wx8e00a187a937157e';
+              function getWxLoginUrl(app_id, redirect_uri, scope, state) {          //验证微信登录
+                let url = 'https://open.weixin.qq.com/connect/oauth2/authorize?' +
+                  'appid=' + app_id +
+                  '&redirect_uri=' + encodeURIComponent(redirect_uri) +
+                  '&response_type=code&scope=' + scope +
+                  '&state=' + state +
+                  '#wechat_redirect';
+                return url;
+              }
+              this.globalUrl = "https://m.tledu100.com/tlmall/another_pay?o=share&payother=otherpay&exam_id=<%=exam_id%>&pay_for_another_id=<%=pay_for_another_id%>&invitation_code=<%=payAnother.my_invitation_code%>&from=singlemessage"
+              window.location.replace(getWxLoginUrl(APPID, this.globalUrl, BASE, 'otherpay'));
+              return;
+            }
+            var get_order = '/api/v2/exam/getAnotherOrder';
+            this.submiting = true;
+            submit(this, '/api/v2/exam/payForAnother', get_order, "otherPay"); // 传入支付接口和查询订单接口
+          }
+        }
+      })
+    }
+  </script>
+</body>
+
+</html>

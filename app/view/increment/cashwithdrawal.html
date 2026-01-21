@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>提现</title>
+    <link rel='stylesheet' href='/css/increment/cashwithdrawal.css' />
+    <% include ../component/common_meta.html %>
+</head>
+<body>
+    <div id="app" v-cloak>
+        <div id="withdrawal"  class="withdrawal">
+            <div class="withdrawal_top">
+                <p class="title">提现金额</p>
+                <div class="money_block">
+                    <p>¥</p>
+                    <input id="money" type="text" v-model="money" class="money" placeholder="请输入提现金额">
+                </div>
+                <p class="desc">可提现金额{{contnumber2}}元</p>
+            </div>
+            <div class="withdrawal_middle">
+                <p class="title">收款人信息</p>
+                <input id="name" v-model="name" onblur="blurfuc1()" type="text" placeholder="姓名：">
+                <input id="inputcrad" v-model="card" onblur="blurfuc2()" type="text" placeholder="银行卡号：">
+                <div class="barnkcard">
+                    <p id="barnkcard">银行名称</p>
+                </div>
+                <input id="phone" v-model="phone" onblur="blurfuc1()" type="text" placeholder="预留手机号：">
+            </div>
+            <div @click="handleWith()" class="withdrawal_btn">
+                <p>确认提现</p>
+            </div>
+            <p class="withdrawal_desc">提现说明：为保证提现成功，请填写本人真实信息。确认提现后，5-10个工作日内到账</p>
+        </div>
+        <div id="withsuccess" style="display: none;" class="withsuccess">
+            <div class="wind_middle">
+                <p class="title">操作成功</p>
+                <p class="desc">提现金额5-10个工作日内到账</p>
+                <p class="desc">请留意银行信息</p>
+                <div @click="handleback()" class="btn">
+                    <p>返回</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</body>
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src='https://sfile.tledu100.com/js/libs/moment.min.js'></script>
+<script src="/js/number.js"></script>
+<% include ../component/component/bankcard.html %>
+<script>
+
+    var app = new Vue({
+        el:"#app",
+        data:{
+            contnumber1: 0,
+            contnumber2: 0,
+            contnumber3: 0,
+            showRecord: false,
+            recordData: [],
+            starttime: "",
+            endtime: "",
+            authsuccess: false,
+            citynumbers: 0,
+            shopname: "",
+            phonenumber: "",
+            codenumber: "",
+            name: "",
+            card: "",
+            phone: "",
+            money: "",
+            paragraph: '',
+            paragraphnumber: 0,
+            types:'',
+            state:''
+        },
+        methods: {
+            handleWith() {
+                axios.post('/withdraw', {
+                    realname: this.name,
+                    card: this.card,
+                    phone: this.phone,
+                    money: this.money,
+                    bankname: document.getElementById('barnkcard').innerHTML
+                }).then(res => {
+                    if (res.data.withdata.withdrawList.res_code == 1) {
+                        document.getElementById('withsuccess').style.display = "block"
+                    } else {
+                        alert(res.data.withdata.withdrawList.msg)
+                    }
+                })
+            },  
+            getDRList(no, id, btime, etime, state) {
+                axios.post('/getDealerReserveCardList', {
+                    no: no,
+                    vid: id,
+                    btime: btime,
+                    etime: etime,
+                    state: state
+                }).then(res => {
+                    this.contnumber1 = res.data.cardList.ReserveCardList.data.sale_count
+                    this.contnumber2 = accSub(res.data.cardList.ReserveCardList.data.sum_money,res.data.cardList.ReserveCardList.data.withdraw)
+                    this.contnumber3 = res.data.cardList.ReserveCardList.data.sum_money
+                    this.paragraph = res.data.cardList.ReserveCardList.data.num_segment
+                    this.paragraphnumber = res.data.cardList.ReserveCardList.data.sum_count
+                    if (res.data.cardList.ReserveCardList.data.card_list.length != 0) {
+                        this.showRecord = true
+                        this.recordData = res.data.cardList.ReserveCardList.data.card_list
+                        for (let h = 0; h < this.recordData.length; h++) {
+                            this.recordData[h].create_time = moment(this.recordData[h].create_time)
+                                .format('YYYY-MM-DD')
+                        }
+                    } else {
+                        this.showRecord = false
+                    }
+                })
+            },
+            handleback() {
+                window.location.href = "/ns"
+            }
+        },
+        mounted() {
+            this.getDRList('','', '', '', '')
+        },
+    })
+    function blurfuc1() {
+        inputfuc = 0
+        setTimeout(function () {
+            if (inputfuc == 0) {
+                checkWxScroll()
+            }
+        }, 200)
+    }
+
+    function blurfuc2() {
+        inputfuc = 0
+        setTimeout(function () {
+            if (inputfuc == 0) {
+                checkWxScroll()
+            }
+        }, 200)
+        if (bankCardAttribution(document.getElementById('inputcrad').value) == 'error') {
+            document.getElementById('barnkcard').innerHTML = '请填写正确的银行卡号'
+        } else {
+            document.getElementById('barnkcard').innerHTML = bankCardAttribution(document.getElementById('inputcrad')
+                .value).bankName
+        }
+    }
+
+    function checkWxScroll() {
+        var ua = navigator.userAgent.toLowerCase();
+        var u = navigator.userAgent.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+        if (ua.match(/MicroMessenger/i) == 'micromessenger' && !!u) {
+            var currentPosition, timer;
+            var speed = 0; //页面滚动距离
+            timer = setInterval(function () {
+                currentPosition = document.documentElement.scrollTop || document.body.scrollTop;
+                currentPosition -= speed;
+                window.scrollTo(0, currentPosition); //页面向上滚动
+                currentPosition += speed; //speed变量
+                window.scrollTo(0, currentPosition); //页面向下滚动
+                clearInterval(timer);
+            }, 1);
+        }
+    }
+</script>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>高中英语研究中心</title>
+  <!-- <% include ../component/common_meta.html %> -->
+  <script src="//cdn.bootcss.com/axios/0.19.0-beta.1/axios.js"></script>
+  <% if (userInfoData.pt == 'wechat') {%>
+  <script src="//res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+  <script src="/js/wxForPostCard.js"></script>
+  <script src="/js/postcardBgData.js"></script>
+  <%}%>
+  <script src="https://jic.talkingdata.com/app/h5/v1?appid=F6B67D78E1314060BA1ACC74908368DC&vn=英语研究中心新年海报&vc=1.0.0"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.6/cropper.js" integrity="sha256-CgvH7sz3tHhkiVKh05kSUgG97YtzYNnWt6OXcmYzqHY=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.6/cropper.css" integrity="sha256-jKV9n9bkk/CTP8zbtEtnKaKf+ehRovOYeKoyfthwbC8=" crossorigin="anonymous" />
+  
+  <style>
+    /* @font-face {
+    font-family: 'pingfang';
+    src: url('//sfile.tledu100.com/tlw-wx-egg/fonts/pingfang.ttf');
+    } */
+    *{
+      margin: 0;
+      padding: 0;
+      font-family: pingfang;
+    }
+    html,body{
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      
+    }
+    .postcardMakingWrapper{
+      display: flow-root;
+      position: relative;
+      background: #C02A35;
+    }
+    .postcardMakingWrapper .learnCenterPng{
+      position: absolute;
+      left: 50%;
+      /* top: 1.3rem; */
+      transform: translateX(-50%);
+      width: 4.7rem;
+    }
+    .postcardMakingWrapper .newYearPng{
+      position: absolute;
+      left: 50%;
+      /* top: 2.08rem; */
+      transform: translateX(-50%);
+      width: 5.8rem;
+    }
+    .postcardMakingWrapper .des1{
+      position: absolute;
+      left: 50%;
+      top: 3.56rem;
+      /* top: 189px; */
+      transform: translateX(-50%);
+      width: 100%;
+      height: 1rem;
+      font-size: 0.26rem;
+      color: #FFAA70;
+      letter-spacing: 0.36px;
+      text-align: center;
+    }
+    .postcardMakingWrapper .des2{
+      position: absolute;
+      left: 50%;
+      top: 3.8rem;
+      /* top: 204px; */
+      transform: translateX(-50%) scale(0.8);
+      width: 100%;
+      height: 1rem;
+      font-size: 0.24rem;
+      color: #fff;
+      letter-spacing: 0.36px;
+      text-align: center;
+    }
+    .postcardMakingWrapper .Avatar{
+      position: absolute;
+      left: 50%;
+      top: 7.15rem;
+      /* top: 360px; */
+      transform: translateX(-50%);
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 100%;
+    }
+    .postcardMakingWrapper .nickName{
+      position: absolute;
+      left: 50%;
+      top: 8.8rem;
+      /* top: 430px; */
+      transform: translateX(-50%) scale(0.8);
+      width: 100%;
+      height: 1rem;
+      font-size: 0.38rem;
+      color: #333333;
+      letter-spacing: 0.36px;
+      text-align: center;
+    }
+    .nickName::after{
+      content: "";
+      color: #fff;
+      position: absolute;
+      right: 3%;
+      top:10px;
+      width: 20px;
+      height: 20px;
+      background: url("//sfile.tledu100.com/tlw-wx-egg/postcard/material/editor.png") 100%;
+    }
+    input{
+      width: 100%;
+      font-size: 0.38rem;
+      color: #333333;
+      letter-spacing: 0.36px;
+      text-align: center;
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+    .postcardMakingWrapper .blessWord{
+      position: absolute;
+      left: 50%;
+      top: 9.5rem;
+      /* top: 460px; */
+      transform: translateX(-50%) scale(0.8);
+      width: 100%;
+      height: 2rem;
+      font-size: 0.45rem;
+      /* color: #9A4912; */
+      letter-spacing: 0.56px;
+      /* text-align: center; */
+      font-weight: bold;
+    }
+    .blessWordWrapper{
+      position: relative;
+      display: block;
+      margin: 0 auto;
+      font-family: "pingfang";
+      width: 80%;
+      height: 2rem;
+      font-size: 0.45rem;
+      color: #9A4912;
+      letter-spacing: 0.56px;
+      font-weight: bold;
+      text-align: justify;
+      border: none;
+      outline: none;
+      background: transparent;
+    }
+    .blessWord::after{
+      content: "";
+      color: #fff;
+      position: absolute;
+      right: 3%;
+      top:10px;
+      width: 20px;
+      height: 20px;
+      background: url("//sfile.tledu100.com/tlw-wx-egg/postcard/material/editor.png") 100%;
+    }
+    .postcardMakingWrapper .wx {
+      position: absolute;
+      left: 50%;
+      top: 13rem;
+      transform: translateX(-50%);
+      width: 0.82rem;
+    }
+    .postcardMakingWrapper .bottom{
+      position: absolute;
+      bottom:20px;
+      width: 100%;
+    }
+    .postcardMakingWrapper .bottom .btn{
+      position: relative;
+      margin: 0 auto;
+      width: 5.6rem;
+      height: 1.2rem;
+      line-height: 1.2rem;
+      background: url(//sfile.tledu100.com/tlw-wx-egg/postcard/material/yellowBar.png);
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      font-size: 0.36rem;
+      color: #D5021F;
+      letter-spacing: 2px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .postcardMakingWrapper .bottom .btn p{
+      position: absolute;
+      left: 50%;
+      top:-0.8rem;
+      transform: translateX(-50%) scale(0.8);
+      width: 100%;
+      color: #FFE099;
+      font-size: 0.24rem;
+      
+    }
+    .postCardOk{
+      display: none;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+    }
+    .postCardOk img{
+      display: block;
+      width: 70%;
+      position: absolute;
+      left: 50%;
+      /* top:40%; */
+      transform: translateX(-50%);
+      /* margin: 0 auto; */
+      /* margin-top: 20%; */
+      border-radius: 10px;
+    }
+    .postCardOk .btnWrapper{ 
+      position: absolute;
+      left: 50%;
+      /* bottom:2rem; */
+      width: 70%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: space-between;
+      padding-top: 15px;
+    }
+    .postCardOk .btnWrapper .btnItem{
+      width: 46.5%;
+      height: 0.7rem;
+      line-height: 0.7rem;
+      text-align: center;
+      font-size: 0.28rem;
+      color: #fff;
+      border-radius: 20.5px;
+      box-shadow: 0 2px 7px 0 rgba(197,0,0,0.40);
+    }
+    .postCardOk .btnWrapper .save{
+      background-image: linear-gradient(180deg, #FF6F80 0%, #E32828 100%);
+    }
+    .postCardOk .btnWrapper .share{
+      background-image: linear-gradient(180deg, #FE9E02 0%, #FD3E01 100%);
+    }
+    .postCardOk .changePostCard{
+      position: absolute;
+      right: 10px;
+      top:10px;
+      text-align: center;
+      text-decoration: underline;
+      font-size: 0.28rem;
+      color: #666666;
+      letter-spacing: 0.39px;
+      text-align: center
+    }
+    .otherPostcard{
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background: #C02A35;
+    }
+    .otherPostcard img{
+      display: block;
+      width: 100%;
+    }
+    .otherPostcard p{
+      position: absolute;
+      left: 50%;
+      bottom: 68px;
+      transform: translateX(-50%);
+      font-size: 0.18rem;
+      color: #FFE099;
+      letter-spacing: 0.25px;
+      text-align: center;
+    }
+    .modal,.loading{
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0,0.7);
+      display: none;
+    }
+    .modal img{
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 4rem;
+    }
+    .loading img{
+      position: absolute;
+      left: 43%;
+      top: 40%;
+      /* margin-left: -50%; */
+      transform: translateX(-50%);
+      animation: rotate 1s linear infinite;
+    }
+    .picPreview{
+      display: none;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(0, 0, 0,0.9);
+    }
+    .picPreview .picPreviewWrapper {
+      position: relative;
+      left: 10%;
+      top: 20%;
+      width: 80%;
+      height:50%;
+    }
+    .picPreview .picPreviewWrapper img{
+      width: 70%;
+    }
+    .picPreview .picPreviewWrapper .picPreviewBtn{
+      position: fixed;
+      right: 10px;
+      top: 20px;
+      width: 1.2rem;
+      height: 0.5rem;
+      line-height: 0.5rem;
+      font-size: 13px;
+      text-align: center;
+      background: #04BE02;
+      color: #fff;
+      border-radius: 4px;
+    }
+    @keyframes rotate{
+      from{transform: rotate(0deg)}
+      to{transform: rotate(360deg)}
+    }
+
+  </style>
+  <script src="//cdn.bootcss.com/jquery/3.4.1/jquery.js"></script>
+</head>
+
+<body>
+  <div class="postcardMakingWrapper">
+    <img style="width:100%;display: block;" src="//sfile.tledu100.com/tlw-wx-egg/postcard/material/bg_long.png" alt="">
+    <img class="learnCenterPng" src="//sfile.tledu100.com/tlw-wx-egg/postcard/material/yanjiuzhongxin.png" alt="">
+    <img class="newYearPng" src="//sfile.tledu100.com/tlw-wx-egg/postcard/material/xinchunkuaile.png" alt="">
+    <p class="des1">生成您的专属海报，将新春祝福长久传递吧！</p>
+    <p class="des2">（点击头像、昵称、祝福语，可替换内容，自行编辑哟）</p>
+    <img onclick="takePicture()" class="Avatar" id="Avatar" src='<%= userInfoData.avatar_url%>' alt="">
+  <p class="nickName">
+    <input id="nickName" type="text" value='<%= userInfoData.nickname%>'>
+  </p>
+  <p class="blessWord">
+    <textarea id="blessWord" class="blessWordWrapper" maxlength="50" rows="4" cols="25">祝您：新春快乐，阖家幸福！万事如意！
+        </textarea>
+  </p>
+  <div class="bottom">
+    <div class="btn" onclick="drawCanvasBgImg()">
+      <!-- <p>长按制作您的专属祝福海报</p> -->
+      一键生成
+    </div>
+  </div>
+  </div>
+  <div class="postCardOk">
+    <img id="overlook" src="" alt="">
+    <div class="btnWrapper">
+      <div class="btnItem save">长按保存</div>
+      <div class="btnItem share" onclick="openModal()">转发分享</div>
+    </div>
+    <div class="changePostCard">
+      <span onclick="changePostcard()">关闭</span>
+    </div>
+  </div>
+  <div class="otherPostcard">
+    <img id="otherPostcard" src="" alt="">
+    <!-- <p>
+        长按制作您的专属祝福海报
+      </p> -->
+  </div>
+  <div class="modal" id="modal" onclick="closeModal()">
+    <img src="//sfile.tledu100.com/tlw-wx-egg/postcard/material/modalTip.png" alt="">
+  </div>
+  <div class="loading" id="loadingModal" onclick="closeModal()">
+    <img src="//sfile.tledu100.com/tlw-wx-egg/postcard/material/loading.svg" alt="">
+  </div>
+  <div class="picPreview">
+    <div class="picPreviewWrapper">
+      <div class="picPreviewBtn" onclick="cutPic()">确定</div>
+      <img id="image" src="">
+    </div>
+  </div>
+  </body>
+  <script>
+    var cropper
+    var clientWidth = document.documentElement.clientWidth
+    var clientHeight = document.documentElement.clientHeight
+    let rootFont = clientWidth / 375 * clientWidth / 7.5
+    document.documentElement.style.fontSize = rootFont + 'px';
+    let cw = document.documentElement.clientWidth
+    let ph = cw / 375 * 811
+    let ph_origin = 811
+    document.querySelector(".learnCenterPng").style.top = 65 * ph / ph_origin + 'px'
+    document.querySelector(".newYearPng").style.top = 104.3 * ph / ph_origin + 'px'
+    document.querySelector(".postcardMakingWrapper").style.height = ph + "px"
+    document.querySelector(".des1").style.top = 188 * ph / ph_origin + 'px'
+    document.querySelector(".des2").style.top = 209 * ph / ph_origin + 'px'
+    document.querySelector(".Avatar").style.top = 380 * ph / ph_origin + 'px'
+    document.querySelector(".nickName").style.top = 461 * ph / ph_origin + 'px'
+    document.querySelector(".blessWord").style.top = 505 * ph / ph_origin + 'px'
+    var opt = window.location.href.split('?')[1];
+    let pname = null
+    if (opt) {
+      TDAPP.onEvent("查看他人转发海报");
+      pname = opt.split('&')[0].substring(5)
+      showPostCardFromOther(pname)
+      openLoading()
+      setTimeout(() => {
+        closeLoading()
+      }, 1000);
+    } else {
+      TDAPP.onEvent("进入海报制作页面");
+      document.querySelector(".otherPostcard").style.display = "none"
+    }
+
+
+
+    wxObj()
+
+    function takePicture(nums) {
+      wx.chooseImage({
+        count: 1,
+        needResult: 1,
+        sizeType: ['original', 'compressed'], // 可以指定是原图还是压缩图，默认二者都有  
+        sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有  
+        success: function (res) {
+          var localIds = res.localIds; // 返回选定照片的本地ID列表，localId可以作为img标签的src属性显示图片
+          wx.getLocalImgData({
+            localId: localIds[0],
+            success: function (res) {
+              var localData = res.localData;
+              var u = navigator.userAgent;
+              var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/)
+              if (isiOS) {
+                //是ios直接使用
+                localData = localData.replace('data:image/jgp', 'data:image/jpeg')
+              } else {
+                localData = localData.replace(/\r|\n/g, '').replace('data:image/jgp', 'data:image/jpeg')
+                //第一个替换的是换行符，第二个替换的是图片类型，因为在IOS机上测试时看到它的图片类型时jgp，
+                localData = "data:image/jpg;base64," + localData;
+              }
+              // 开启头像区域选择，当选择完再替换头像
+              $("#image").attr("src", localData);
+              document.querySelector(".picPreview").style.display = 'block'
+                cropper = new Cropper(image, {
+                aspectRatio: 1 / 1,
+                viewMode: 3,
+                crop: function (e) {
+                  console.log(e.detail.x);
+                  console.log(e.detail.y);
+                  console.log(e.detail.width);
+                  console.log(e.detail.height);
+                  console.log(e.detail.rotate);
+                  console.log(e.detail.scaleX);
+                  console.log(e.detail.scaleY);
+                }
+              }, false);
+            },
+            fail: function (res) {
+              console.log("进入失败", res)
+            }
+          });
+        },
+        fail: function (res) {
+          alterShowMessage("操作提示", JSON.stringify(res), "1", "确定", "", "", "");
+        }
+      });
+    }
+    function cutPic(){
+      var cas = cropper.getCroppedCanvas();
+      var base64url=cas.toDataURL('image/jpeg');
+      $("#Avatar").attr("src", base64url);
+      document.querySelector(".picPreview").style.display = 'none'
+    }
+    function wxuploadImage(e, num) {
+      wx.uploadImage({
+        localId: e, // 需要上传的图片的本地ID，由chooseImage接口获得  
+        isShowProgressTips: 1, // 默认为1，显示进度提示  
+        success: function (res) {
+          mediaId = res.serverId;
+          $($hiddenImg[num]).val(mediaId);
+        },
+        fail: function (error) {
+          picPath = '';
+          localIds = '';
+          alert(Json.stringify(error));
+        }
+      });
+    }
+
+    function wxgetLocalImgData(e, num) {
+      if (window.__wxjs_is_wkwebview) {
+        wx.getLocalImgData({
+          localId: e, // 图片的localID
+          success: function (res) {
+            var localData = res.localData; // localData是图片的base64数据，可以用img标签显示
+            localData = localData.replace('jgp', 'jpeg'); //iOS 系统里面得到的数据，类型为 image/jgp,因此需要替换一下 
+            document.getElementById("Avatar").src = localData
+          },
+          fail: function (res) {
+            alert("显示失败");
+          }
+        });
+      } else {
+        $("#Avatar").attr("src", e);
+        // document.getElementById("Avatar").src = e
+      }
+
+    }
+
+    function drawCanvasBgImg() {
+      console.log("开始画图")
+      TDAPP.onEvent("点击制作海报");
+      openLoading()
+      var canvas = document.createElement("canvas");
+      var ctx = canvas.getContext("2d");
+      var clientWidth = document.documentElement.clientWidth
+      var dpr = 2
+      ctx.globalCompositeOperation = "source-atop"; //** 坑锯齿感觉没什么用不知道是不是用错地方了 **
+      canvas.width = clientWidth * dpr; //由于手机屏幕时retina屏，都会多倍渲染，用dpr来动态设置画布宽高，避免图片模糊
+      canvas.height = clientWidth / 465 * 895 * dpr; //去掉微信头部的状态栏应该是603 没搞懂603还是不能让图片满屏直接多加到了609
+      var img = new Image();
+      img.crossorigin = 'Anonymous'; //死坑的图片跨域 （img.crossOrigin = "Anonymous"这种写法还是不能显示base64格式图片）
+      // img.src = "//sfile.tledu100.com/tlw-wx-egg/postcard/material/bg_short.png";
+      img.src = postcardBgData;
+      img.onload = function () {
+        ctx.drawImage(img, 0, 0, clientWidth * dpr, clientWidth / 465 * 895 * dpr);
+        drawCanvasUserImg(canvas, ctx, dpr);
+      }
+    }
+
+    function drawCanvasUserImg(canvas, ctx, dpr) {
+      var vm = this;
+      var clientWidth = document.documentElement.clientWidth
+      var circleR = 30 * dpr; //半径
+      var circleX = canvas.width / 2; //圆心X坐标
+      var circleY = 30 * dpr + 820 * clientWidth / 465; //圆心Y坐标
+
+      var imgX = circleX - circleR; //图片X开始坐标
+      var imgY = circleY - circleR; //图片Y开始坐标
+      var imgWidth = 2 * circleR; //图片按圆形大小
+      var img = new Image();
+      img.crossOrigin = '';
+      img.src = document.getElementById("Avatar").src
+
+      img.onload = function () {
+        ctx.save(); // 保存当前ctx的状态
+        ctx.arc(circleX, circleY, circleR, 0, 2 * Math.PI); //画出圆
+        ctx.clip(); //裁剪上面的圆形
+        ctx.drawImage(img, imgX, imgY, imgWidth, imgWidth); // 在刚刚裁剪的园上画图
+        ctx.restore(); // 还原状态
+        canvasFillText(canvas, ctx, dpr, circleR);
+      }
+    }
+
+    function canvasFillText(canvas, ctx, dpr, circleR) {
+      console.log("开始画文字")
+      var clientWidth = document.documentElement.clientWidth
+      var fontSizeThis = dpr * 20 + 'px' + '"pingfang"';
+      var userNameY = 0; //用户名Y轴坐标
+      var userMessageX = dpr * 95 * clientWidth / 465; //用户留言X轴坐标
+      var userMessageY = 0; //用户留言Y轴坐标
+      var lastSubStrIndex = 0; //字符串下标
+      var lineWidth = 0; //一行宽度
+      var allTextWidth = 0; //所有字符宽度
+
+      // 需要用户名是写入用户名
+      this.userName = document.getElementById("nickName").value
+      // this.userMessage = "恭喜发财恭喜发财恭喜发财恭喜发财恭喜发财"
+      this.userMessage = document.getElementById("blessWord").value
+      if (this.userName) {
+        userNameY = 520 * dpr * clientWidth / 465;
+        ctx.font = dpr * 18 * clientWidth / 465 + 'px ' + ' "pingfang"';
+        ctx.fillStyle = "#333333";
+        ctx.textAlign = 'center';
+        ctx.fillText(this.userName, canvas.width / 2, userNameY);
+      }
+      if (this.userMessage) {
+        userMessageY = userNameY + dpr * 35;
+        ctx.font = 'bold ' + dpr * 22 * clientWidth / 465 + 'px' + ' pingfang';
+        ctx.fillStyle = "#9A4912";
+        // 获取字符宽度
+        for (var i = 0; i < this.userMessage.length; i++) {
+          allTextWidth += ctx.measureText(this.userMessage[i]).width;
+        }
+        // 字符串长度大于画布区域要换行
+        if (allTextWidth > canvas.width - 2 * userMessageX) {
+          for (var i = 0; i < this.userMessage.length; i++) {
+            lineWidth += ctx.measureText(this.userMessage[i]).width;
+            if (lineWidth > canvas.width - 2 * userMessageX) {
+              ctx.textAlign = 'left';
+              ctx.fillText(this.userMessage.substring(lastSubStrIndex, i), userMessageX, userMessageY);
+              userMessageY += dpr * 25; //设置行高
+              lineWidth = 0;
+              lastSubStrIndex = i;
+            }
+            if (i == this.userMessage.length - 1) {
+              ctx.fillText(this.userMessage.substring(lastSubStrIndex, i + 1), userMessageX, userMessageY);
+            }
+          }
+        } else {
+          // 小于者居中显示
+          ctx.textAlign = 'center';
+          ctx.fillText(this.userMessage, canvas.width / 2 + 40, userMessageY);
+        }
+      }
+      convertCanvasToImage(canvas);
+    }
+
+    function convertCanvasToImage(canvas) {
+      console.log("转化为图片")
+      let imgSrc = canvas.toDataURL("image/jpeg"); //png有毒在安卓机下识别二维码无法跳转
+      // 动态计算图片和按钮位置
+      let topPercent = 0.07
+      if (clientHeight > 700) {
+        topPercent = 0.15
+      }
+      document.getElementById("overlook").style.top = clientHeight * topPercent + 'px'
+      // alert(clientWidth)
+      document.querySelector(".btnWrapper").style.top = clientWidth / 465 * 895 * 0.7 + clientHeight * topPercent + 'px'
+      let file = null
+      let blob = dataURLtoBlob(imgSrc)
+      file = blobToFile(blob, '1.png')
+      closeLoading()
+      // 将图片上传到oss
+      axios({
+        method: 'post',
+        url: '/getOssSign',
+        data: {
+          file: {
+            type: 'png',
+            name: '123'
+          }
+        }
+      }).then(res => {
+        let sign_data = res.data
+        wxObj({
+          shareUrl: "https://m.tledu100.com/makePostcard?name=" + sign_data.filename.split("/")[2],
+          title: '新年贺卡',
+          desc: document.getElementById("nickName").value + "祝您鼠年吉祥~",
+          link: '&',
+          imgUrl: "https://sfile.tledu100.com/tlw-wx-egg/postcard/material/urlimg.jpg"
+        })
+        const formData = new FormData();
+        formData.append("key", sign_data.filename + '.png');
+        formData.append("OSSAccessKeyId", sign_data.accessKeyID);
+        formData.append("success_action_status", "200");
+        formData.append("signature", sign_data.sign);
+        formData.append("policy", sign_data.policyBase64);
+        formData.append("file", file);
+        axios({
+          method: 'post',
+          url: '//tlw-web-static-file.oss-cn-beijing.aliyuncs.com/',
+          data: formData
+        }).then(res => {
+          console.log("上传成功")
+        })
+      });
+
+      document.getElementById("overlook").src = imgSrc
+      showPostCard()
+    }
+    //将base64转换为blob
+    function dataURLtoBlob(dataurl) {
+      var arr = dataurl.split(','),
+        mime = arr[0].match(/:(.*?);/)[1],
+        bstr = atob(arr[1]),
+        n = bstr.length,
+        u8arr = new Uint8Array(n);
+      while (n--) {
+        u8arr[n] = bstr.charCodeAt(n);
+      }
+      return new Blob([u8arr], {
+        type: mime
+      });
+    }
+    //将blob转换为file
+    function blobToFile(theBlob, fileName) {
+      theBlob.lastModifiedDate = new Date();
+      theBlob.name = fileName;
+      return theBlob;
+    }
+
+
+    function changePostcard() {
+      document.querySelector(".postcardMakingWrapper").style.display = "block"
+      document.querySelector(".postCardOk").style.display = "none"
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none"
+    }
+
+    function openModal() {
+      document.getElementById("modal").style.display = "block"
+    }
+
+    function closeLoading() {
+      document.getElementById("loadingModal").style.display = "none"
+    }
+
+    function openLoading() {
+      document.getElementById("loadingModal").style.display = "block"
+    }
+
+    function showPostCard(pname) {
+      if (pname) {
+        document.getElementById("overlook").src = "//sfile.tledu100.com/tlw-wx-egg/postcard/" + pname + ".png"
+      }
+      document.querySelector(".postCardOk").style.display = "block"
+      // document.querySelector(".postcardMakingWrapper").style.display = "none"
+
+    }
+
+    function showPostCardFromOther(pname) {
+      if (pname) {
+        document.getElementById("otherPostcard").src = "//sfile.tledu100.com/tlw-wx-egg/postcard/" + pname + ".png"
+      }
+      document.querySelector(".otherPostcard").style.display = "block"
+      document.querySelector(".postcardMakingWrapper").style.display = "none"
+    }
+  </script>
+
+</html>

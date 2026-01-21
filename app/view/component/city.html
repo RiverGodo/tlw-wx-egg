@@ -1,0 +1,204 @@
+<!--选择城市-->
+<div class="mode_region" v-if="city.show_region" @click.self.prevent="handleModeFalse">
+  <div class="choose_area">
+    <h3>选择省份/地区
+      <button @click="handleModeFalse">×</button>
+    </h3>
+    <h5 v-if="city.show_hotcity">热门城市</h5>
+    <div v-if="city.show_hotcity" class="line_hot_city">
+      <div class="selected_hot_city">
+        <div v-for="(item,index) in city.hot_ciry"
+          @click="handleChooseHot(item.code,item.name+'省',item.pro_code,item.pro_name+'市')">{{item.name}}</div>
+      </div>
+    </div>
+    <h5 v-if="!city.show_hotcity">已选择</h5>
+    <div v-if="!city.show_hotcity" class="line">
+      <div class="selected_region">
+        <div v-for="(item,index) in city.region_arr" :class="{unselected:city.show_city[index]}"
+          @click="selectedRegion(index)">{{item}}</div>
+      </div>
+    </div>
+    <h5>选择城市</h5>
+    <div style="height: 100%;overflow: auto;">
+      <ul v-if="city.show_city[0]">
+        <li v-for="item in city.province_list" @click="handleChooseXZCity(item.code,item.name)">{{item.name}}
+          <img src="/img/right.png" alt="">
+        </li>
+      </ul>
+      <ul v-if="city.show_city[1]">
+        <li v-for="item in city.city_list" @click="handleChooseXZArea(item.code,item.province_code,item.name)">
+          {{item.name}}
+          <img src="/img/right.png" alt="">
+        </li>
+      </ul>
+      <ul v-if="city.show_city[2]">
+        <li v-for="item in city.area_list" @click="handleGetAreaName(item.name,item.code)">{{item.name}}
+          <img src="/img/right.png" alt="">
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script>
+  var city_loading = false //防止重复请求
+  var city = {
+    show_region: false,  //选择地区弹框
+    show_city: [true, false, false], //显示省，市，区
+    show_hotcity: true, //是否显示热门城市
+    select_region: ["请选择所在地区"],
+    region_arr: ["请选择", "", ""],   //已经选择的省市区
+    region_code: [],   //已经选择的省市区代码
+    province_list: [],          //省列表
+    city_list: [],            //市列表
+    area_list: [],            //区列表
+    hot_ciry: [                 //热门城市
+      { code: "33", name: "浙江" },
+      { code: "34", name: "安徽" },
+      { code: "51", name: "四川" },
+      { code: "13", name: "河北" },
+      { code: "37", name: "山东" },
+      { code: "36", name: "江西" },
+      { code: "44", name: "广东" },
+      { code: "6101", name: "西安", pro_code: "61", pro_name: "陕西" },
+    ],
+  }
+
+  //获取省份信息
+  function handleChooseRegion() {
+    //控制移动端页面滑动穿透
+    document.body.style.overflow = "hidden"
+    document.body.style.width = "100%"
+    
+    this.city.show_region = true;
+    if (city_loading) {
+      return;
+    }
+    city_loading = true;
+    this.city.show_city.splice(0, 3, true, false, false);
+    if (this.city.region_arr[0] == "请选择") {
+      this.city.show_hotcity = true;
+      this.city.region_arr = ["请选择", "", ""]
+      this.city.region_code = ["", "", ""]
+    } else {
+      this.city.show_hotcity = false;
+    }
+    var vm = this;
+    if (vm.city.province_list.length < 1) {
+      api.post('/api/base_info/getXZProvinceList').then(res => {
+        vm.city.province_list = res.data.msg;
+        city_loading = false;
+      }).catch(err => {
+        city_loading = false;
+        setLog('/api/base_info/getXZProvinceList:catch', JSON.stringify({
+        }), JSON.stringify(err));
+      })
+    } else {
+      city_loading = false;
+    }
+  };
+  // 获取市级信息
+  function handleChooseXZCity(_province_code, _province_name) {
+    if (city_loading) {
+      return;
+    }
+    city_loading = true;
+    var vm = this;
+    this.city.show_city.splice(0, 3, false, true, false);
+    this.city.show_hotcity = false;
+    if (this.city.region_arr[0] != _province_name) {
+      this.city.region_arr[1] = "请选择"
+      this.city.region_arr[2] = ""
+    }
+    this.city.region_arr[0] = _province_name
+    this.city.region_code[0] = _province_code
+    if (this.city.select_region[0] != _province_name) {
+      vm.city.city_list = [""]
+      this.city.select_region = [""];
+      this.city.select_region[0] = _province_name
+      api.post('/api/base_info/getXZCityList', {
+        province_code: _province_code
+      }).then(res => {
+        vm.city.city_list = res.data.msg;
+        city_loading = false;
+      }).catch(err => {
+        city_loading = false;
+        setLog('/api/base_info/getXZCityList:catch', JSON.stringify({
+          province_code: _province_code
+        }), JSON.stringify(err));
+      })
+    }else{
+      city_loading = false;
+    }
+  };
+  //获取区级信息
+  function handleChooseXZArea(_city_code, _province_code, _city_name) {
+    if (city_loading) {
+      return;
+    }
+    city_loading = true;
+    this.city.show_city.splice(0, 3, false, false, true);
+    if (this.city.region_arr[1] != _city_name) {
+      this.city.region_arr[2] = "请选择"
+    }
+    this.city.region_arr[1] = _city_name
+    this.city.region_code[1] = _city_code
+    if (this.city.select_region[1] != _city_name) {
+      this.city.select_region.splice(2)
+      this.city.select_region[1] = _city_name
+      var vm = this;
+      vm.city.area_lis = [""]
+      api.post('/api/base_info/getXZAreaList', {
+        province_code: _province_code,
+        city_code: _city_code
+      }).then(res => {
+        vm.city.area_list = res.data.msg;
+        city_loading = false;
+      }).catch(err => {
+        city_loading = false;
+        setLog('/api/base_info/getXZAreaList:catch', JSON.stringify({
+          province_code: _province_code,
+          city_code: _city_code
+        }), JSON.stringify(err));
+      })
+    }else{
+      city_loading = false;
+    }
+  };
+  //整理省市县信息
+  function handleGetAreaName(_area_name, _code) {
+    this.city.region_arr[2] = _area_name
+    this.city.region_code[2] = _code
+    this.city.select_region[2] = _area_name
+    this.city.show_region = false;
+    this.city.show_hotcity = true;
+    //恢复页面滚动
+    document.body.style.overflow = "auto"
+    document.body.style.width = "auto"
+  };
+  //修改已选择省市区
+  function selectedRegion(_index) {
+    if (_index == 0) {
+      this.handleChooseRegion()
+    } else if (_index == 1) {
+      this.handleChooseXZCity(this.city.region_code[0], this.city.region_arr[0])
+    } else {
+      this.handleChooseXZArea(this.city.region_code[1], this.city.region_code[0], this.city.region_arr[1])
+    }
+  };
+  // 取消选择地区弹框
+  function handleModeFalse() {
+    document.body.style.overflow = "auto"
+    document.body.style.width = "auto"
+    this.city.show_region = false;
+    this.city.show_hotcity = true;
+  };
+  function handleChooseHot(_code, _name, _province_code, _province_name) {
+    if (_code == '6101') {
+      this.handleChooseXZCity(_province_code, _province_name)
+      this.handleChooseXZArea(_code, _province_code, _name)
+    } else {
+      this.handleChooseXZCity(_code, _name)
+    }
+  };
+
+</script>

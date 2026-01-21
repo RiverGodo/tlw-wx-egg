@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="/css/total/goods_detail.css">
+  <link rel="stylesheet" href="/css/ql_editor.css">
+  <title>商品详情</title>
+  <% include ../component/common_meta.html %>
+</head>
+
+<body class="pcStyle">
+  <div id="app" style="height:100%">
+    <div v-if="false" style="font-size:0.3rem;" id="show">您的浏览器版本太低请升级浏览器或者使用Chrome浏览器</div>
+    <!-- 京东兑换码 -->
+    <div v-cloak class="cloak">
+      <div class="jd_input">
+        <input type="text" placeholder="请输入兑换码" v-model="jd_code" >
+        <div class="jd_submit" :class="{jd_submit_l:jd_code?true:false}" @click="jdSubmit">确定</div>
+      </div>
+    </div>
+
+    <% include ../component/common_js.html %>
+    <!-- 控制电脑还是手机的显示效果 -->
+    <script src="/js/view-mode.js"></script>
+    <script type="text/javascript" src="/js/wx_share.js"></script>
+    <script>
+      window.onload = function () {
+        var shareUrl = "https://m.tledu100.com/tlmall/detail?o=share&exam_id=exam_id=<%= exam_id %>&sale_id=<%= sale_id %>";
+        wx_share(shareUrl,"<%=pt%>", JSON.parse('<%- JSON.stringify(wx_share)%>'))
+        var app = new Vue({
+          el: '#app',
+          data: {
+            jd_code: "",
+            loading: false,
+          },
+          methods: {
+            //京东验证码确定
+            jdSubmit: function () {
+              var vm = this;
+              //防止重复请求
+              if (vm.loading || this.jd_code.length < 1) {
+                return false;
+              }
+              vm.loading = true;
+              //格式化京东兑换码
+              var code_jd = vm.jd_code.split(" ").join("");
+              code_jd = code_jd.toLocaleUpperCase()
+              api.post('/api/v2/exam/checkCode', {
+                exam_id: '<%=exam_id%>',
+                xg_code: code_jd,
+                token: "<%=token%>"
+              }).then(res => {
+                if (res.data.res_code == 1) {
+                  location.href = '/tlmall/signup' + location.search + '&jd_code=' + code_jd;
+                } else {
+                  alert(res.data.msg)
+                }
+                vm.loading = false;
+              }).catch(err => {
+                vm.loading = false;
+                setLog('/api/v2/exam/buyByCode:catch', JSON.stringify({
+                  exam_id: '<%=exam_id%>',
+                  xg_code: code_jd,
+                  token: "<%=token%>"
+                }), JSON.stringify(err));
+              })
+            }
+          }
+        })
+      }
+    </script>
+
+</body>
+
+</html>

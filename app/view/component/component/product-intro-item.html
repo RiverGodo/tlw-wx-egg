@@ -1,0 +1,62 @@
+<script>
+     Vue.component('product-intro-item', {
+     props:{
+          bgSrc:{
+               type:String,
+               default:"https://sfile.tledu100.com/tl-sign-up/banner_img/cd56b430b72311e89b16dbec6d2a5bd9.jpg"
+          },
+          //1能提分 2少丢分
+          state:{
+               type:Number,
+               default:1
+          },
+          tabColor:{
+               type:String,
+               default:"linear-gradient(0deg, #F0586C 0%, #D60506 100%)"
+          },
+          bgTitle:{
+               type:String,
+               default:"测试"
+          },
+          middle:{
+               type:Object,
+               default:()=>{
+                    return {}
+               }
+          },
+          productItem:{
+               type:Array,
+               default:()=>{
+                    return [
+                        "3主科针对临考押题卷",
+                        "进行考生针对性答疑辅导",
+                        "3主科针对临考押题卷",
+                        "进行考生针对性答疑辅导"
+                    ]
+               }
+          }
+     },
+     template: ` 
+     <div class="product_intro_item">
+         <div class="item_top">
+               <img class="bg" :src="bgSrc">
+               <span class="bg_title" :style="{lineHeight:bgTitle.length>20?'0.42rem':'0.9rem',width:bgTitle.length>20?'4.14rem':'100%'}">{{bgTitle}}</span>
+         </div>
+         <div class="content" >
+               <div class="pro_img" >
+                    <img class="middle" :style={height:middle.height} :src="middle.img" >
+                    <img class="bg_tag" v-if="state==1" src="/img/volume/home/advance_points.png">
+                    <img class="bg_tag" v-else src="/img/volume/home/lose_points.png">
+               </div>
+               <div class="pro_flex" v-for="item in productItem">
+                   <div class="flex_tap" :style={background:tabColor}></div>
+                   <div  class="flex_intro">{{item}}</div>
+               </div>
+         </div>
+     </div>
+     `
+ })
+
+ 
+
+</script>

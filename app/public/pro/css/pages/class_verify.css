@@ -1,0 +1,182 @@
+.content {
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#FA6B2A), color-stop(99%, #FD4A2A));
+  background-image: -webkit-linear-gradient(top, #FA6B2A 0%, #FD4A2A 99%);
+  background-image: -o-linear-gradient(top, #FA6B2A 0%, #FD4A2A 99%);
+  background-image: linear-gradient(-180deg, #FA6B2A 0%, #FD4A2A 99%);
+  height: 100vh;
+  width: 100vw;
+  position: relative; }
+
+.class-verify-bon {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0; }
+
+.exchange {
+  text-align: center;
+  position: relative; }
+
+.class-verify-top {
+  width: 6.22rem;
+  height: 1.34rem;
+  margin: 0 auto;
+  padding-top: 0.2rem;
+  vertical-align: middle; }
+
+.exchange-content {
+  width: 7.04rem;
+  background-color: #fff;
+  padding-top: 0.54rem;
+  margin: 0 auto; }
+
+.class-verify-subject {
+  width: 6.64rem;
+  height: 4.68rem;
+  margin-left: 0.3rem;
+  margin-bottom: 0.32rem; }
+
+.hr {
+  width: 3.2rem;
+  height: 0.01rem;
+  background-color: #9F4B0E;
+  margin: 0 auto;
+  margin-top: 0.2rem; }
+
+.change-subject {
+  width: 2.4rem;
+  font-size: 0.4rem;
+  color: #9B4506;
+  text-align: center;
+  background-color: #fff;
+  margin: auto;
+  margin-top: -0.2rem;
+  padding: 0 0.2rem; }
+
+.verify-box {
+  width: 5.92rem;
+  height: 0.86rem;
+  background: #FFF7F0;
+  border: 0.02rem solid #FDE2CA;
+  -webkit-border-radius: 1rem;
+  border-radius: 1rem;
+  margin: 0 auto;
+  margin-top: 0.32rem;
+  line-height: 0.86rem; }
+
+.verify-code {
+  font-size: 0.32rem;
+  color: #9B4506;
+  letter-spacing: 0.01rem;
+  text-align: center;
+  opacity: 0.6;
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 5.92rem;
+  height: 0.86rem;
+  line-height: 0.86rem;
+  display: block; }
+
+.line {
+  margin-top: 0.5rem;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  -ms-flex-pack: justify;
+  justify-content: space-between; }
+
+.line-left, .line-right {
+  width: 0.4rem;
+  height: 0.4rem;
+  -webkit-border-radius: 50%;
+  border-radius: 50%;
+  background-color: #FD4A2A;
+  margin-left: -0.2rem; }
+
+.line-center {
+  font-size: 0.24rem;
+  color: #FD4A2A;
+  margin-left: -0.2rem; }
+
+.line-right {
+  margin-right: -0.2rem; }
+
+.verify-ready {
+  width: 2.84rem;
+  height: 0.74rem;
+  line-height: 0.74rem;
+  font-size: 0.36rem;
+  color: #9B4506;
+  letter-spacing: 0.12rem;
+  text-align: center;
+  background-image: -webkit-gradient(linear, left bottom, left top, from(#FDC53C), to(#FCF68E));
+  background-image: -webkit-linear-gradient(bottom, #FDC53C 0%, #FCF68E 100%);
+  background-image: -o-linear-gradient(bottom, #FDC53C 0%, #FCF68E 100%);
+  background-image: linear-gradient(0deg, #FDC53C 0%, #FCF68E 100%);
+  -webkit-box-shadow: 0 0.12rem 0.22rem 0 rgba(255, 128, 56, 0.49), inset 0 -0.01rem 0.01rem 0 #FC7120;
+  box-shadow: 0 0.12rem 0.22rem 0 rgba(255, 128, 56, 0.49), inset 0 -0.01rem 0.01rem 0 #FC7120;
+  -webkit-border-radius: 1rem;
+  border-radius: 1rem;
+  margin-bottom: 0.66rem;
+  border: none;
+  outline: none; }
+
+.success-content {
+  background-color: #fff;
+  width: 7.04rem;
+  text-align: center;
+  padding-bottom: 0.6rem;
+  margin: 0 auto; }
+  .success-content .top {
+    height: 1.1rem;
+    background-color: #FA6B2A;
+    margin-bottom: 0.74rem; }
+
+.class-verify-success {
+  width: 2.91rem;
+  height: 0.68rem;
+  margin-bottom: 0.32rem; }
+
+.class-name {
+  font-size: 0.32rem;
+  color: #848484;
+  padding-bottom: 0.4rem; }
+
+.xcx-code {
+  width: 2.86rem;
+  height: 2.56rem;
+  padding-bottom: 0.2rem; }
+
+.xcx-desc {
+  font-size: 0.28rem;
+  color: #FB582A;
+  letter-spacing: 0.02rem;
+  text-align: center; }
+
+.btm {
+  padding-top: 0.3rem;
+  height: 2rem;
+  padding-right: 0.48rem; }
+
+.btm img {
+  float: left;
+  width: 2rem;
+  height: 2rem;
+  padding-left: 0.36rem;
+  padding-right: 0.2rem; }
+
+.btm-desc {
+  font-size: 0.32rem;
+  color: #848484;
+  text-align: justify;
+  line-height: 0.48rem; }
+  .btm-desc span {
+    color: #FD4A2A; }

@@ -1,0 +1,115 @@
+
+
+[v-cloak] {
+    display: none; }
+    #show_region{
+      display: none;
+    }
+.mode_region {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+   
+    background: rgba(0,0,0,.7);
+    z-index: 20000;
+    .choose_area {
+      height: 8.5rem;
+      border-radius: 0.2rem 0.2rem 0 0;
+      background: #fff;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      h3 {
+        font-family: PingFangSC-Regular;
+        font-size: 0.32rem;
+        color: #030303;
+        letter-spacing: 0.9px;
+        font-weight: 400;
+        text-align: center;
+        line-height: 1.04rem; 
+        padding: 0 0.4rem;
+        button {
+          line-height: 0rem;
+          height: 0.1rem;
+          margin-top:0.3rem;
+          margin-right:-0.2rem;
+          font-size: 0.42rem;
+          border: none;
+          background-color: #fff;
+          color: #CDCED3;
+          letter-spacing: 0.04rem;
+          text-align: center;
+          float: right;
+        }
+      }
+      h5 {
+        opacity: 0.5;
+        font-family: PingFangSC-Regular;
+        font-size: 0.26rem;
+        color: #030303;
+        letter-spacing: 0;
+        padding: 0 0.4rem;
+        font-weight: 600;
+        margin:0.25rem 0rem;
+      }
+      .line_hot_city{
+          height: 1.44rem;
+          background: #FAFAFA;
+          padding:0px;
+          background-color: #fff;
+          padding-left: 0.4rem;
+          font-size: 0.3rem;
+          color: #9B9B9B;
+          line-height: 0.72rem;
+        .selected_hot_city{
+          display:flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content:space-around;
+          div{
+            margin:0 0.5rem;
+          }
+        }
+      }
+      .line {
+        height: 0.72rem;
+        background: #FAFAFA;
+        padding:0px;
+        .selected_region{
+          display:flex;
+          flex-direction: row;
+          justify-content:space-around;
+          line-height: 0.72rem;
+          font-size: 0.29rem;
+          .unselected{
+            height:0.72rem;
+            font-family: PingFangSC-Regular;
+            font-size: 0.29rem;
+            color: #00A874;
+            letter-spacing: 0; 	
+            box-sizing: border-box;
+            border-bottom: 0.03rem solid #00A874;
+          }
+        }
+      }
+      ul {
+        padding: 0 0.4rem;
+      }
+      li {
+        font-size: 0.3rem;
+        border-bottom: 0.02rem solid #F5F5F5;
+        position: relative;
+        height: 1rem;
+        line-height: 1rem;
+      }
+      img {
+        position: absolute;
+        right: 0;
+        top: 0.4rem;
+      }
+    }
+  }
+  

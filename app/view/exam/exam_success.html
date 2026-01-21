@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>图书教育</title>
+  <% include ../component/common_meta.html %>
+  <% include ../component/_common_tongji.html %>
+  <style>
+    .content {
+      background: url('/img/test-bg.jpg');
+      width: 100vw;
+      height: 100vh;
+    }
+    h2 {
+      font-size: 0.52rem;
+      color: #FFFFFF;
+      text-align: center;
+      padding-top: 1.33rem;
+      padding-bottom: 1.41rem;
+      letter-spacing: 0.0173rem;
+      font-weight: 400;
+    }
+    .content-center {
+      text-align: center;
+      width: 6.40rem;
+      height: 7.26rem;
+      padding-top: 1.49rem;
+      padding-bottom: 0.82rem;
+      box-sizing: border-box;
+      background-color: #fff;
+      margin: 0 auto;
+      border-radius: 0.2rem;
+      position: relative;
+    }
+    .content-center .success {
+      width: 1.58rem;
+      height: 1.85rem;
+      position: absolute;
+      top: -0.7rem;
+      left: 50%;
+      margin-left: -0.79rem;
+    }
+    p {
+      font-size: 0.38rem;
+      color: #00A874;
+      letter-spacing: 0.0127rem;
+      line-height: 0.5rem;
+    }
+    span {
+      font-size: 0.36rem;
+      display: block;
+    }
+    .code {
+      width: 2.58rem;
+      height: 2.58rem;
+      display: block;
+      margin: 0 auto;
+      margin-top: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="content">
+    <h2>恭喜你完成在线测评</h2>
+    <div class="content-center">
+      <img src="/img/test-success.png" alt="" class="success">
+      <p>我们会在24小时内，</p>
+      <p>电话通知你领取测评报告</p>
+      <img src="/img/tlqrcode.jpg" alt="" class="code">
+      <span>关注我们免费看课</span>
+    </div>
+  </div>
+</body>
+</html>

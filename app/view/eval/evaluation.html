@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <% if(pageName=='evaluation'){%>
+    <title>一对一课后评价</title>
+    <% } %>
+    <% if(pageName=='classEvalution'){%>
+    <title>班课课后评价</title>
+    <% }%>
+    <link rel="stylesheet" href="/css/evaluate/evaluation.css">
+    <link rel="stylesheet" href="/css/reset.css">
+    <script src="https://sfile.tledu100.com/js/libs/moment.min.js"></script>
+</head>
+
+<body style="background-image:url(/img/evaluation/bgc.jpg);background-repeat: repeat-y;background-size: 100%; ">
+    <%=pageName%>
+    <div class="outSide">
+        <div class="top"></div>
+        <div class="content">
+
+            <div class="title">
+                <% if(pageName=='classEvalution'){%>
+                <img src="/img/evaluation/classtitle.png" alt="">
+                <% }%>
+                <% if(pageName=='evaluation'){%>
+                <img src="/img/evaluation/title.png" alt="">
+                <% }%>
+
+            </div>
+            <div class="clear"></div>
+            <div class="avatar">
+                <img src="/img/evaluation/avatar.png" alt="">
+            </div>
+            <div class="clear"></div>
+            <div class="name">
+                <% for (var i in evaluation_list) { %>
+                <p>
+                    <%= evaluation_list[i].customer_name%>
+                </p>
+                <% } %>
+            </div>
+            <div class="clear"></div>
+            <div class="center">
+                <p class="address">
+                    &nbsp;&nbsp;&nbsp;上课地点:
+                    <%= institution_name%>&nbsp;&nbsp;
+                    <%= classroom_name%>
+                    <span id="addresslineLeft"></span>
+                    <span id="addresslineRight"></span>
+                </p>
+                <p class="lesson">
+                    课程名称:
+                    <%= curriculum_name%>
+                    <span id="lessonlineLeft"></span>
+                    <span id="lessonlineRight"></span>
+                </p>
+                <p class="times">
+                    <span class="time">上课时间:
+                        <%= day%>
+                        <%= stime%>-
+                        <%= etime%></span>
+                    <span class="teacher">授课教师:
+                        <%= teacher_name%></span>
+                </p>
+            </div>
+            <div class="clear"></div>
+            <div class="evaluate">
+                <p>上次作业</p>
+                <div>
+                    <%= homework_check%>
+                </div>
+                <p>授课内容</p>
+                <div>
+                    <%= lesson_content%>
+                </div>
+                <% if(pageName=='classEvalution'){%>
+                <p>课堂表现及存在问题</p>
+                <div class="for_pro">
+                    <% for (var i in evaluation_list) {%>
+                    <div class="pro eval_div">
+                        <div class="pro_img">
+                            <img src="/img/evaluation/boy.png" alt="">
+                            <span>
+                                <%= evaluation_list[i].customer_name%></span>
+                        </div>
+
+                        <p class="for_pro_p">&nbsp;&nbsp;
+                            2222
+                        </p>
+                    </div>
+                </div>
+                <% }%> 
+                <p>课堂表现学生配合度</p>
+                <div>
+                    <%= on_lesson_phd%>
+                </div>
+                <p>课堂表现课堂练习正确率</p>
+                <div>
+                    <%= on_lesson_correct_rate%>
+                </div>
+                <p>本次作业</p>
+                <div>
+                    <%= homework%>
+                </div>
+                <p>家长配合</p>
+                <div>
+                    <%= parent_help%>
+                </div>
+                <p>备注</p>
+                <div>
+                    <%= after_lesson_more%>
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+
+    <script>
+        (function (doc, win) {
+            var docEl = doc.documentElement,
+                resizeEvt = 'orientationchange' in window ? 'orientationchange' : 'resize',
+                recalc = function () {
+                    var clientWidth = docEl.clientWidth;
+                    if (!clientWidth) return;
+                    docEl.style.fontSize = 20 * (clientWidth / 375) + 'px';
+                };
+            if (!doc.addEventListener) return;
+            win.addEventListener(resizeEvt, recalc, false);
+            doc.addEventListener('DOMContentLoaded', recalc, false);
+        })(document, window);
+    </script>
+</body>
+
+</html>

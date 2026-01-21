@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="https://sfile.tledu100.com/css/iSlider.min.css">
+  <link rel="stylesheet" href="/css/total/new_order_list.css">
+  <link rel="stylesheet" href="/css/total/new_order_list_style.css">
+  <title>课程列表</title>
+  <% include ../component/common_meta.html %>
+</head>
+
+<body class="pcStyle">
+  <div>
+    <% if(BannerList.length>0){%>
+    <div id="iSlider-wrapper" class="iSlider"></div>
+    <%}%>
+    <div class="adv">
+      <a href="/tlmall/detail?exam_id=69&o=newtlmall&sale_id=68"> <img src="/img/tall.gif" alt=""></a>
+    </div>
+    <% if(exam_list.length>0){%>
+    <% exam_list.forEach(function(exam){ %>
+    <% if(exam.type==2){ %>
+    <div class="new_presell">
+      <div class="presell_intro">
+        <img src="/img/presell.png" alt="">
+        <span>新品预售</span>
+      </div>
+      <div class="presell_time" style="display:none">
+        <span class="time_day">12天</span>
+        <span class="time_second">08:12:30</span>
+      </div>
+    </div>
+    <%}else if(exam.type==3){%>
+    <div class="picture">
+      <img src="/img/group.jpg" alt="">
+    </div>
+    <%}else{%>
+    <div class="picture">
+      <img src="/img/commend.jpg" alt="">
+    </div>
+    <%}%>
+    <div class="content">
+        <% exam.list.forEach(function(item){ %>
+    <div class="list">
+      <div class="list_style" style="display:block;width:100%;height:100%;position: relative;">
+        <div>
+          <% if(item.img_url==''){%>
+          <img src='/img/tl.jpg' alt="">
+          <% }else{%>
+          <img src="<%=item.img_url%>" alt="">
+          <% }%>
+          <p class="title_top"><%=item.exam_name%></p>
+          <p class="title_desc"><%=item.description%></p>
+          <div class="price">
+            <div class="oprice">￥<%=item.price%> </div>
+            <div class="origin_price">
+              <span>原价：</span>
+              <span class="destruction"><%=item.original_price%></span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <% if(exam.type==3){ %>
+      <div class="buy bulk_buy" onclick="jumpUrl('<%=item.exam_id%>','<%=item.default_exam_sale_id%>')">去开团</div>
+      <%}else{%>
+      <div class="buy" onclick="jumpUrl('<%=item.exam_id%>','<%=item.default_exam_sale_id%>')">购买</div>
+      <% }%>
+    </div>
+    <%})%>
+
+  </div>
+  <%})%>
+  <%}else{%>
+  <div class="no_data">暂无数据</div>
+  <%}%>
+</div>
+ <script src="/js/view-mode.js" ></script> 
+ <script src="https://sfile.tledu100.com/js/libs/iSlider.min.js" ></script> 
+ <script src="https://sfile.tledu100.com/js/libs/iSlider.plugin.dot.min.js" ></script> 
+ <script>
+  function jumpUrl(exam_id, sale_id) {
+    window.location.href = "/tlmall/detail/?exam_id=" + exam_id + "&o=list&sale_id=" + sale_id
+  }
+   <% if (BannerList.length > 0) {%>
+  var list = []
+      <% BannerList.forEach(function (item) { %>
+        list.push(
+          {
+            content: '<a class="banner_link" href="<%=item.href%>"><img src="<%=item.cover_img%>" /></a>',
+          }
+        )
+        <%}) %>
+      new iSlider(document.getElementById('iSlider-wrapper'), list, {
+        isAutoplay: true,
+        duration: 2500,
+        animateTime: 1500,
+        isLooping: true,
+        initIndex: 1,
+        plugins: ['dot']
+      });
+  <%}%>
+</script>
+</body>
+</html>

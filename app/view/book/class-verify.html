@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>课程兑换</title>
+  <% include ../component/common_meta.html %>
+  <link rel='stylesheet' href='/css/pages/class_verify.css' />
+</head>
+<body>
+  <div class="content">
+    <div class="exchange">
+      <img src="/img/class-verify-top.png" alt="" class="class-verify-top">
+      <div class="exchange-content">
+        <img src="" alt="" class="class-verify-subject" id="class-verify-subject">
+        <div class="hr"></div>
+        <p class="change-subject">此处兑换课程</p>
+        <div class="verify-box"><input type="text" class="verify-code" id="verify-code" placeholder="请输入10位兑换码"></div>
+        <div class="line">
+          <div class="line-left"></div>
+          <div class="line-center">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>
+          <div class="line-right"></div>
+        </div>
+        <button class="verify-ready" onclick="verifyReady()">确定</button>
+      </div>
+    </div>
+    <div class="success-content" style="display:none">
+      <div class="top"></div>
+      <img src="/img/class-verify-success.png" alt="" class="class-verify-success">
+      <p class="class-name" id="class-name"></p>
+      <img src="/img/tl.jpg" alt="" class="xcx-code" id="xcx-code">
+      <p class="xcx-desc">长按进入小程序看课</p>
+      <div class="line">
+        <div class="line-left"></div>
+        <div class="line-center">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>
+        <div class="line-right"></div>
+      </div>
+      <div class="btm">
+        <img src="/img/ls.png" alt="" id="qun-url">
+        <p class="btm-desc">邀请您加入<span id="btm-desc"></span>，所有学习相关的资料发放、课程答疑均在群内进行。</p>
+      </div>
+    </div>
+    <img src="/img/class-verify-bon.png" alt="" class="class-verify-bon">
+  </div>
+  <script src="/js/view-mode.js"></script>
+  <script src='https://sfile.tledu100.com/js/libs/axios.min.js'></script>
+  <script>
+    var qun_url = document.querySelector('#qun-url');
+    var class_name = document.querySelector('#class-name');
+    var btm_desc = document.querySelector('#btm-desc');
+    var class_verify_subject = document.querySelector('#class-verify-subject');
+    var xcx_code = document.querySelector('#xcx-code');
+    <% if (book_id == 3357) { %>
+      qun_url.src = '/img/class-verify-yy.jpg';
+      class_verify_subject.src = '/img/class-verify-yy.png';
+      xcx_code.src = '/img/yy-xcx.jpg';
+      btm_desc.innerHTML = '2019高考英语冲刺课学习营';
+    <% } else if (book_id == 3356) { %>
+      qun_url.src = '/img/class-verify-wl.jpg';
+      class_verify_subject.src = '/img/class-verify-wl.png';
+      xcx_code.src = '/img/wl-xcx.jpg';
+      btm_desc.innerHTML = '2019高考物理冲刺课学习营';
+    <% } else if (book_id == 3345) { %>
+      qun_url.src = '/img/class-verify-sx.jpg';
+      class_verify_subject.src = '/img/class-verify-sx.png';
+      xcx_code.src = '/img/sx-xcx.jpg';
+      btm_desc.innerHTML = '2019高考数学冲刺课学习营';
+    <% }%>
+    var api1 = axios.create({
+      baseURL: 'https://api.tledu100.com/exam_signup',
+      withCredentials: true,
+      timeout: 5000
+    });
+    function verifyReady () {
+      var code = document.querySelector('#verify-code').value.trim();
+      if (code.length == 0) {
+        alert('请输入兑换码!');
+        return;
+      }
+      if (code.length != 10) {
+        alert('请输入正确的兑换码!');
+        return;
+      }
+      var params = {};
+      params.code = code.toUpperCase();
+      params.book_id = '<%=book_id%>';
+      params.token = '<%=token%>';
+      api1.post('api/book_verify/getExByCode', params).then(function (response) {
+        var rs_data = response.data;
+        if (rs_data.res_code == 1) {
+          document.querySelectorAll('.success-content')[0].style.display = 'block';
+          document.querySelectorAll('.exchange')[0].style.display = 'none';
+          let html_text = '恭喜你获得：'
+          rs_data.msg.options.forEach(item => {
+            html_text += item.related_name;
+          })
+          class_name.innerHTML = html_text;
+        } else {
+          alert('图书验证失败')
+        }
+      })
+      .catch(function (error) {
+        alert("验证超时！");
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel='stylesheet' href='/css/increment/newyz.css' />
+    <link rel="stylesheet" href="/css/vue_component.css">
+    <title>订单信息</title>
+    <% include ../component/common_meta.html %>
+</head>
+<body>
+    <% include ../component/common_loading.html %>
+        <div style="background: url('/img/increment/authheader.png') no-repeat; background-size: 100%;" class="auth_header">
+            <div class="auth_header_main">
+                <div class="left">
+                    <img src="<%=avatar%>" alt="">
+                </div>
+                <p class="title"><%=name%></p>
+            </div>
+        </div>
+        <div id="app" class="exchange_success">
+            <div class="exchange_success_top">
+                <img class="card_top" src="/img/increment/activationsuccesspageproductmap.png" alt="">
+                <div class="exchange_success_top_right">
+                    <p class="title">2020高考命题预测与题临考押题卷【<%= allList.name %>版】</p>
+                    <div class="exchange_success_top_right_end">
+                        <img src="/img/increment/successactive.png" alt="">
+                        <p>兑换成功</p>
+                    </div>
+                    <div class="exchange_success_top_right_desc">
+                        <div class="desc_left">
+                            <p>卷区:<%=userlistdata.select_version%></p>
+                        </div>
+                        <div class="desc_right">
+                            <p>科目:<%=userlistdata.subject_arr%></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="newshare">
+                <img style="width: 4rem;margin: 0 auto;display: block;" src="/img/increment/newimg/wxercode.jpg" alt="">
+                <p style="font-size: 0.3rem;line-height: 0.44rem;text-align: center;">如需购买【命题人密卷】-真正的考前最后一套卷</br>（电子版无需邮寄）</br>请扫码添加老师微信即可购买</p>
+            </div>
+            <div class="user_desc">
+                <div class="user_desc_top">
+                    <img src="/img/increment/address.png" alt="">
+                    <p class="name"><%=userlistdata.consignee%></p>
+                    <p class="phonnumber"><%=userlistdata.phone%></p>
+                </div>
+                <p class="user_desc_end"><%=userlistdata.address%></p>
+            </div>
+            <div class="pay_desc">
+                <div class="pay_single">
+                    <p class="left">支付金额：</p>
+                    <p class="right">¥<%=allList.order_price%></p>
+                </div>
+                <div class="pay_single">
+                    <p class="left">运费：</p>
+                    <p class="right">¥0.00</p>
+                </div>
+                <div class="pay_single">
+                    <p class="left">支付方式：</p>
+                    <p class="right">微信支付</p>
+                </div>
+                <div class="pay_single">
+                    <p class="left">订单编号：</p>
+                    <p class="right"><%=allList.order_id%></p>
+                </div>
+                <div class="pay_single">
+                    <p class="left">兑换时间：</p>
+                    <p class="right"><%=ordertime%></p>
+                </div>
+            </div>
+            <div class="logistics">
+                <div class="logistics_top">
+                    <img src="/img/increment/time.png" alt="">
+                    <p class="desc">待发货</p>
+                    <div onclick="handleConsultation()" class="lineserve">
+                        <p>联系客服</p>
+                    </div>
+                </div>
+                <p class="logistics_end">发货时间：2020-06-06</p>
+            </div>
+            <div class="win">
+                <div v-show="win_sw.length != 0" class="win_block">
+                    <div class="application"><span class="icon_left"></span>实物产品<span class="icon_right"></span></div>
+                    <template v-for="item in win_sw">
+                        <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                    </template>
+                </div>
+                <div v-show="win_service.length != 0" class="win_block">
+                    <div class="application"><span class="icon_left"></span>线上服务<span class="icon_right"></span></div>
+                    <template v-for="item in win_service">
+                        <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                    </template>
+                    <img style="width: 4rem;display: block; margin: 0 auto;margin-top: 0.4rem;" src="/img/increment/newimg/newercode.png" alt="">
+                </div>
+                <div class="win_block">
+                    <div class="ques">如何获取押题卷线上内容？</div>
+                    <div class="detail">扫描下方二维码，进入公众号，点击弹出的模板消息，进入“图书教育小程序”图书增值页面，页面内显示您获得的押题卷线上内容。</div>
+                    <div class="qcord">
+                        <div class="user_qcode" style="margin-bottom: 1.25rem;" id="img">
+    
+                        </div>
+                        <img class="fingerprint" src="/img/volume/win/fingerprint.png">
+                        <span>长按识别二维码</span>
+                    </div>
+                </div>
+                <div v-show="win_material.length != 0" class="win_block">
+                    <div class="application"><span class="icon_left"></span>线上资料<span class="icon_right"></span></div>
+                    <template v-for="item in win_material">
+                        <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                    </template>
+                </div>
+                <% if(vouData.getUserData.data.length == 1) { %>
+                    <div class="win_block">
+                        <div class="application"><span class="icon_left"></span>家长权益<span class="icon_right"></span></div>
+                        <div class="small_character">志愿填报家长预习卡(截止兑换日期：6月1日)</div>
+                        <div class="account">账号：<%=vouData.getUserData.data[0].no%></div>
+                        <div class="account account_end">密码：<%=vouData.getUserData.data[0].pwd%></div>
+                        <div class="qcord">
+                            <img class="user_qcode" src="/img/volume/win/qrcode.png">
+                            <img class="fingerprint" src="/img/volume/win/fingerprint.png">
+                            <span>长按识别二维码</span>
+                        </div>
+                        <div class="detail">
+                            使用说明：识别二维码，跳转生涯志愿帮微信公众号后，点击“我的”，点击“开通VIP”，选择“激活VIP卡”，输入卡号及密码，点击“激活会员卡”，显示激活成功后，即成功激活，立即享受志愿填报服务。
+                        </div>
+                    </div>
+                <% } %>
+                <% if(versionid != 1){ %>
+                    <div class="win_block">
+                        <div class="application"><span class="icon_left"></span>资料下载<span class="icon_right"></span></div>
+                        <div class="small_character">资料内容：语文、英语考前必背范文</div>
+                        <div class="download">
+                            <p class="down_title">获取方式：</p>
+                            <p class="down_title">1、下载到手机</p>
+                            <div onclick="downfile(1)" id="androbtn" class="down_btn">
+                                <p>点击下载</p>
+                            </div>
+                            <div style="display: none;" id="iosbtn" class="down_btn">
+                                <p>IOS暂不支持下载</p>
+                            </div>
+                            <p class="down_title">2、发送到邮箱</p>
+                            <input id="email" placeholder="请输入邮箱号" type="text">
+                            <p id="sendsuccess" style="display: none;" class="red_title">文件已发送至邮箱，请注意查收，如不小心删除，点击按钮可再次发送</p>
+                            <div onclick="downfile(2)" class="down_btn">
+                                <p>确认发送</p>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+</body>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/city.js"></script>
+<script src='https://sfile.tledu100.com/js/libs/moment.min.js'></script>
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script src='https://sfile.tledu100.com/js/libs/qrcode.min.js'></script>
+<script src="https://jic.talkingdata.com/app/h5/v1?appid=BB76658DE86D4C6FAC53D5AB1AD6E616&vc=1.0"></script>
+<% include ../component/component/get-win-item.html %>
+
+<% include ../component/common_select.html %>
+<script>
+    var app = new Vue({
+        el: '#app',
+        data: {
+            ceshi: 123,
+            win_sw: [
+                {
+                    info: "兑换成功后立即发货",
+                    intro: "",
+                    content: [
+                        "临考押题重难点卷套装"
+                    ]
+                },
+                {
+                    info: "兑换成功后立即发货",
+                    intro: "",
+                    content: [
+                        "临考押题易错点卷套装"
+                    ]
+                },
+                {
+                    info: "2020年6月6日发货",
+                    intro: "",
+                    content: [
+                        "押题卷（A/B卷）每科2套，共8套",
+                        "标题答题卡8张",
+                        "答案全能解析手册",
+                        "高考命题解题方法手册",
+                        "高考阅卷评分标准及解题攻略",
+                        "高考命题逻辑与图·知识图谱",
+                        "高考命题规律与学·重难点手册",
+                        "高考命题规律与学·易错点手册",
+                        "临考急救单词卡",
+                        "临考15天必背4页纸",
+                        "状元福卡"
+                    ]
+                },
+            ],
+            win_service: [
+                {
+                    info: "兑换成功后立即获得(截止日期：7月5日)",
+                    intro: "领取说明：图书增值页面，添加老师微信，进群获得",
+                    content: [
+                        "语数英特训营"
+                    ]
+                },
+                {
+                    info: "兑换成功后立即获得(截止日期：7月5日)",
+                    intro: "领取说明：图书增值页面，添加老师微信，进群获得",
+                    content: [
+                        "英语作文批改权益5篇",
+                        "语文作文批改权益5篇"
+                    ]
+                },
+                {
+                    info: "2020年6月10日上线(截止日期：7月5日)",
+                    intro: "领取说明：扫描二维码，添加老师QQ，获取数语英在线答疑服务。QQ：2016123360",
+                    content: [
+                        "语数英在线答疑辅导"
+                    ]
+                }
+            ],
+            win_material: [
+                {
+                    info: "兑换成功后立即获得",
+                    intro: "领取说明：方法1，图书增值页面，点击“图书会员plus”进入英语提分快小程序，获得图书会员plus；方法2，兑换成功后，微信搜索“英语提分快小程序”，进入后，直接获得图书会员plus。",
+                    content: [
+                        "图书会员Plus1年"
+                    ]
+                },
+                {
+                    info: "兑换成功后立即获得(截止日期：7月18日)",
+                    intro: "领取说明：本页面最下方，资料下载区，点击即可下载或发送到邮箱",
+                    content: [
+                        "语文、英语考前必背范文"
+                    ]
+                },
+                {
+                    info: "2020年6月10日上线",
+                    intro: "领取说明：图书增值页面，点击“在线测评”按钮，跳转测评系统即可开始诊断。",
+                    content: [
+                        "个性化诊断报告"
+                    ]
+                },
+                {
+                    info: "2020年6月10日上线",
+                    intro: "领取说明：图书增值页面，点击“临考押题分析课语数英三科”，可直接在线观看课程。",
+                    content: [
+                        "语数英临考押题分析课"
+                    ]
+                },
+                {
+                    info: "2020年6月18日上线(截止日期：7月5日)",
+                    intro: "领取说明：图书增值页面，点击“考前抢分课语数英”，可直接在线观看课程。",
+                    content: [
+                        "语数英考前抢分课"
+                    ]
+                },
+                {
+                    info: "2020年6月25日上线",
+                    intro: "领取说明：图书增值页面，点击“命题人密卷提取卡”，可直接下载。",
+                    content: [
+                        "命题人密卷提取卡"
+                    ]
+                }
+            ],
+            windata: {
+                win1_data: {
+                    win1_sw: [{
+                        info: "2020年6月6日发货",
+                        intro: "",
+                        content: [
+                            "押题卷（A/B卷）每科2套，共8套",
+                            "标题答题卡8张",
+                            "答案全能解析手册",
+                            "高考命题解题方法手册",
+                            "高考阅卷评分标准及解题攻略",
+                            "高考命题逻辑与图·知识图谱",
+                            "高考命题规律与学·重难点手册",
+                            "高考命题规律与学·易错点手册"
+                        ]
+                    }, ],
+                    win1_service: [
+
+                    ],
+                    win1_material: [
+                        {
+                            info: "兑换成功后立即获得",
+                            intro: "领取说明：方法1，图书增值页面，点击“图书会员plus”进入英语提分快小程序，获得图书会员plus；方法2，兑换成功后，微信搜索“英语提分快小程序”，进入后，直接获得图书会员plus。",
+                            content: [
+                                "图书会员Plus1个月"
+                            ]
+                        },
+                        {
+                            info: "2020年6月10日上线",
+                            intro: "领取说明：图书增值页面，点击“在线测评”按钮，跳转测评系统即可开始诊断。",
+                            content: [
+                                "个性化诊断报告"
+                            ]
+                        },
+                        {
+                            info: "2020年6月10日上线",
+                            intro: "领取说明：图书增值页面，点击“临考押题分析课语数英三科”，可直接在线观看课程。",
+                            content: [
+                                "语数英临考押题分析课"
+                            ]
+                        }
+                    ]
+                },
+                win2_data: {
+                    win2_sw: [{
+                        info: "2020年6月6日发货",
+                        intro: "",
+                        content: [
+                            "押题卷（A/B卷）每科2套，共8套",
+                            "标题答题卡8张",
+                            "答案全能解析手册",
+                            "高考命题解题方法手册",
+                            "高考阅卷评分标准及解题攻略",
+                            "高考命题逻辑与图·知识图谱",
+                            "高考命题规律与学·重难点手册",
+                            "高考命题规律与学·易错点手册",
+                            "临考急救单词卡",
+                            "临考15天必背4页纸",
+                            "状元福卡"
+                        ]
+                    }],
+                    win2_service: [{
+                            info: "兑换成功后立即获得(截止日期：7月5日)",
+                            intro: "领取说明：图书增值页面，添加老师微信，进群获得",
+                            content: [
+                                "语数英特训营（三选一）"
+                            ]
+                        },
+                        {
+                            info: "2020年6月10日上线(截止日期：7月5日)",
+                            intro: "领取说明：扫描二维码，添加老师QQ，获取数语英在线答疑服务。QQ：2016123360",
+                            content: [
+                                "语数英在线答疑辅导"
+                            ]
+                        }
+                    ],
+                    win2_material: [{
+                            info: "兑换成功后立即获得",
+                            intro: "领取说明：方法1，图书增值页面，点击“图书会员plus”进入英语提分快小程序，获得图书会员plus；方法2，兑换成功后，微信搜索“英语提分快小程序”，进入后，直接获得图书会员plus。",
+                            content: [
+                                "图书会员Plus3个月"
+                            ]
+                        },
+                        {
+                            info: "兑换成功后立即获得(截止日期：7月18日)",
+                            intro: "领取说明：本页面最下方，资料下载区，点击即可下载或发送到邮箱",
+                            content: [
+                                "语文、英语考前必背范文"
+                            ]
+                        },
+                        {
+                            info: "2020年6月10日上线",
+                            intro: "领取说明：图书增值页面，点击“在线测评”按钮，跳转测评系统即可开始诊断。",
+                            content: [
+                                "个性化诊断报告"
+                            ]
+                        },
+                        {
+                            info: "2020年6月10日上线",
+                            intro: "领取说明：图书增值页面，点击“临考押题分析课语数英三科”，可直接在线观看课程。",
+                            content: [
+                                "语数英临考押题分析课"
+                            ]
+                        },
+                        {
+                            info: "2020年6月25日上线",
+                            intro: "领取说明：图书增值页面，点击“命题人密卷提取卡”，可直接下载。",
+                            content: [
+                                "命题人密卷提取卡"
+                            ]
+                        }
+                    ]
+                },
+                win3_data: {
+                    win3_sw: [{
+                        info: "2020年6月6日发货",
+                        intro: "",
+                        content: [
+                            "押题卷（A/B卷）每科2套，共8套",
+                            "标题答题卡8张",
+                            "答案全能解析手册",
+                            "高考命题解题方法手册",
+                            "高考阅卷评分标准及解题攻略",
+                            "高考命题逻辑与图·知识图谱",
+                            "高考命题规律与学·重难点手册",
+                            "高考命题规律与学·易错点手册",
+                            "临考急救单词卡",
+                            "临考15天必背4页纸",
+                            "状元福卡"
+                        ]
+                    }, ],
+                    win3_service: [{
+                            info: "兑换成功后立即获得(截止日期：7月5日)",
+                            intro: "领取说明：图书增值页面，添加老师微信，进群获得",
+                            content: [
+                                "语数英特训营（三选二）"
+                            ]
+                        },
+                        {
+                            info: "兑换成功后立即获得(截止日期：7月5日)",
+                            intro: "领取说明：图书增值页面，添加老师微信，进群获得",
+                            content: [
+                                "英语作文批改权益5篇",
+                                "语文作文批改权益5篇"
+                            ]
+                        },
+                        {
+                            info: "2020年6月10日上线(截止日期：7月5日)",
+                            intro: "领取说明：扫描二维码，添加老师QQ，获取数语英在线答疑服务。QQ：2016123360",
+                            content: [
+                                "语数英在线答疑辅导"
+                            ]
+                        }
+                    ],
+                    win3_material: [{
+                            info: "兑换成功后立即获得",
+                            intro: "领取说明：方法1，图书增值页面，点击“图书会员plus”进入英语提分快小程序，获得图书会员plus；方法2，兑换成功后，微信搜索“英语提分快小程序”，进入后，直接获得图书会员plus。",
+                            content: [
+                                "图书会员Plus6个月"
+                            ]
+                        },
+                        {
+                            info: "兑换成功后立即获得(截止日期：7月18日)",
+                            intro: "领取说明：本页面最下方，资料下载区，点击即可下载或发送到邮箱",
+                            content: [
+                                "语文、英语考前必背范文"
+                            ]
+                        },
+                        {
+                            info: "2020年6月10日上线",
+                            intro: "领取说明：图书增值页面，点击“在线测评”按钮，跳转测评系统即可开始诊断。",
+                            content: [
+                                "个性化诊断报告"
+                            ]
+                        },
+                        {
+                            info: "2020年6月10日上线",
+                            intro: "领取说明：图书增值页面，点击“临考押题分析课语数英三科”，可直接在线观看课程。",
+                            content: [
+                                "语数英临考押题分析课"
+                            ]
+                        },
+                        {
+                            info: "2020年6月25日上线",
+                            intro: "领取说明：图书增值页面，点击“命题人密卷提取卡”，可直接下载。",
+                            content: [
+                                "命题人密卷提取卡"
+                            ]
+                        }
+                    ]
+                },
+                win4_data: {
+                    win4_sw: [],
+                    win4_service: [],
+                    win4_material: []
+                }
+            },
+            cardname: "2020高考命题预测与题临考押题卷【决胜版】"
+        },
+        mounted() {
+            switch (parseInt('<%= versionid %>')) {
+                case 2:
+                    this.win_sw = this.windata.win1_data.win1_sw
+                    this.win_service = this.windata.win1_data.win1_service
+                    this.win_material = this.windata.win1_data.win1_material
+                    this.cardname = "2020高考命题预测与题临考押题卷【高级版】"
+                    break;
+                case 3:
+                    this.win_sw = this.windata.win2_data.win2_sw
+                    this.win_service = this.windata.win2_data.win2_service
+                    this.win_material = this.windata.win2_data.win2_material
+                    this.cardname = "2020高考命题预测与题临考押题卷【超级版】"
+                    break;
+                case 4:
+                    this.win_sw = this.windata.win3_data.win3_sw
+                    this.win_service = this.windata.win3_data.win3_service
+                    this.win_material = this.windata.win3_data.win3_material
+                    this.cardname = "2020高考命题预测与题临考押题卷【全能版】"
+                    break;
+            }
+        },
+    })
+
+    window.onload = function () {
+        new QRCode(document.getElementById("img"), {
+            text: '<%=qrcode_url%>',
+            width: 400,
+            height: 400,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.L
+        });
+    };
+
+    TDAPP.onEvent("公众号进入用户订单页");
+
+    function handleConsultation() {
+        // window.location.href = "https://cschat-ccs.aliyun.com/index.htm?tntInstId=_1BRUMCe&scene=SCE00003729"
+        TDAPP.onEvent("公众号进入用户订单页联系客服");
+        window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020公众号进入"
+    }
+
+
+    function downfile(type) {
+        document.getElementById('loadingback').style.display = "block"
+        axios.post('/getMaterials', {
+            mode: type,
+            id: parseInt('<%= versionid %>'),
+            email: document.getElementById('email').value
+        }).then(res => {
+           document.getElementById('loadingback').style.display = "none"
+           if (type == 1) {
+            if (res.data.orderData.getMaterials.res_code == 1) {
+                // document.getElementById('sendsuccess').style.display = "block"
+                window.open(res.data.orderData.getMaterials.data.download_url)
+            }else{
+                alert(res.data.orderData.getMaterials.msg)
+            } 
+           }else{
+            if (res.data.orderData.getMaterials.res_code == 1) {
+                document.getElementById('sendsuccess').style.display = "block"
+            }else{
+                alert(res.data.orderData.getMaterials.msg)
+            }
+           }
+        })
+    }
+
+    //userAgent 属性是一个只读的字符串，声明了浏览器用于 HTTP 请求的用户代理头的值
+    var u = navigator.userAgent;
+    //iOS终端
+    var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); 
+    if(isiOS){
+        //如果为iOS
+        document.getElementById('androbtn').style.display = "none"
+        document.getElementById('iosbtn').style.display = "block"
+    }
+</script>
+</html>

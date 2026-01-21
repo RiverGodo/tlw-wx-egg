@@ -1,0 +1,75 @@
+<script>
+     Vue.component('product-item', {
+     props:{
+          bgColor:{
+               type:String,
+               default:"#DAEEEA"
+          },
+          borderColor:{
+               type:String,
+               default:"red"
+          },
+          bgSrc:{
+               type:String,
+               default:""
+          },
+          bgTitle:{
+               type:String,
+               default:"测试"
+          },
+          productItem:{
+               type:Array,
+               default:()=>{
+                    return [
+                         // {
+                         //      type:1, //1实物 2线上 3电子
+                         //      title:"押题卷（A/B卷）8套",
+                         //      info:"每科2套，共8套，高度贴合高考卷，100%原创，A卷B卷互相补充"
+                         // },
+                         // {
+                         //      type:1, //1实物 2线上 3电子
+                         //      title:"押题卷（A/B卷）8套",
+                         //      info:"每科2套，共8套，高度贴合高考卷，100%原创，A卷B卷互相补充"
+                         // }
+                    ]
+               }
+          }
+     },
+     data: function () {
+         return {
+               count: 0
+         }
+     },
+     filters:{
+          typeTitle(value){
+               var title=""
+               switch(value){
+                    case 1:title= "实物";break;
+                    case 2:title="线上";break;
+                    case 3:title="电子";break;
+                    case 4:title="直播";break;
+                    default:title="无"
+               }
+               return title
+          }
+     },
+     template: ` 
+     <div class="product_item">
+         <div v-if="bgSrc" class="item_top">
+               <img class="bg" :src="bgSrc">
+               <span class="bg_title">{{bgTitle}}</span>
+         </div>
+         <div class="content" v-for="item in productItem" :style="{background:bgColor,borderColor:borderColor}">
+               <div class="pro_tag" :style="{background:item.type==1?'#FE5201':(item.type==2?'#15CA01':(item.type==4?'#0C86E7':'#7b7e80'))}">{{item.type|typeTitle}}</div>
+               <div class="pro_title">
+                    <span class="big_title">{{item.title}}</span>
+                    <span class="intro" v-html="item.info"></span>
+               </div>
+         </div>
+     </div>
+     `
+ })
+
+ 
+
+</script>

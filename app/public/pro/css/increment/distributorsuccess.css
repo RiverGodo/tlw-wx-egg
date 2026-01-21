@@ -1,0 +1,762 @@
+body {
+  margin: 0;
+  padding: 0; }
+  body p {
+    margin: 0;
+    padding: 0; }
+
+[v-cloak] {
+  display: none; }
+
+.auth_title {
+  text-align: center;
+  margin-top: 1.12rem; }
+
+.auth_header2 .auth_header2_p {
+  width: 6.7rem;
+  display: block;
+  margin: 0 auto;
+  margin-top: 0.2rem;
+  font-size: 0.28rem;
+  color: #ffffff;
+  margin-bottom: 0.2rem; }
+
+.auth_header2 .header2_top {
+  margin: 0 auto;
+  padding-top: 0.3rem;
+  margin-bottom: 0.2rem;
+  width: 0.94rem;
+  height: 0.94rem;
+  position: relative; }
+  .auth_header2 .header2_top .avatar {
+    width: 100%;
+    height: 100%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: block; }
+  .auth_header2 .header2_top .header2_icon {
+    width: 0.496rem;
+    height: 0.496rem;
+    position: absolute;
+    bottom: -0.1rem;
+    right: -0.1rem; }
+
+.auth_header2 .header2_end {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-justify-content: space-around;
+  -ms-flex-pack: distribute;
+  justify-content: space-around;
+  text-align: center; }
+  .auth_header2 .header2_end .middles {
+    width: 4rem; }
+  .auth_header2 .header2_end .number {
+    font-family: ArialMT;
+    font-size: 0.64rem;
+    color: #FFFFFF;
+    letter-spacing: 0.02rem; }
+  .auth_header2 .header2_end .desc {
+    font-family: PingFangSC-Light;
+    font-size: 0.26rem;
+    color: #FFFFFF;
+    letter-spacing: 0.02rem; }
+
+.auth_header2 .header2_btn {
+  width: 6.7rem;
+  height: 0.76rem;
+  margin: 0 auto;
+  margin-top: 0.4rem;
+  background: #007266;
+  -webkit-border-radius: 0.04rem;
+  border-radius: 0.04rem;
+  border-radius: 0.04rem; }
+  .auth_header2 .header2_btn p {
+    font-size: 0.14rem;
+    text-align: center;
+    line-height: 0.3rem;
+    margin: 0;
+    line-height: 0.76rem;
+    font-family: PingFangSC-Regular;
+    font-size: 0.32rem;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    opacity: 0.3; }
+  .auth_header2 .header2_btn .actives {
+    opacity: 1;
+    font-family: PingFangSC-Regular;
+    font-size: 0.32rem;
+    color: #FFFFFF;
+    letter-spacing: 0; }
+
+.auth_header {
+  height: 3.4rem; }
+  .auth_header .auth_header_main {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    padding-top: 0.4rem; }
+  .auth_header .title {
+    font-family: PingFangSC-Regular;
+    font-size: 0.28rem;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    margin-left: auto;
+    margin-bottom: 0.2rem; }
+  .auth_header .left {
+    width: 0.76rem;
+    height: 0.76rem;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+    margin-right: 0.4rem;
+    margin-left: 0.1rem;
+    position: relative; }
+    .auth_header .left .avatar {
+      width: 100%;
+      height: 100%;
+      -webkit-border-radius: 50%;
+      border-radius: 50%; }
+    .auth_header .left .isavatar {
+      width: 0.98rem;
+      height: 0.24rem;
+      position: absolute;
+      bottom: 0;
+      left: -0.88rem; }
+    .auth_header .left .header2_icon {
+      width: 0.44rem;
+      height: 0.44rem;
+      position: absolute;
+      bottom: -0.1rem;
+      right: -0.1rem; }
+  .auth_header .right {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    font-size: 0.28rem;
+    margin-left: auto;
+    margin-right: 0.58rem; }
+    .auth_header .right img {
+      width: 0.32rem;
+      height: 0.32rem; }
+
+.active_main {
+  text-align: left;
+  font-size: 14%;
+  color: #101010;
+  margin: 0 auto; }
+  .active_main .card_top {
+    width: 6.78rem;
+    height: 2rem;
+    background: #11131E;
+    -webkit-border-radius: 0.08rem;
+    border-radius: 0.08rem;
+    border-radius: 0.08rem;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-top: 0.4rem; }
+    .active_main .card_top img {
+      width: 2.14rem;
+      height: 1.4rem;
+      margin-left: 0.6rem;
+      margin-right: 0.4rem; }
+    .active_main .card_top p {
+      opacity: 0.5;
+      font-family: PingFangSC-Regular;
+      font-size: 0.28rem;
+      color: #FFFFFF;
+      letter-spacing: 0;
+      line-height: 0.52rem; }
+  .active_main .auth_middle_end {
+    width: 6rem;
+    margin: 0 auto;
+    margin-top: 1.6rem; }
+    .active_main .auth_middle_end img {
+      width: 5.3rem;
+      height: 3.46rem;
+      display: block;
+      margin: 0 auto;
+      padding-top: 0.8rem; }
+    .active_main .auth_middle_end p {
+      font-family: PingFangSC-Light;
+      font-size: 0.24rem;
+      color: #FFFFFF;
+      letter-spacing: 0;
+      line-height: 0.4rem; }
+
+.is_active {
+  color: #101010;
+  margin: 0 auto;
+  margin-top: 0.62rem; }
+  .is_active .card_top {
+    width: 5.3rem;
+    margin: 0 auto;
+    position: relative; }
+    .is_active .card_top .card {
+      width: 100%;
+      display: block;
+      margin: 0 auto;
+      margin-bottom: 0.6rem; }
+    .is_active .card_top .card_active {
+      position: absolute;
+      width: 0.64rem;
+      height: 2.4rem;
+      top: 0;
+      right: 0.3rem; }
+  .is_active .isactivepng {
+    width: 4rem;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.6rem; }
+  .is_active p {
+    width: 6.3rem;
+    height: 0.76rem;
+    background: #303141;
+    -webkit-border-radius: 0.04rem;
+    border-radius: 0.04rem;
+    border-radius: 0.04rem;
+    display: block;
+    margin: 0 auto;
+    font-family: PingFangSC-Regular;
+    font-size: 0.32rem;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    line-height: 0.76rem;
+    text-align: left;
+    padding-left: 0.4rem;
+    margin-bottom: 0.2rem; }
+
+.auth_wind {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7); }
+  .auth_wind .auth_wind_main {
+    width: 5.36rem;
+    height: 3.32rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    background: #303141;
+    -webkit-border-radius: 0.08rem;
+    border-radius: 0.08rem;
+    border-radius: 0.08rem; }
+    .auth_wind .auth_wind_main .auth_wind_top .top {
+      padding-bottom: 0.14rem; }
+      .auth_wind .auth_wind_main .auth_wind_top .top .title {
+        font-family: PingFangSC-Medium;
+        font-size: 0.36rem;
+        color: #FFFFFF;
+        letter-spacing: 0; }
+      .auth_wind .auth_wind_main .auth_wind_top .top .desc {
+        font-family: PingFangSC-Light;
+        font-size: 0.28rem;
+        color: #FFFFFF;
+        letter-spacing: 0.02rem;
+        text-align: center; }
+    .auth_wind .auth_wind_main .auth_wind_top .title {
+      margin-top: 0.4rem;
+      margin-bottom: 0.3rem;
+      text-align: center; }
+    .auth_wind .auth_wind_main .auth_wind_top .desc {
+      width: 4.26rem;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 0.28rem; }
+    .auth_wind .auth_wind_main .auth_wind_top .end {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-justify-content: space-around;
+      -ms-flex-pack: distribute;
+      justify-content: space-around;
+      font-size: 0.34rem;
+      position: absolute;
+      bottom: 0; }
+      .auth_wind .auth_wind_main .auth_wind_top .end p {
+        width: 2.68rem;
+        height: 0.72rem;
+        font-family: PingFangSC-Regular;
+        font-size: 0.3rem;
+        color: #FFFFFF;
+        letter-spacing: 0;
+        text-align: center;
+        line-height: 0.72rem; }
+  .auth_wind .auth_wind_end {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7); }
+    .auth_wind .auth_wind_end .top {
+      width: 3rem;
+      height: 3rem;
+      background: #303141;
+      -webkit-border-radius: 0.08rem;
+      border-radius: 0.08rem;
+      border-radius: 0.08rem;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: auto; }
+      .auth_wind .auth_wind_end .top img {
+        width: 1.88rem;
+        height: 1.6rem;
+        display: block;
+        margin: 0 auto;
+        margin-top: 0.2rem;
+        margin-bottom: 0.46rem; }
+      .auth_wind .auth_wind_end .top p {
+        font-family: PingFangSC-Medium;
+        font-size: 0.36rem;
+        color: #FFFFFF;
+        letter-spacing: 0;
+        text-align: center; }
+
+.active_btn {
+  width: 6rem;
+  height: 0.76rem;
+  margin: 0 auto;
+  margin-top: 1rem;
+  background: #007266;
+  -webkit-border-radius: 0.04rem;
+  border-radius: 0.04rem;
+  border-radius: 0.04rem; }
+  .active_btn p {
+    font-family: PingFangSC-Regular;
+    font-size: 0.32rem;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    line-height: 0.8rem;
+    text-align: center; }
+
+.auth_middle_title {
+  position: relative;
+  width: 100%; }
+  .auth_middle_title img {
+    width: 100%;
+    line-height: 0.42rem;
+    position: absolute;
+    top: 0.42rem;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto; }
+  .auth_middle_title p {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    text-align: center;
+    line-height: 0.42rem;
+    font-family: PingFangSC-Regular;
+    font-size: 0.3rem;
+    color: #FFFFFF;
+    letter-spacing: 0.02rem; }
+
+.auth_main2_main {
+  margin: 0 auto;
+  width: 6.7rem;
+  padding-top: 0.8rem; }
+  .auth_main2_main .auth_main2_main_title {
+    font-size: 0.36rem;
+    color: #101010;
+    margin-bottom: 0.32rem; }
+  .auth_main2_main .main2_top {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-justify-content: space-around;
+    -ms-flex-pack: distribute;
+    justify-content: space-around;
+    margin-bottom: 0.3rem; }
+    .auth_main2_main .main2_top .main2_input2 {
+      width: 2.5rem;
+      height: 0.68rem;
+      background: #303141;
+      -webkit-border-radius: 0.08rem;
+      border-radius: 0.08rem;
+      border-radius: 0.08rem;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      -ms-flex-pack: justify;
+      justify-content: space-between;
+      margin-left: 0.2rem;
+      position: relative; }
+      .auth_main2_main .main2_top .main2_input2 img {
+        width: 0.2rem;
+        height: 0.12rem;
+        margin-right: 0.3rem; }
+      .auth_main2_main .main2_top .main2_input2 p {
+        font-family: PingFangSC-Regular;
+        font-size: 0.32rem;
+        color: #FFFFFF;
+        letter-spacing: 0;
+        margin-left: 0.4rem; }
+      .auth_main2_main .main2_top .main2_input2 .main2_input2_open {
+        width: 2.5rem;
+        height: 4.32rem;
+        background: #303141;
+        -webkit-border-radius: 0.08rem;
+        border-radius: 0.08rem;
+        border-radius: 0.08rem;
+        position: absolute;
+        top: 0.72rem;
+        z-index: 3; }
+        .auth_main2_main .main2_top .main2_input2 .main2_input2_open p {
+          height: 0.6rem;
+          text-align: center;
+          margin: 0 auto;
+          margin-top: 0.2rem;
+          line-height: 0.6rem; }
+        .auth_main2_main .main2_top .main2_input2 .main2_input2_open .active {
+          background: rgba(0, 114, 102, 0.5); }
+  .auth_main2_main .main2_end {
+    width: 4.3rem;
+    margin: 0 auto;
+    margin-top: 1.6rem;
+    padding-bottom: 1.6rem; }
+    .auth_main2_main .main2_end .main2_end_single {
+      margin-bottom: 0.4rem;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      -ms-flex-align: center;
+      align-items: center; }
+      .auth_main2_main .main2_end .main2_end_single .main2_carnumber {
+        font-family: ArialMT;
+        font-size: 0.32rem;
+        color: #FFFFFF;
+        letter-spacing: 0.08rem; }
+      .auth_main2_main .main2_end .main2_end_single .main2_time {
+        opacity: 0.5;
+        font-family: ArialMT;
+        font-size: 0.28rem;
+        color: #FFFFFF;
+        letter-spacing: 0; }
+      .auth_main2_main .main2_end .main2_end_single .main2_time {
+        margin-left: auto; }
+      .auth_main2_main .main2_end .main2_end_single .main2_typename {
+        font-family: PingFangSC-Regular;
+        font-size: 0.28rem;
+        letter-spacing: 0;
+        margin-right: 0.4rem; }
+  .auth_main2_main .main2_nobuy {
+    margin-top: 1.6rem; }
+    .auth_main2_main .main2_nobuy p {
+      text-align: center;
+      opacity: 0.5;
+      font-family: PingFangSC-Regular;
+      font-size: 0.26rem;
+      color: #FFFFFF;
+      letter-spacing: 0; }
+    .auth_main2_main .main2_nobuy img {
+      width: 1.96rem;
+      height: 1.7rem;
+      display: block;
+      margin: 0 auto;
+      margin-top: 2rem;
+      margin-bottom: 0.4rem; }
+  .auth_main2_main .main2_top_type {
+    width: 6.7rem; }
+    .auth_main2_main .main2_top_type .flex {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: justify;
+      -webkit-justify-content: space-between;
+      -ms-flex-pack: justify;
+      justify-content: space-between; }
+    .auth_main2_main .main2_top_type .main2_today {
+      height: 0.68rem;
+      background: #303141;
+      -webkit-border-radius: 0.08rem;
+      border-radius: 0.08rem;
+      border-radius: 0.08rem; }
+    .auth_main2_main .main2_top_type .main2_top_p {
+      font-family: PingFangSC-Regular;
+      font-size: 0.32rem;
+      color: #FFFFFF;
+      letter-spacing: 0;
+      text-align: center;
+      line-height: 0.68rem; }
+    .auth_main2_main .main2_top_type .main2_lastweek .main2_lastweek_single {
+      width: 3.26rem;
+      height: 0.68rem;
+      background: #303141;
+      -webkit-border-radius: 0.08rem;
+      border-radius: 0.08rem;
+      border-radius: 0.08rem; }
+
+.withdrawal {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  z-index: 9; }
+  .withdrawal .withdrawal_top {
+    line-height: 0.4rem;
+    background-color: rgba(238, 238, 238, 0.9);
+    border: 0.02rem solid white; }
+    .withdrawal .withdrawal_top .title {
+      color: #101010;
+      font-size: 0.28rem;
+      text-align: left;
+      font-family: PingFangSC-regular;
+      margin-left: 0.2rem;
+      margin-top: 0.2rem;
+      margin-bottom: 0.24rem; }
+    .withdrawal .withdrawal_top .money_block {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
+      -ms-flex-align: center;
+      align-items: center;
+      border: none;
+      width: 7.04rem;
+      margin: 0 auto;
+      border-bottom: 0.02rem solid #bbbbbb;
+      padding-left: 0.2rem; }
+      .withdrawal .withdrawal_top .money_block p {
+        color: #101010;
+        font-size: 0.32rem;
+        text-align: left;
+        font-family: PingFangSC-regular;
+        margin-right: 0.1rem; }
+      .withdrawal .withdrawal_top .money_block input {
+        width: 100%;
+        height: 0.5rem;
+        font-size: 0.36rem; }
+    .withdrawal .withdrawal_top .desc {
+      color: #101010;
+      font-size: 0.28rem;
+      text-align: left;
+      font-family: PingFangSC-regular;
+      margin-top: 0.2rem;
+      margin-left: 0.2rem;
+      padding-bottom: 0.1rem; }
+  .withdrawal .withdrawal_middle {
+    line-height: 0.4rem;
+    background-color: rgba(238, 238, 238, 0.9);
+    border: 0.02rem solid white;
+    margin-top: 0.22rem;
+    padding-bottom: 0.3rem; }
+    .withdrawal .withdrawal_middle .title {
+      color: #101010;
+      font-size: 0.28rem;
+      text-align: left;
+      font-family: PingFangSC-regular;
+      margin-left: 0.2rem;
+      padding-top: 0.2rem;
+      margin-bottom: 0.1rem; }
+    .withdrawal .withdrawal_middle input {
+      width: 6.78rem;
+      height: 0.6rem;
+      display: block;
+      margin: 0 auto;
+      margin-bottom: 0.16rem;
+      color: #888888;
+      font-size: 0.28rem;
+      text-align: left;
+      font-family: PingFang SC;
+      border: 0.02rem solid #bbbbbb;
+      padding-left: 0.2rem;
+      color: #333333; }
+    .withdrawal .withdrawal_middle .barnkcard {
+      width: 6.78rem;
+      height: 0.6rem;
+      display: block;
+      margin: 0 auto;
+      margin-bottom: 0.16rem;
+      color: #888888;
+      font-size: 0.28rem;
+      text-align: left;
+      font-family: PingFang SC;
+      border: 0.02rem solid #bbbbbb;
+      padding-left: 0.2rem;
+      color: #333333;
+      background-color: #ffffff; }
+      .withdrawal .withdrawal_middle .barnkcard p {
+        line-height: 0.6rem; }
+  .withdrawal .withdrawal_btn {
+    width: 100%;
+    height: 0.6rem;
+    margin-top: 0.24rem;
+    margin-bottom: 0.16rem; }
+    .withdrawal .withdrawal_btn p {
+      -webkit-border-radius: 0.08rem;
+      border-radius: 0.08rem;
+      color: #101010;
+      font-size: 0.28rem;
+      text-align: center;
+      font-family: PingFang SC;
+      border: 0.02rem solid #bbbbbb; }
+  .withdrawal .withdrawal_desc {
+    color: #717070;
+    font-size: 0.24rem;
+    text-align: left;
+    font-family: PingFangSC-regular;
+    margin-left: 0.2rem;
+    margin-right: 0.24rem; }
+
+.withsuccess {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10; }
+  .withsuccess .title {
+    color: #101010;
+    font-size: 0.28rem;
+    text-align: center;
+    font-family: PingFangSC-regular;
+    margin-top: 0.32rem;
+    margin-bottom: 0.12rem; }
+  .withsuccess .desc {
+    color: #717070;
+    font-size: 0.24rem;
+    text-align: center;
+    font-family: PingFangSC-regular;
+    margin-bottom: 0.6rem; }
+  .withsuccess .btn {
+    width: 99%;
+    height: 0.6rem;
+    -webkit-border-radius: 0.08rem;
+    border-radius: 0.08rem;
+    border: 0.02rem solid #bbbbbb;
+    margin: 0 auto; }
+    .withsuccess .btn p {
+      color: #101010;
+      font-size: 0.28rem;
+      text-align: center;
+      font-family: PingFang SC;
+      line-height: 0.6rem; }
+
+.auth_header2_main {
+  margin-bottom: 0.2rem; }
+
+.main2_time_single {
+  width: 4rem;
+  height: 0.68rem;
+  background: #303141;
+  -webkit-border-radius: 0.08rem;
+  border-radius: 0.08rem;
+  border-radius: 0.08rem;
+  position: relative; }
+  .main2_time_single .selectfloat {
+    width: 3.06rem;
+    height: 0.68rem;
+    position: absolute;
+    line-height: 0.68rem;
+    opacity: 0.3;
+    font-family: PingFangSC-Regular;
+    font-size: 0.32rem;
+    color: #FFFFFF;
+    letter-spacing: 0;
+    padding-left: 0.2rem; }
+  .main2_time_single img {
+    width: 0.2rem;
+    height: 0.12rem;
+    position: absolute;
+    right: 0.2rem;
+    top: 0;
+    bottom: 0;
+    margin: auto; }
+
+.main2_input {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+  width: 100%;
+  height: 0.68rem;
+  background: #303141;
+  -webkit-border-radius: 0.08rem;
+  border-radius: 0.08rem;
+  border-radius: 0.08rem; }
+  .main2_input img {
+    width: 0.36rem;
+    height: 0.36rem; }
+  .main2_input input {
+    border: none;
+    width: 5.8rem;
+    height: 0.6rem;
+    padding-left: 0.2rem;
+    background: #303141;
+    opacity: 0.3;
+    font-family: PingFangSC-Regular;
+    font-size: 0.32rem;
+    color: #FFFFFF;
+    letter-spacing: 0; }
+  .main2_input p {
+    margin-left: auto;
+    font-size: 0.28rem;
+    color: #101010; }
+
+.main2_times .main2_time_single {
+  width: 3.3rem; }

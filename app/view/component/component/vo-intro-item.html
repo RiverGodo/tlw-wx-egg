@@ -1,0 +1,29 @@
+<script>
+     Vue.component('vo-intro-item', {
+          props:{
+               infoSrc:{
+                    type:String,
+                    default:""
+               },
+               fontSrc:{
+                    type:String,
+                    default:""
+               },
+               content:{
+                    type:String,
+                    default:""
+               }
+          },
+          template: ` 
+          <div class="volum_intro">
+          <div class="info">
+                    <img class="info_src" :src="infoSrc">
+                    <img class="font_src" :src="fontSrc">
+          </div>
+          <div v-html="content" class="content"></div>
+          <slot></slot>
+          </div>
+          `
+     })
+
+</script>

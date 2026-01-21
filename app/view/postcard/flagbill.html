@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>生成海报</title>
+    <link rel="stylesheet" type="text/css" href="/css/pages/flagbill.css">
+    <script src="//res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+    <% include ../component/common_meta.html %>
+</head>
+
+<body>
+    <div id="app" v-cloak class="flagbill">
+        <div class="loading" v-show="loadingModal" >
+            <img src="//sfile.tledu100.com/tlw-wx-egg/postcard/material/loading.svg" alt="">
+          </div>
+        <div v-show="showmoudle" class="modal" id="modal" @click="closeModal">
+            <img src="/img/postcard/modalTip.png" alt="">
+        </div>
+        <div v-show="showpage" class="flagbillpage">
+            <div class="flagbill_top">
+                <img class="flagbill_topimg" src="/img/postcard/billtop.png" alt="">
+            </div>
+            <div class="flagbill_main">
+                <div class="bigblock"></div>
+                <div class="smallblock"></div>
+                <div class="smallblock2"></div>
+                <div class="flagbill_main_top">
+                    <img class="flagbill_main_topleft" src="/img/postcard/billmaintop.png" alt="">
+                    <div class="line_bar">
+                        <div class="line_bar_top">
+                            <div class="top_dot"></div>
+                        </div>
+                        <div id="heightline" class="line_bar_left">
+                            <div class="left_dot"></div>
+                        </div>
+                    </div>
+                    <div class="flagbill_main_input">
+                        <div class="flagbill_main_input_block">
+                            <div v-for="(item, index) in inputlist" :key="index" v-if="item.type == 1"
+                                class="flagbill_main_input_single">
+                                <div class="select_block_mian">
+                                    <div class="select_block">
+                                        <img v-if="item.desc" class="select" src="/img/postcard/select.png" alt="">
+                                    </div>
+                                    <div class="single_block">
+                                        <input ref="count" v-model="item.desc" placeholder="点击填写内容" type="text">
+                                        <img @click="delectblock(index)" v-if="index != 0" class="delete"
+                                            src="/img/postcard/delect.png" alt="">
+                                    </div>
+                                </div>
+                                <div class="shadow"></div>
+                            </div>
+                        </div>
+                        <div v-if="showbtn" @click="addblock" class="add_new">
+                            <p>新增</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flagbill_main_middle">
+                    <img src="/img/postcard/ercode.jpg" alt="">
+                    <p>创建独一无二的专属海报，并发送至朋友圈后</p>
+                    <p>长按识别上方二维码，添加老师微信</p>
+                    <p>回复关键词<span>“海报”</span></p>
+                    <p>了解详细获奖规则</p>
+                    <p>并可马上获得“考前资料包”</p>
+                </div>
+                <div @click="showfill" class="flagbill_main_btn">
+                    <p>一键生成</p>
+                </div>
+            </div>
+            <img class="flagbill_end" src="/img/postcard/billend.png" alt="">
+        </div>
+        <div v-show="!showpage" id="capture" class="fillsuccess">
+            <img id="fillimgbackid" style="height: 11.1rem;" v-show="showback && newlength() == 1" class="fillimgback " :src="imgUrl" alt="">
+            <img id="fillimgbackid" style="height: 12.8rem;" v-show="showback && newlength() == 2" class="fillimgback " :src="imgUrl" alt="">
+            <img id="fillimgbackid" style="height: 14.5rem;" v-show="showback && newlength() == 3" class="fillimgback " :src="imgUrl" alt="">
+            <img id="fillimgbackid" style="height: 16.2rem;" v-show="showback && newlength() == 4" class="fillimgback " :src="imgUrl" alt="">
+            <img id="fillimgbackid" style="height: 17.9rem;" v-show="showback && newlength() == 5" class="fillimgback " :src="imgUrl" alt="">
+            <div ref="saveimg" id="fillimages" class="fillimage">
+                <div class="flagbill_top">
+                    <img class="flagbill_topimg" :src="baseurl1" alt="">
+                </div>
+                <div class="flagbill_main">
+                    <div class="bigblock"></div>
+                    <div class="smallblock"></div>
+                    <div class="smallblock2"></div>
+                    <div class="flagbill_main_top">
+                        <img class="flagbill_main_topleft" :src="baseurl2" alt="">
+                        <div class="line_bar">
+                            <div class="line_bar_top">
+                                <div class="top_dot"></div>
+                            </div>
+                            <div id="heightline2" class="line_bar_left">
+                                <div class="left_dot"></div>
+                            </div>
+                        </div>
+                        <div class="flagbill_main_input">
+                            <div class="flagbill_main_input_block">
+                                <div v-for="(item, index) in inputlist" :key="index" v-if="item.type == 1 && item.desc != ''"
+                                    class="flagbill_main_input_single">
+                                    <div class="select_block_mian">
+                                        <div class="select_block">
+                                            <img class="select" :src="baseurl3" alt="">
+                                        </div>
+                                        <div class="single_block">
+                                            <p class="single_block_desc">{{item.desc}}</p>
+                                        </div>
+                                    </div>
+                                    <div class="shadow"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flagbill_main_middle">
+                        <img :src="baseurl4" alt="">
+                        <p>扫码生成你的专属高考Flag，给未来一个承诺！</p>
+                        <p>同时有机会获得<span>考前特训营、教辅图书</span>等奖品</p>
+                        <p>还能参加<span>价值298元</span>的2020高考押题卷抽奖哦！</p>
+                    </div>
+                </div>
+                <img class="flagbill_end" :src="baseurl5" alt="">
+            </div>
+            <div class="left_save">
+                <p>↑长按图片保存到手机</p>
+            </div>
+            <div class="fillsuccess_end">
+                <div class="fillsuccess_end_top">
+                    <div @click="changefill" class="saveimg">
+                        <p>修改海报</p>
+                    </div>
+                    <div @click="showMoudle" class="share">
+                        <p>邀请好友</p>
+                    </div>
+                </div>
+                <!-- <p @click="changefill" class="changefill">修改海报</p> -->
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script src="/js/html2canvas.js"></script>
+<script src="/js/wxForPostCard.js"></script>
+<script>
+    var app = new Vue({
+        el: '#app',
+        data: {
+            inputlist: [{
+                    desc: "",
+                    id: 0,
+                    type: 1
+                },
+                {
+                    desc: "",
+                    id: 1,
+                    type: 1
+                },
+                {
+                    desc: "",
+                    id: 2,
+                    type: 1
+                },
+                {
+                    desc: "",
+                    id: 3,
+                    type: 2
+                },
+                {
+                    desc: "",
+                    id: 4,
+                    type: 2
+                }
+            ],
+            showbtn: true,
+            showpage: true,
+            showmoudle: false,
+            imgUrl: "",
+            showback: false,
+            url1:"/img/postcard/billtop.png",
+            url2:"/img/postcard/billmaintop.png",
+            url3:"/img/postcard/select.png",
+            url4:"/img/postcard/ercode2.png",
+            url5:"/img/postcard/billend.png",
+            baseurl1:"",
+            baseurl2:"",
+            baseurl3:"",
+            baseurl4:"",
+            baseurl5:"",
+            loadingModal:false,
+            imgheight:"100rem"
+        },
+        watch: {
+            inputlist:{
+                handler:function(){
+                    var _this = this;
+                    var _sum = 11; //字体限制为100个
+                    for (let i = 0; i < _this.$refs.count.length; i++) {
+                        _this.$refs.count[i].setAttribute("maxlength",_sum);
+                        _this.number= _sum- _this.$refs.count[i].value.length;
+                    }
+                },
+                deep:true
+            }
+        },
+        methods: {
+            mainImage(src, cb) {
+                var image = new Image();
+                var vm = this;
+                image.crossOrigin = "*"; // 支持跨域图片
+                image.src = src + "?v=" + Math.random(); // 处理缓存
+                image.onload = function () {
+                    var base64 = vm.getBase64Image(image);
+                    cb && cb(base64);
+                };
+            },
+            addblock() {
+                if (this.relength() > 3) {
+                    this.showbtn = false
+                }
+                if (this.relength() < 5) {
+                    for (let p = 0; p < this.inputlist.length; p++) {
+                        if (this.inputlist[p].type == 2) {
+                            this.inputlist[p].type = 1
+                            document.getElementById('heightline').style.height = (this.relength() * 90 - this .relength() * 5)/50 + 'rem'
+                            document.getElementById('heightline2').style.height = (this.newlength() * 90 - this .newlength() * 5)/50 + 'rem'
+                            return
+                        }
+                    }
+                } else {
+                    alert("已增加到最大值")
+                }
+            },
+            delectblock(index) {
+                this.inputlist[index].type = 2
+                this.inputlist[index].desc = ""
+                document.getElementById('heightline').style.height = (this.relength() * 90 - this.relength() * 5)/50 + 'rem'
+                document.getElementById('heightline2').style.height = (this.newlength() * 90 - this.newlength() *  5)/50 + 'rem'
+                this.showbtn = true
+            },
+            relength() {
+                let add = 0
+                for (let i = 0; i < this.inputlist.length; i++) {
+                    if (this.inputlist[i].type == 1) {
+                        add = add + 1
+                    }
+                }
+                return add
+            },
+            newlength() {
+                let ads = 0
+                for (let p = 0; p < this.inputlist.length; p++) {
+                    if (this.inputlist[p].type == 1 && this.inputlist[p].desc != '') {
+                        ads = ads + 1
+                    }
+                }
+                return ads
+            },
+            showfill() {
+                document.getElementById('heightline2').style.height = (this.newlength() * 90 - this.newlength() *  5)/50 + 'rem'
+                this.imgheight = (this.newlength() * 90 - this.newlength() *  5)/50 + 'rem'
+                if (this.newlength() == 0) {
+                    alert("请输入至少一条信息")
+                }else{
+                    function bodyScroll(event){
+                        event.preventDefault();
+                    }
+                    document.body.style.overflow = "hidden"
+                    // this.noScroll()
+                    document.body.addEventListener('touchmove', bodyScroll, {passive: false}); //passive 参数不能省略，用来兼容ios和android
+                    this.loadingModal = true
+                    setTimeout(() => {
+                        this.loadingModal = false
+                        // document.getElementById('fillimgbackid').style.height = document.getElementById('fillimages').offsetHeight/50 + 'rem'
+                        this.shareHandle();
+                        document.body.style.overflow = "auto"
+                        document.body.removeEventListener('touchmove', bodyScroll, {passive: false}); //passive 参数不能省略，用来兼容ios和android
+                    }, 5000);
+                    this.showpage = false
+                    window.scrollTo(0, 0)
+                }
+            },
+            changefill() {
+                this.showpage = true
+                this.showback = false
+            },
+            closeModal() {
+                this.showmoudle = false
+            },
+            showMoudle() {
+                this.showmoudle = true
+            },
+            async shareHandle() {
+                let u = navigator.userAgent
+                let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+                if (isIOS) {
+                    var opts = {
+                        useCORS: true,
+                        allowTaint: false,
+                        logging: false,
+                        letterRendering: true,
+                        scale: scale,
+                        dpi: window.devicePixelRatio * 1
+                    };
+                }else{
+                    var opts = {
+                        useCORS: true,
+                        allowTaint: false,
+                        logging: false,
+                        letterRendering: true,
+                        scale: 5,
+                        dpi: window.devicePixelRatio * 1
+                    };
+                }
+                const ele = this.$refs.saveimg;
+                const canvas = await html2canvas(this.$refs.saveimg, opts)
+                this.imgUrl = canvas.toDataURL("image/jpg");
+                this.showback = true
+            },
+            getBase64Image(img) {
+                var canvas = document.createElement("canvas");
+                canvas.width = img.width;
+                canvas.height = img.height;
+                var ctx = canvas.getContext("2d");
+                // img.crossOrigin = "Anonymous";
+                ctx.drawImage(img, 0, 0, img.width, img.height);
+                var dataURL = canvas.toDataURL("image/png"); // 可选其他值 image/jpeg
+                return dataURL;
+            },
+            mainImage(src, cb) {
+                var image = new Image();
+                var vm = this;
+                image.crossOrigin = "*"; // 支持跨域图片
+                image.src = src + "?v=" + Math.random(); // 处理缓存
+                image.onload = function () {
+                    var base64 = vm.getBase64Image(image);
+                    cb && cb(base64);
+                };
+            },
+            noScroll() {
+              var mo = function (e) { e.preventDefault() }
+              document.body.style.overflow = 'hidden'
+              document.addEventListener('touchmove', mo, false)// 禁止页面滑动
+            }
+        },
+        mounted() {
+            document.getElementById('heightline').style.height = this.relength() * 90/50 + 'rem'
+            document.getElementById('heightline2').style.height = this.relength() * 110/50 + 'rem'
+            var vn = this
+            this.mainImage(this.url1, function(base64) {
+                vn.baseurl1 = base64;
+            });   
+            this.mainImage(this.url2, function(base64) {
+                vn.baseurl2 = base64;
+            });  
+            this.mainImage(this.url3, function(base64) {
+                vn.baseurl3 = base64;
+            });  
+            this.mainImage(this.url4, function(base64) {
+                vn.baseurl4 = base64;
+            });  
+            this.mainImage(this.url5, function(base64) {
+                vn.baseurl5 = base64;
+            });   
+        },
+    })
+    wxObj({
+        shareUrl: "https://m.tledu100.com/flagbill",
+        title: '我的高考Flag立起来！',
+        desc:  "点击参加，好礼等你拿",
+        link: '?',
+        imgUrl: "/img/postcard/flag.png"
+    })
+</script>
+
+</html>

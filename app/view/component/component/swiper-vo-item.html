@@ -1,0 +1,33 @@
+<script>
+     // siwter 预订卡滑块子节点
+Vue.component('swiper-vo-item', {
+     props:{
+          imgSrc:{
+               type:String,
+               default:""
+          },
+          title:{
+               type:String,
+               default:""
+          },
+          btnTitle:{
+               type:String,
+               default:""
+          },
+          bgImg:{
+               type:String,
+               default:""
+          }
+     },
+     template: `
+     <div class="volume">
+          <div class="top_img">
+               <img :src="imgSrc">
+          </div>
+          <div class="title">{{title}}</div>
+          <div class="btn" :style="{background:bgImg||'#A9B0B7'}">{{btnTitle}}</div>
+     </div>
+     `
+ })
+
+</script>

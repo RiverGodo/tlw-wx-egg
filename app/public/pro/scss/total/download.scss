@@ -1,0 +1,102 @@
+html {
+  min-height: 100%;
+  background-color: #f5f5f5;
+}
+
+
+.exam_title{
+  font-family: PingFangSC-Medium;
+  font-size: 0.36rem;
+  color: #030303;
+  letter-spacing: 0;
+  line-height: 0.36rem;
+  padding:0.4rem;
+  margin-top:0.4rem;
+  font-weight: bold
+}
+.exam_link{
+  background: #FFFFFF;
+  width:100%;
+  word-break: break-all;word-wrap: break-word;
+  border-top: 0.02rem solid rgba(203,203,204,0.80);
+  border-bottom: 0.02rem solid rgba(203,203,204,0.80);
+  // margin-top:0.2rem;
+ 
+  font-family: PingFangSC-Regular;
+  font-size: 0.28rem;
+  color: #8C9095;
+  letter-spacing: 0.010rem;
+  line-height: 0.5rem;
+  .exam_link_content{
+    padding:0.2rem 0.4rem 0.7rem 0.4rem;
+  }
+}
+.exam_copy{
+  display:flex;
+  flex-direction: row;
+  justify-content:space-around;
+  span{
+    background: #00A874;
+    border-radius:0.04rem;
+    width:3.2rem;
+    height:0.8rem;
+    margin-top:0.4rem;
+    margin-bottom:1.2rem;
+    line-height:0.8rem;
+    text-align: center;
+    font-family: PingFangSC-Regular;
+    font-size: 0.3rem;
+    color: #FFFFFF;
+    letter-spacing: 0.018rem;
+  }
+}
+
+.exam_top{
+  height:1rem;
+  width:100%;
+  border-bottom: 0.02rem solid #EEEEEE;
+  span{
+    width:1.3rem;
+    height:100%;
+    line-height:1rem;
+    text-align: center;
+    margin-left:0.2rem;
+    font-weight: 400;
+    font-family: PingFangSC-Regular;
+    font-size: 0.3rem;
+    color: #030303;
+    letter-spacing: 0.04rem;
+    display:block;
+    float:left
+  }
+  .span_bottom{	
+    box-sizing: border-box;
+    border-bottom:0.06rem solid #00A874
+  }
+}
+.exam_intro{
+  padding:0.4rem;
+  margin-top:0.8rem;
+  font-family: PingFangSC-Medium;
+  font-size: 0.36rem;
+  color: #030303;
+  letter-spacing: 0;
+  line-height:0.56rem;
+  span{
+    width:1.9rem;
+    color: #8C9095;
+    background: white;
+    margin:0 auto ;
+    display:block;
+    text-align: center;
+    margin-top:-0.5rem;
+  }
+  p{
+    font-family: PingFangSC-Regular;
+    margin-top:0.2rem;
+    font-size: 0.28rem;
+    color: #8C9095;
+    letter-spacing:0.01rem;
+    line-height: 0.5rem;
+  }
+}

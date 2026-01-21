@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="/css/total/signup.css">
+    <title><%=login_name%></title>
+    <% include ../component/common_meta.html %>
+</head>
+
+<body class="pcStyle">
+    <div id="app" style="height:100%">
+        <div v-if="false" style="font-size:0.3rem;" id="show">您的浏览器版本太低请升级浏览器或者使用Chrome浏览器</div>
+        <div v-cloak class="cloak">
+            <div class="content">
+                <div class="bgPhone" v-if="!loginInfo.isSend">
+                    <p>手机号<%=login_name%></p>
+                    <div class="input_phone">
+                        <span>+86</span>
+                        <input class="phone" id="phone" v-model="loginInfo.phone" placeholder="请输入手机号码"
+                            @keyup="handleKeyDown" autofocus="autofocus">
+                    </div>
+                    <button @click="handleSend" class="sendBtn">{{smsText}}</button>
+                </div>
+                <div class="bgCode" v-if="loginInfo.isSend">
+                    <p>请输入验证码</p>
+                    <p class="bgCodeText">已发送至手机{{loginInfo.phone}}
+                        <span @click="handleSend">重新发送（{{smsText}}）</span>
+                    </p>
+                    <input type="number" id="smsCode" v-model="loginInfo.sms" maxlength="6" @keyUp="handleGetSms"
+                        autofocus="autofocus">
+                    <div class="virify_code">
+                        <ul class="dvCode">
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                        </ul>
+                    </div>
+
+                    <button @click="handleEnter" class="loginEnterBtn">登录</button>
+                </div>
+                <div class="codeMode" v-if="loginInfo.mode">
+                    <p>验证码已发送 请注意查收
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+    <script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/login.js"></script>
+    <script>
+        var app = new Vue({
+            el: '#app',
+            data: {
+                smsText: '发送',
+                loginInfo: {
+                    phone: '',
+                    sms: '',
+                    smsNum: '',
+                    isSend: false,
+                    mode: false,
+                },
+                smsSending: false,
+            },
+            methods: {
+                handleKeyDown() {
+                    if (this.loginInfo.phone.length == 0) {
+                        document.querySelector('.sendBtn').style.opacity = 0.5;
+                    } else {
+                        document.querySelector('.sendBtn').style.opacity = 1;
+                    }
+                },
+                handleSend: function () {
+                    // 发送验证码接口
+                    send(this);
+                    document.querySelector('.sendBtn').disabled = false;
+                    document.querySelector('.sendBtn').style.opacity = 0.5;
+                },
+                handleEnter: function () {
+                    var vm = this;
+                    if (vm.enter) {
+                        return;
+                    }
+                    if (vm.loginInfo.phone == "") {
+                        alert('请填写手机号！');
+                        return;
+                    }
+                    if (!(/^[1][3,4,5,6,7,8,9][0-9]{9}$/.test(vm.loginInfo.phone))) {
+                        alert("请输入正确的手机号码！");
+                        return false;
+                    }
+                    if (vm.loginInfo.sms == "") {
+                        alert('请填写验证码！');
+                        return;
+                    }
+                    document.querySelector('.loginEnterBtn').disabled = true;
+                    setTimeout(function () {
+                        document.querySelector('.loginEnterBtn').disabled = false;
+                    }, 600)
+                    document.querySelector('.loginEnterBtn').style.opacity = 0.5;
+                    vm.enter = true;
+                    let url = '/api/v2/user/phoneByLogin';
+                    let params = {
+                        phone: vm.loginInfo.phone,
+                        sms_code: vm.loginInfo.sms,
+                        origin: "<%=origin%>"
+                    }
+                    api.post(url, params).then(function (res) {
+                        console.log(res);
+                        if (res.data.res_code == 1) {
+                            localStorage.setItem('tlmall_token', res.data.data.token);
+                            api.post(window.location.origin + '/tlmall/storeToken', {
+                                token: res.data.data.token
+                            }).then(function (_res_login) {
+                                if (_res_login.data.res_code == 1) {
+                                    console.log( window.location.search.slice(1, window.location.search.length) );
+                                    /*
+                                    * anthor jiayin
+                                    * time 19.3.20
+                                    * 如果是微信 手机号登陆后绑定微信
+                                    * is_bind_wx   0 不绑定微信  1绑定微信
+                                    */
+                                    <% if(pt == 'wechat') { %>
+                                        api.post('/api/v2/user/bindWx', {
+                                            code: "<%=code%>",
+                                            is_bind_wx: 0,
+                                            user_id: res.data.data.user_id
+                                        }).then(bind_wx_res => {
+                                            window.location.href = window.location.search.slice(1, window.location.search.length)
+                                        })
+                                    <% } else { %>
+                                        window.location.href = window.location.search.slice(1, window.location.search.length)
+                                    <% } %>
+                                }
+                                else {
+                                    console.log("error")
+                                    alert("网络错误，请重新点击登录按钮");
+                                    vm.enter = false;
+                                    return;
+                                }
+                            });
+                        } else {
+                            alert("短信验证码错误")
+                            vm.loginInfo.sms = '';
+                            var liObj = document.querySelectorAll('.dvCode>li');
+                            for (var i = 0; i < liObj.length; i++) {
+                                liObj[i].innerHTML = ''
+                            }
+                            document.querySelector('.loginEnterBtn').disabled = false;
+                            document.querySelector('.loginEnterBtn').style.opacity = 0.5;
+                            vm.enter = false;
+                            setLog('/api/v2/user/login:fail', JSON.stringify({
+                                phone: vm.loginInfo.phone,
+                                sms_code: vm.loginInfo.sms,
+                                code: "<%=code%>",
+                                origin: "<%=origin%>"
+                            }), JSON.stringify(res.data));
+                        }
+                    }).catch(function (err) {
+                        alert('登录超时，请刷新页面重试！');
+                        setLog('/api/v2/user/login:catch', JSON.stringify({
+                            phone: vm.loginInfo.phone,
+                            sms_code: vm.loginInfo.sms,
+                            code: "<%=code%>",
+                            origin: "<%=origin%>"
+                        }), JSON.stringify(err));
+                        vm.enter = false;
+                    });
+                },
+                getNum() {   // 输入  
+                    for (var i = 0; i < this.loginInfo.sms.length; i++) {
+                        this.loginInfo.smsArr[i].value = this.loginInfo.sms.charAt(i)
+                    }
+                },
+                handleGetSms() {
+                    var liObj = document.querySelectorAll('.dvCode>li');
+                    for (var i = 0; i < liObj.length; i++) {
+                        liObj[i].innerHTML = this.loginInfo.sms.charAt(i)
+                    }
+                    if (this.loginInfo.sms.length < 6) {
+                        document.querySelector('.loginEnterBtn').style.opacity = 0.5;
+                        document.querySelector('.loginEnterBtn').disabled = true;
+                    } else {
+                        document.querySelector('.loginEnterBtn').style.opacity = 1;
+                        document.querySelector('.loginEnterBtn').disabled = false;
+                    }
+                },
+            }
+        })
+    </script>
+    <!-- 控制电脑还是手机的显示效果 -->
+    <script src="/js/view-mode.js"></script>
+</body>
+
+</html>

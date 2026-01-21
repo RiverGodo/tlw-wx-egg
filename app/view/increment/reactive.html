@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>预订卡兑换</title>
+    <link rel='stylesheet' href='/css/increment/reactive.css' />
+    <link rel="stylesheet" type="text/css" href="/css/increment/mobileSelect.css">
+    <% include ../component/common_meta.html %>
+</head>
+<body>
+    <% include ../component/common_loading.html %>
+    <div style="background: url('/img/increment/authheader.png') no-repeat; background-size: 100%;" class="auth_header">
+        <div class="auth_header_main">
+            <div class="left">
+                <img src="<%=avatar%>" alt="">
+            </div>
+            <p class="title"><%=name%></p>
+        </div>
+    </div>
+    <div id="app">
+        <div id="exchangemain" class="exchange_main">
+            <img class="step" src="/img/increment/newstep2.png" alt="">
+            <div id="exchangeinfo" class="exchange_info">
+                <div class="exchange_info_top">
+                    <img src="/img/increment/activetsetpaper.png" alt="">
+                    <p>2020高考命题预测与题临考押题卷【{{typename}}】</p>
+                </div>
+                <div class="single_block">
+                    <div class="single_block_title">
+                        <p>填写收货信息</p>
+                    </div>
+                    <p class="dangers">注：2020图书押题卷将于2020年5月发货，如居住地点不稳定，请填写合适的收货地址。</p>
+                    <div class="selectblock_title">
+                        <p class="star">*</p>
+                        <p class="name">收件人：</p>
+                        <input onclick="onfuc()" onblur="blurfuc()" type="text" id="consignee" placeholder="请输入收件人姓名">
+                    </div>
+                    <div class="selectblock_title">
+                        <p style="margin-left: auto;" class="name">微信号：</p>
+                        <input onclick="onfuc()" onblur="blurfuc()" type="text" id="wx" placeholder="请输入微信">
+                    </div>
+                    <div class="selectblock_title">
+                        <p class="star">*</p>
+                        <p class="name">手机号：</p>
+                        <input onclick="onfuc()" onblur="blurfuc()" type="text" id="phone" placeholder="请输入手机号">
+                    </div>
+                    <div class="input_btn">
+                        <div class="selectblock_title">
+                            <p class="star">*</p>
+                            <p class="name">地区：</p>
+                        </div>
+                        <div id="code_address" class="selectblock">
+                            <p>请选择所在地区</p>
+                            <img src="/img/increment/rightarrow.png" alt="">
+                        </div>
+                    </div>
+                    <div class="selectblock_title">
+                        <p class="star">*</p>
+                        <p class="name">地址：</p>
+                        <textarea onclick="onfuc()" onblur="blurfuc()" id="address"
+                            placeholder="请输入详细地址，如街道、小区、门牌号等"></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div onclick="handleExchange()" class="sure_btn">
+                <p>确认</p>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://jic.talkingdata.com/app/h5/v1?appid=BB76658DE86D4C6FAC53D5AB1AD6E616&vc=1.0"></script>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src="/js/city.js"></script>
+<% include ../component/common_select.html %>
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script>
+    TDAPP.onEvent("进入预定卡填写收货信息页");
+    var app = new Vue({
+        el: '#app',
+        data:{
+            typename:""
+        },
+        mounted() {
+            switch (parseInt('<%= versionid %>')) {
+                case 2:
+                    this.typename = "高级版"
+                    break;
+                case 3:
+                    this.typename = "超级版"
+                    break;
+                case 4:
+                    this.typename = "全能版"
+                    break;
+                case 5:
+                    this.typename = "决胜版"
+            }
+        }
+    })
+
+    function handleExchange() {
+        TDAPP.onEvent("预定卡填写信息页点击兑换");
+        let userinfo = {}
+
+        const vial_arr = ['wx', 'phone', 'address', 'code_address', 'consignee'];
+        if (!(/^[1][3,4,5,6,7,8,9][0-9]{9}$/.test(document.getElementById("phone").value)) || document.getElementById(
+                "phone").value == '') {
+            alert('请填写正确的手机号')
+            return false;
+        }
+        if (document.getElementById("address").value == '') {
+            alert('请填写详细地址')
+            return false;
+        }
+        if (document.getElementById("consignee").value == '') {
+            alert('请填写收货人')
+            return false;
+        }
+        if (document.getElementById("code_address").getElementsByTagName('p').length == 1) {
+            alert('请选择地址')
+            return false;
+        }
+        for (let i = 0; i < vial_arr.length; i++) {
+            userinfo[vial_arr[i].toString()] = document.getElementById(vial_arr[i].toString()).value
+        }
+        userinfo['code_address'] = citynumber
+        axios.post('/changeVoucher', {
+            user: userinfo,
+            no: parseInt('<%= no %>'),
+            version: parseInt('<%= versionid %>')
+        }).then(res => {
+            document.getElementById('loadingback').style.display = "block"
+            if (res.data.voucherData.voucherData.res_code == -1) {
+                if (res.data.voucherData.voucherData.data != -1) {
+                    TDAPP.onEvent("预定卡兑换失败");
+                    document.getElementById('loadingback').style.display = "none"
+                    alert(res.data.voucherData.voucherData.msg)
+                }else{
+                    TDAPP.onEvent("预定卡兑换成功");
+                    window.location.href = '/ts?n=<%= no %>'
+                    // window.location.href = window.location.href + "&time=" + new Date()
+                    // windowfuc()
+                }
+            } else {
+                alert(res.data.voucherData.voucherData.msg)
+                // window.location.href = window.location.href + "&time=" + new Date()
+                // windowfuc()
+            }
+        })
+    }
+
+    let inputfuc = 0
+
+    function onfuc() {
+        inputfuc = 1
+    }
+
+    function blurfuc() {
+        inputfuc = 0
+        setTimeout(function () {
+            if (inputfuc == 0) {
+                checkWxScroll()
+            }
+        }, 200)
+    }
+
+    function checkWxScroll() {
+        var ua = navigator.userAgent.toLowerCase();
+        var u = navigator.userAgent.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+        if (ua.match(/MicroMessenger/i) == 'micromessenger' && !!u) {
+            var currentPosition, timer;
+            var speed = 0; //页面滚动距离
+            timer = setInterval(function () {
+                currentPosition = document.documentElement.scrollTop || document.body.scrollTop;
+                currentPosition -= speed;
+                window.scrollTo(0, currentPosition); //页面向上滚动
+                currentPosition += speed; //speed变量
+                window.scrollTo(0, currentPosition); //页面向下滚动
+                clearInterval(timer);
+            }, 1);
+        }
+    }
+
+    var citydata = getCityData()
+    var mobileSelect3 = new MobileSelect({
+        trigger: '#code_address',
+        title: '请选择地址',
+        wheels: [{
+            data: citydata
+        }],
+        keyMap: {
+            id: "code",
+            value: "name",
+            childs: "children"
+        },
+        callback: function (code, data) {
+            citynumber = data[data.length - 1].code
+        }
+    });
+
+    function windowfuc() {
+        window.location.href = window.location.href + "&time=" + new Date()
+    }
+</script>
+</html>

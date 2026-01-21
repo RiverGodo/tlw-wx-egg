@@ -1,0 +1,34 @@
+<script>
+     // 获得奖励组件
+Vue.component('get-win-item', {
+     props:{
+          info:{
+               type:String,
+               default:"兑换成功后立即获得"
+          },
+          intro:{
+               type:String,
+               default:"领取说明：图书增值页面，添加老师微信，进群获得"
+          },
+          content:{
+               type:Array,
+               default:()=>{
+                    return [
+                         "英语作文批改权益5篇",
+                         "语文作文批改权益5篇"
+                    ]
+               }
+          }
+     },
+     template: ` 
+     <div class="get_win">
+         <div class="info">
+              {{info}}
+         </div>
+         <div class="content" v-for="item in content">{{item}}</div>
+         <div class="intro">{{intro}}</div>
+     </div>
+     `
+ })
+
+</script>

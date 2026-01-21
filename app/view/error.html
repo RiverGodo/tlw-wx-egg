@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <title>抱歉，出错了</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <style type="text/css">
+        .msg {
+            padding-top: 36px;
+            text-align: center;
+        }
+        .msg .title {
+            margin-bottom: 15px;
+            font-size: 28px;
+            color: #000;
+        }
+        .msg .code {
+            font-size: 20px;            
+            color: #61749B;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="msg">
+        <h4 class="title">
+            <%= msg %>
+        </h4>
+        <h5 class="code">错误代码：
+            <%= res_code %>
+        </h5>
+    </div>
+    <script>
+        if(<%= res_code %> == -10005 || <%= res_code %> == -10012){
+            localStorage.clear();
+        }
+    </script>
+</body>
+
+</html>

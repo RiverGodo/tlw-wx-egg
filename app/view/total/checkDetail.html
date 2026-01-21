@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>我的订单</title>
+  <link rel="stylesheet" href="/css/total/orderList.css">
+  <% include ../component/_common_tongji.html %>
+  <% include ../component/common_meta.html %>
+  <style>
+      li {
+          border-bottom: 0.02rem solid #b5b4b4;
+          padding-bottom: 0.2rem;
+      }
+      li:last-child {
+        border: none;
+      }
+      p  {
+          font-size: 0.28rem;
+          color: #b5b4b4;
+          padding-left: 0.4rem;
+      }
+      .top {
+          padding-top: 0.34rem;
+          padding-bottom: 0.2rem;
+          color: #030303;
+          position: relative;
+      }
+      .top span {
+          margin-left: 3rem;
+          color: #00a874;
+          position: absolute;
+          top: 0.56rem;
+      }
+      .not-check-detail {
+        text-align: center;
+        font-size: 0.3rem;
+        color: #999;
+        padding-top: 1rem;
+      }
+  </style>
+</head>
+
+<body class="pcStyle">
+  <div id="app" >
+    <div v-if="false" style="font-size:0.3rem;" id="show">您的浏览器版本太低请升级浏览器或者使用Chrome浏览器</div>
+    <div class="content" v-cloak>
+        <ul>
+            <li v-if="checkList.length == 0" class="not-check-detail">暂无助学金哦！</li>
+            <li v-for="item in checkList">
+                <p class="top">邀请{{item.nickname}} <span>+{{item.share_income}}</span></p>
+                <p>{{item.create_time | time}}</p>
+            </li>
+        </ul>
+    </div>
+  </div>
+  <% include ../component/common_js.html %>
+  <script src="https://sfile.tledu100.com/js/libs/moment.min.js"></script>
+  <!-- Initialize Swiper -->
+  <script>
+    var app = new Vue({
+      el: '#app',
+      data: {
+        my_invitation_code: '',
+        img: '/img/9_02.png',
+        token: "<%=token%>",
+        checkList: [],
+      },
+      filters: {
+        time (v) {
+            return moment(v).format('YYYY-MM-DD HH:mm');
+        }
+      },
+      mounted () {
+        this.handleGetShareMoney()
+      },
+      methods: {
+        handleGetShareMoney () {
+          var vm = this;
+          api.post('/api/v2/user/getAllInComeLog',{
+            token: this.token
+          }).then(res => {
+            if (res.data.res_code == 1) {
+              vm.checkList = res.data.data;
+            } else if (res.data.res_code <= -900) {
+              window.location.href = '/tlmall/login?' + window.location.href;
+            }
+          }).catch(err => {
+            setLog('/api/user/v2/getAllInComeLog:catch', JSON.stringify({
+              token: this.token
+            }),JSON.stringify(err));
+          })
+        },
+      }
+    })
+
+
+  </script>
+  <!-- 控制电脑还是手机的显示效果 -->
+  <script src="/js/view-mode.js" ></script> 
+</body>
+
+</html>

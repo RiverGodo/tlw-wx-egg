@@ -1,0 +1,109 @@
+<script>
+     Vue.component('tips-modal', {
+     props: {
+          isShow: {
+               type: Boolean,
+               default: false
+          },
+          //0 购买成功 1支付失败 2 领取成功 3升级成功
+          pageType: {
+               type: Number,
+               default: 0
+          },
+          //小字说明
+          intro: {
+               type: Number,
+               default: ""
+          }
+     },
+    
+     data() {
+          return {
+               showModal: false,
+               page_title: [
+                    {
+                         success: true,
+                         big_title: "支付成功",
+                         btn: ""
+                    },
+                    {
+                         success: false,
+                         big_title: "支付失败",
+                         btn: ""
+                    },
+                    {
+                         success: true,
+                         big_title: "领取成功",
+                         btn: "确定"
+                    },
+                    {
+                         success: true,
+                         big_title: "升级成功",
+                         btn: "确定"
+                    }
+               ]
+          };
+     },
+     computed:{
+          model_width(){
+               let width=0;
+               switch(this.pageType){
+                    case 0:;
+                    case 1:width=200 ;break;
+                    case 2:width=210 ;break;
+                    case 3:width=264 ;break;
+               }
+               return width+'px'
+          },
+          model_height(){
+               let height=0;
+               switch(this.pageType){
+                    case 0:;
+                    case 1:height=138 ;break;
+                    case 2:height=240 ;break;
+                    case 3:height=299 ;break;
+               }
+               return height+'px'
+          },
+     },
+     watch: {
+          isShow(value) {
+               if (value) {
+                    this.showModal = true;
+               }
+          },
+          showModal(value) {
+               if (!value) {
+                    this.$emit("closemodal");
+               }
+          }
+     },
+     methods: {
+          btnClick() {
+               this.showModal = false;
+               this.$emit("refreshList")
+          },
+          bthShow() {
+               this.showModal = true;
+               this.$emit("refreshList") 
+          }
+     },
+     template: ` 
+     <div @click="showModal=false" class="model_bg" v-if="showModal">
+          <div class="model" :style="{width:model_width,height:model_height}">
+               <span class="close" @click="showModal=false" v-show="pageType==10">+</span>
+               <div class="pay_img">
+                    <img v-if="pageType==0" src="/img/volume/modal/success.png"  style="width:58px" alt />
+                    <img v-if="pageType==1" src="/img/volume/modal/feil.png"  style="width:58px"  alt />
+                    <img v-if="pageType==2" src="/img/volume/modal/geted.png"  style="width:108px" alt />
+                    <img v-if="pageType==3" src="/img/volume/modal/upgrade_suc.png"  style="width:158px"  alt />
+               </div>
+               <div class="pay_info">{{ page_title[pageType].big_title }}</div>
+               <div class="pay_info_s" v-if="intro">{{ intro }}</div>
+               <div class="pay_btn" @click="btnClick" v-if="page_title[pageType].btn">{{ page_title[pageType].btn }}</div>
+          </div>
+     </div>
+     `
+})
+
+</script>

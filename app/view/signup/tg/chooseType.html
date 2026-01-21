@@ -1,0 +1,16 @@
+<div class="typeMode" v-if="typeMode">
+  <div class="chooseType">
+    <p class="typeTop">选择版本</p>
+    <p class="juan" @click="changeVersion('全国I卷')">全国I卷
+      <img v-if="signUpInfo.exam_option.name == '全国I卷'" src="/img/6_05.png" alt="">
+      <img v-if="signUpInfo.exam_option.name != '全国I卷'" src="/img/choose.png" alt="">
+    </p>
+    <span class="typeCity">适用地区：河北、河南、山西、山东、江西、福建、广东、湖南、湖北、安徽</span>
+    <p class="juan" @click="changeVersion('全国II卷（全国III卷）')">全国II卷（全国III卷）
+      <img v-if="signUpInfo.exam_option.name == '全国II卷（全国III卷）'" src="/img/6_05.png" alt="">
+      <img v-if="signUpInfo.exam_option.name != '全国II卷（全国III卷）'" src="/img/choose.png" alt="">
+    </p>
+    <span class="typeCity">适用地区：黑龙江、吉林、辽宁、内蒙古、宁夏、青海、陕西、甘肃、重庆、新疆、四川、广西、贵州、云南、西藏</span>
+    <a href="javacript:;" @click="handleCancel">取消</a>
+  </div>
+</div>

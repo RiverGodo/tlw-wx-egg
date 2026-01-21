@@ -1,0 +1,184 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+[v-cloak] {
+    display: none;
+}
+
+.bg1 {
+    width: 100%;
+    min-height: 100vh;
+    height: 100%;
+    position: relative;
+    background-color: #056558;
+    .big_bg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+    .header1 {
+        height: 3rem;
+        .l {
+            position: absolute;
+            top: 0.3rem;
+            left: 0.3rem;
+            width: 3.07rem;
+        }
+        .r {
+            position: absolute;
+            top: 0.3rem;
+            right: 0.43rem;
+            width: 1.68rem;
+        }
+        .m {
+            position: absolute;
+            top: 1.7rem;
+            left: 1.24rem;
+            width: 5.03rem;
+        }
+    }
+    .shadow {
+        position: absolute;
+        background: rgba(0, 0, 0, 0.5);
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 2;
+        .show_msg {
+            font-size: 30px;
+            position: absolute;
+            background: #ffffff;
+            top: 7.3rem;
+            left: 2.1rem;
+            width: 5.4rem;
+            height: 4.9rem;
+            img {
+                margin: 0.2rem 1.65rem;
+                width: 2.37rem;
+                height: 2.31rem;
+            }
+            p {
+                margin-top: 0;
+                margin-left: 0.15rem;
+                padding: 0.2rem;
+                padding-top: 0;
+                width: 4.5rem;
+                height: 0.8rem;
+            }
+            div {
+                width: 2rem;
+                height: 0.5rem;
+                line-height: 0.5rem;
+                margin-left: 1.75rem;
+                text-align: center;
+                border: 1px solid #8A8A8A;
+            }
+        }
+    }
+    .content1 {
+        margin: 0 0.26rem;
+        margin-top: 1.2rem;
+        border: 0.2rem solid #007F60;
+        background: #FFF;
+        border-top: 0;
+        padding: 0.4rem;
+        position: relative;
+        font-size: 0.28rem;
+        color: #333;
+        .info {
+            line-height: 0.44rem;
+            text-indent:0.56rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .subject {
+            margin-left: 0.5rem;
+        }
+        .select {
+            font-size: 28px;
+            margin-top: 0.3rem;
+            div {
+                display: inline;
+                margin-right: 0.8rem;
+            }
+            span {
+                margin-left: 1rem;
+            }
+            input {
+                margin-right: 0.3rem;
+                -webkit-box-align: baseline;
+                -webkit-align-items: baseline;
+                -ms-flex-align: baseline;
+                align-items: baseline;
+            }
+        }
+        .login {
+            margin-top: 0.4rem;
+            margin-left: 0.5rem;
+            div {
+                -webkit-box-align: center;
+                -webkit-align-items: center;
+                -ms-flex-align: center;
+                align-items: center;
+                position: relative;
+                margin-bottom: 0.2rem;
+                height: 0.7rem;
+                .border {
+                    display: inline-block;
+                    width: 3rem;
+                    height: 0.7rem;
+                    border: 0.01rem solid #666;
+                    -webkit-box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.075), 0px 0px 8px rgba(102, 175, 233, 0.6);
+                    box-shadow: inset 0px 1px 1px rgba(0, 0, 0, 0.075), 0px 0px 8px rgba(102, 175, 233, 0.6);
+                }
+                select {
+                    background-size: 0.3rem;
+                    background-position-x: 96%;
+                    padding-left: 0.1rem;
+                    width: 3rem;
+                    height: 0.7rem;
+                    outline: none;
+                    border: none;
+                    font-size: 30px;
+                    background: transparent;
+                    -webkit-appearance: none;
+                }
+                input {
+                    padding-left: 0.1rem;
+                    outline: none;
+                    border: none; // border: 0.01rem solid #ccc;
+                    width: 3rem;
+                    height: 0.6rem;
+                    background-color: transparent;
+                    -webkit-appearance: none;
+                    border-color: transparent;
+                    font-size: 30px;
+                }
+            }
+        }
+        button {
+          display: block;
+          margin: 0 auto;
+          margin-top: 0.6rem;
+          font-size: 0.3rem;
+          width: 3.6rem;
+          height: 0.8rem;
+          -webkit-border-radius: 0.4rem;
+          border-radius: 0.4rem;
+          background: #F6BC02;
+          border: none;
+      }
+    }
+    .footer1 {
+        padding: 0.35rem 0;
+        img {
+            width: 2.58rem;
+            display: block;
+            margin: 0 auto;
+        }
+    }
+}

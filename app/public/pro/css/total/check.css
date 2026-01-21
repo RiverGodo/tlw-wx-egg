@@ -1,0 +1,445 @@
+html {
+  min-height: 100%;
+  background-color: #f5f5f5; }
+
+.top {
+  height: 2.6rem;
+  padding: 0.2rem 0.24rem;
+  padding-left: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  border-bottom: 0.02rem solid #EBEBEB;
+  background-color: #fff; }
+  .top img {
+    float: left;
+    margin-right: 0.32rem;
+    width: 2rem;
+    height: 2rem;
+    margin-top: 0.1rem;
+    padding-left: 0.4rem; }
+  .top .title {
+    font-size: 0.36rem;
+    color: #030303;
+    margin-top: 0.1rem;
+    margin-bottom: 0.2rem;
+    line-height: 0.5rem;
+    font-weight: bold;
+    word-break: break-all; }
+  .top .price {
+    font-size: 0.28rem;
+    color: #030303;
+    font-weight: 400; }
+    .top .price span {
+      color: #F05153;
+      font-size: 0.32rem; }
+  .top .num {
+    font-size: 0.28rem;
+    color: #9B9B9B;
+    padding-bottom: 0.2rem; }
+
+.share_money {
+  position: absolute;
+  right: 0;
+  top: 1.8rem;
+  background: #00A874;
+  padding: 0.15rem 0.3rem;
+  padding-left: 0rem;
+  display: block;
+  color: #fff;
+  font-size: 0.26rem;
+  -webkit-border-top-left-radius: 2rem;
+  border-top-left-radius: 2rem;
+  -webkit-border-bottom-left-radius: 2rem;
+  border-bottom-left-radius: 2rem; }
+  .share_money img {
+    width: 0.32rem;
+    height: 0.32rem;
+    vertical-align: middle;
+    margin-right: 0.1rem;
+    margin-top: -0.01rem; }
+
+.line {
+  height: 0.2rem;
+  background: #f5f5f5;
+  border-top: 0.01rem solid #EBEBEB;
+  border-bottom: 0.01rem solid #EBEBEB; }
+
+.order {
+  font-size: 0.28rem;
+  color: #030303;
+  padding: 0.4rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 0.02rem solid #EEEEEE;
+  background-color: #fff; }
+  .order span {
+    color: #6C7075; }
+  .order li {
+    padding-bottom: 0.3rem; }
+  .order .order_number {
+    position: relative;
+    height: 1rem;
+    width: 5.5rem;
+    line-height: 0.5rem;
+    word-break: break-all; }
+  .order button {
+    top: 0;
+    right: -1.2rem; }
+
+.copy {
+  width: 1.2rem;
+  height: 0.5rem;
+  -webkit-border-radius: 1rem;
+  border-radius: 1rem;
+  background-color: #fff;
+  text-align: center;
+  line-height: 0.5rem;
+  border: 0.02rem solid #EEEEEE;
+  position: absolute;
+  font-size: 0.26rem; }
+
+.express_code {
+  padding: 0.4rem;
+  font-size: 0.3rem;
+  border-bottom: 0.02rem solid #EBEBEB; }
+  .express_code span {
+    color: #6C7075; }
+
+.redeem_code {
+  padding: 0.4rem;
+  font-size: 0.3rem;
+  border-bottom: 0.02rem solid #EBEBEB;
+  background-color: #fff;
+  position: relative; }
+  .redeem_code button {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.4rem; }
+  .redeem_code span {
+    color: #6C7075; }
+
+.needpay {
+  font-size: 0.72rem;
+  color: #F35510;
+  padding: 0.5rem 0;
+  border-bottom: 0.02rem solid #ebebeb; }
+  .needpay span {
+    color: #858585;
+    font-size: 0.28rem;
+    padding-left: 0.5rem;
+    padding-right: 1rem;
+    vertical-align: middle; }
+
+.explain {
+  line-height: 0.5rem;
+  padding: 0.4rem 0.2rem; }
+  .explain p {
+    font-size: 0.28rem;
+    color: #858585; }
+
+.express {
+  line-height: 0.5rem; }
+  .express .express_p {
+    padding-left: 0;
+    font-weight: 400;
+    padding-top: 0; }
+  .express div {
+    position: relative; }
+  .express button {
+    top: 0;
+    right: 0; }
+
+.goods_prece {
+  font-size: 0.28rem;
+  color: #030303;
+  padding-top: 0.4rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 0.02rem solid #EBEBEB;
+  background-color: #fff; }
+  .goods_prece p {
+    height: 0.82rem;
+    line-height: 0.82rem;
+    padding: 0 0.4rem; }
+  .goods_prece .payInfo_left {
+    float: left; }
+  .goods_prece .payInfo_right {
+    float: right;
+    font-weight: 700; }
+  .goods_prece .pay_ment {
+    height: 1.16rem;
+    line-height: 1.16rem; }
+    .goods_prece .pay_ment span {
+      color: #F35510;
+      font-family: PingFangSC-Medium;
+      font-size: 0.4rem;
+      color: #F35510;
+      letter-spacing: 1px; }
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  font-size: 0.3rem;
+  color: #030303;
+  text-align: center;
+  border-top: 0.02rem solid #EEEEEE;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  -ms-flex-pack: justify;
+  justify-content: space-between; }
+  footer button {
+    width: 3.7rem;
+    height: 1rem;
+    line-height: 1rem;
+    background-color: #fff;
+    border: none;
+    text-align: center; }
+
+.address {
+  position: relative;
+  background-color: #fff; }
+  .address p {
+    font-size: 0.3rem;
+    font-weight: 700;
+    padding: 0.5rem 0.4rem;
+    height: 0;
+    line-height: 0; }
+  .address span {
+    font-size: 0.26rem;
+    color: #6C7075;
+    line-height: 0.4rem;
+    padding: 0 0.4rem;
+    padding-bottom: 0.3rem; }
+  .address .address_right {
+    padding-left: 0.5rem;
+    background-image: url("../../img/9_03.png");
+    background-position: 0.4rem 0.2rem;
+    background-repeat: no-repeat; }
+    .address .address_right span {
+      display: block; }
+
+.share_link {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.5); }
+  .share_link img {
+    position: absolute;
+    left: 50%;
+    top: 0.5rem;
+    margin-left: -2.63rem;
+    width: 5.26rem;
+    height: 9.3em;
+    vertical-align: middle; }
+  .share_link p {
+    width: 7rem;
+    height: 1.6rem;
+    font-size: 0.26rem;
+    color: #030303;
+    text-align: center;
+    line-height: 0.5rem;
+    background: #FDFBE0;
+    border: 0.04rem solid #CF9331;
+    -webkit-border-radius: 0.1rem;
+    border-radius: 0.1rem;
+    padding-top: 0.26rem;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    position: absolute;
+    left: 0.26rem;
+    bottom: 0.3rem; }
+  .share_link span {
+    font-size: 0.36rem;
+    color: #F35510; }
+
+.home {
+  width: 3.5rem;
+  vertical-align: middle; }
+
+.mode {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7); }
+
+.paySuccess {
+  background-color: #fff;
+  width: 5.6rem;
+  height: 2.8rem;
+  text-align: center;
+  padding-top: 0.4rem;
+  position: absolute;
+  top: 5rem;
+  left: 50%;
+  margin-left: -2.8rem;
+  -webkit-border-radius: 0.08rem;
+  border-radius: 0.08rem; }
+  .paySuccess img {
+    width: 1rem; }
+  .paySuccess p {
+    color: #030303;
+    font-size: 0.3rem;
+    padding-top: 0.42rem;
+    padding-bottom: 0.2rem; }
+
+.payFinish {
+  height: 2.4rem; }
+
+.xi_an {
+  padding: 0.4rem;
+  font-size: 0.3rem;
+  border-bottom: 0.02rem solid #EBEBEB;
+  background-color: #fff;
+  position: relative; }
+  .xi_an span {
+    position: absolute;
+    right: 0.6rem;
+    font-family: PingFangSC-Regular;
+    font-size: 0.28rem;
+    color: #6C7075;
+    letter-spacing: 0; }
+  .xi_an .right_icon {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.5rem;
+    height: 0.4rem; }
+
+.xi_an_detail {
+  margin-top: 0.4rem;
+  border-top: 0.02rem solid #EBEBEB; }
+  .xi_an_detail p {
+    font-family: PingFangSC-Regular;
+    font-size: 0.3rem;
+    color: #6C7075;
+    letter-spacing: 0;
+    line-height: 0.4rem;
+    margin-top: 0.2rem; }
+
+.exam_title {
+  font-family: PingFangSC-Medium;
+  font-size: 0.36rem;
+  color: #030303;
+  letter-spacing: 0;
+  line-height: 0.36rem;
+  padding: 0.4rem;
+  margin-top: 0.8rem;
+  font-weight: bold; }
+
+.exam_link {
+  background: #FFFFFF;
+  border-top: 0.02rem solid rgba(203, 203, 204, 0.8);
+  border-bottom: 0.02rem solid rgba(203, 203, 204, 0.8);
+  padding: 0.2rem 0.4rem 0.7rem 0.4rem;
+  font-family: PingFangSC-Regular;
+  font-size: 0.28rem;
+  color: #8C9095;
+  letter-spacing: 0.010rem;
+  line-height: 0.5rem; }
+
+.exam_copy {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -webkit-justify-content: space-around;
+  -ms-flex-pack: distribute;
+  justify-content: space-around; }
+  .exam_copy span {
+    background: #00A874;
+    -webkit-border-radius: 0.04rem;
+    border-radius: 0.04rem;
+    width: 3.2rem;
+    height: 0.8rem;
+    margin-top: 0.4rem;
+    margin-bottom: 1.2rem;
+    line-height: 0.8rem;
+    text-align: center;
+    font-family: PingFangSC-Regular;
+    font-size: 0.3rem;
+    color: #FFFFFF;
+    letter-spacing: 0.018rem; }
+
+.qr {
+  overflow: hidden;
+  font-family: PingFangSC-Regular;
+  height: 7.6rem;
+  width: 100%; }
+  .qr .qr_title {
+    text-align: center;
+    margin-top: 0.54rem;
+    font-size: 0.36rem;
+    color: #1E2126;
+    letter-spacing: 0.024px; }
+  .qr .qr_code {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    width: 6rem;
+    margin: 0.3rem auto; }
+    .qr .qr_code span {
+      display: block;
+      margin-left: 0.1rem;
+      background: #F0F0F0;
+      -webkit-border-radius: 0.04rem;
+      border-radius: 0.04rem;
+      text-align: center;
+      height: 0.7rem;
+      line-height: 0.7rem;
+      width: 0.5rem;
+      font-size: 0.36rem;
+      color: #00A874;
+      letter-spacing: 0; }
+  .qr .qr_c_title {
+    margin: 0.3rem auto;
+    font-size: 0.24rem;
+    color: #919191;
+    letter-spacing: 0;
+    text-align: center; }
+  .qr .qr_copy {
+    font-size: 0.28rem;
+    color: #FFFFFF;
+    letter-spacing: 0.014rem;
+    text-align: center;
+    width: 3rem;
+    height: 0.68rem;
+    line-height: 0.68rem;
+    background: #00A874;
+    -webkit-border-radius: 0.2rem;
+    border-radius: 0.2rem;
+    margin: 0.55rem auto;
+    display: block; }
+  .qr .qr_small {
+    width: 2.7rem;
+    height: 2.7rem;
+    margin: 0.55rem auto; }
+    .qr .qr_small img {
+      width: 100%;
+      height: 100%; }

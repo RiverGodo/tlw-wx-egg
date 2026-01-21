@@ -1,0 +1,140 @@
+html, body {
+  height: 100%;
+  width: 100%; }
+
+.outSide {
+  height: 100%;
+  width: 100%; }
+  .outSide .top {
+    height: 2rem; }
+  .outSide .content {
+    width: 16rem;
+    margin: 1.6rem auto;
+    overflow-x: hidden;
+    background: #fff;
+    -webkit-border-radius: 0.5rem;
+    border-radius: 0.5rem;
+    text-align: center; }
+    .outSide .content .title img {
+      width: 13rem;
+      margin-top: 1.5rem; }
+    .outSide .content .avatar img {
+      width: 6rem; }
+    .outSide .content .name {
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 1rem 0; }
+    .outSide .content .center {
+      font-size: 0.6rem; }
+      .outSide .content .center .address, .outSide .content .center .lesson, .outSide .content .center .times {
+        width: 11rem;
+        height: 1.5rem;
+        border: 2px solid #000;
+        line-height: 1.5rem;
+        margin-left: 1rem;
+        background: rgba(35, 193, 204, 0.34);
+        text-align: left; }
+      .outSide .content .center .address {
+        position: relative; }
+      .outSide .content .center #addresslineLeft {
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 2.3rem;
+        height: 2px;
+        background: #000;
+        -webkit-transform-origin: 0 0;
+        -ms-transform-origin: 0 0;
+        transform-origin: 0 0;
+        -webkit-transform: rotate(30deg);
+        -ms-transform: rotate(30deg);
+        transform: rotate(30deg); }
+      .outSide .content .center #addresslineRight {
+        position: absolute;
+        right: -2.3rem;
+        bottom: -2px;
+        width: 2.4rem;
+        height: 2px;
+        background: #000;
+        -webkit-transform-origin: 0 0;
+        -ms-transform-origin: 0 0;
+        transform-origin: 0 0;
+        -webkit-transform: rotate(27deg);
+        -ms-transform: rotate(27deg);
+        transform: rotate(27deg); }
+      .outSide .content .center .lesson {
+        text-align: center;
+        margin-left: 3rem;
+        margin-top: 1rem;
+        position: relative; }
+      .outSide .content .center #lessonlineLeft {
+        position: absolute;
+        left: 0rem;
+        bottom: -2px;
+        width: 2.3rem;
+        height: 2px;
+        background: #000;
+        -webkit-transform-origin: 0 100%;
+        -ms-transform-origin: 0 100%;
+        transform-origin: 0 100%;
+        -webkit-transform: rotate(155deg);
+        -ms-transform: rotate(155deg);
+        transform: rotate(155deg); }
+      .outSide .content .center #lessonlineRight {
+        position: absolute;
+        right: -1.2rem;
+        bottom: -2px;
+        width: 1.2rem;
+        height: 2px;
+        background: #000;
+        -webkit-transform-origin: 0 100%;
+        -ms-transform-origin: 0 100%;
+        transform-origin: 0 100%;
+        -webkit-transform: rotate(62deg);
+        -ms-transform: rotate(62deg);
+        transform: rotate(62deg); }
+      .outSide .content .center .times {
+        height: 3rem;
+        margin-left: 1rem;
+        width: 13.5rem;
+        margin-top: 1rem;
+        text-align: center;
+        font-size: 0.6rem; }
+        .outSide .content .center .times span {
+          display: block;
+          width: 100%; }
+    .outSide .content .evaluate {
+      width: 13.5rem;
+      margin: 0 auto;
+      text-align: left;
+      font-size: 0.7rem;
+      padding-bottom: 2rem; }
+      .outSide .content .evaluate p {
+        padding: 1rem 0 0.5rem 0; }
+      .outSide .content .evaluate div {
+        border: 2px solid #23c2cc;
+        height: 4rem; }
+      .outSide .content .evaluate .for_pro {
+        border: none; }
+        .outSide .content .evaluate .for_pro .pro {
+          height: 4rem;
+          width: 13.5rem;
+          display: block;
+          border: 2px solid #23c1cc; }
+          .outSide .content .evaluate .for_pro .pro .pro_img {
+            height: 2rem;
+            border: none; }
+            .outSide .content .evaluate .for_pro .pro .pro_img img {
+              width: 2rem;
+              margin-top: 0.5rem;
+              margin-left: 1rem;
+              float: left; }
+            .outSide .content .evaluate .for_pro .pro .pro_img span {
+              float: left;
+              margin-top: 1rem;
+              margin-left: 0.7rem; }
+          .outSide .content .evaluate .for_pro .pro .for_pro_p {
+            float: left;
+            width: 10rem;
+            padding: 0;
+            color: #666; }

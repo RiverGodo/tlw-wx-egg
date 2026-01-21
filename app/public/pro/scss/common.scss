@@ -1,0 +1,23 @@
+@import '_mixins';
+@import '_config';
+
+@import '_global';
+//includes
+@import 'includes/_header';
+@import 'includes/_footer';
+.top-bar{
+    min-height: 40px;
+    background: gray;
+    color: white;
+}
+.nav-bar{
+    min-height: 50px;
+}
+.panel{
+    min-height: 200px;
+    text-align: center;
+}
+.tuiguang{
+    min-height: 80px;
+    text-align: center;    
+}

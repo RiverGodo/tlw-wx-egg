@@ -1,0 +1,152 @@
+html,body{
+    height: 100%;
+    width: 100%; 
+}
+.outSide{
+    height: 100%;
+    width: 100%;
+    .top{
+        height: 2rem;
+    }
+    .content{
+        width: 16rem;
+        margin: 1.6rem auto;
+        overflow-x: hidden;
+        background: #fff;
+        border-radius: 0.5rem;
+        text-align: center;
+        .title{
+            img{
+                width: 13rem;
+                margin-top: 1.5rem;
+            }
+        }
+        .avatar{
+            img{
+                width: 6rem;
+            }
+        }
+        .name{
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 1rem 0;
+        }
+        .center{
+            font-size: 0.6rem;
+            .address,.lesson,.times{
+                width: 11rem;
+                height: 1.5rem;
+                border: 2px solid #000;
+                line-height: 1.5rem;
+                margin-left: 1rem;
+                background: rgba(35,193,204,0.34);
+                text-align: left;
+            }
+            .address{
+                position: relative;
+            }
+            #addresslineLeft{
+                position: absolute;
+                left: 0;
+                bottom:-2px;
+                width: 2.3rem;
+                height: 2px;
+                background: #000;
+                transform-origin: 0 0;
+                transform: rotate(30deg);
+            }
+            #addresslineRight{
+                position: absolute;
+                right: -2.3rem;
+                bottom:-2px;
+                width: 2.4rem;
+                height: 2px;
+                background: #000;
+                transform-origin: 0 0;
+                transform: rotate(27deg);
+            }
+            .lesson{
+                text-align: center;
+                margin-left: 3rem;
+                margin-top: 1rem;
+                position: relative;
+            }
+            #lessonlineLeft{
+                position: absolute;
+                left: 0rem;
+                bottom:-2px;
+                width: 2.3rem;
+                height: 2px;
+                background: #000;
+                transform-origin: 0 100%;
+                transform: rotate(155deg);
+            }
+            #lessonlineRight{
+                position: absolute;
+                right: -1.2rem;
+                bottom:-2px;
+                width: 1.2rem;
+                height: 2px;
+                background: #000;
+                transform-origin: 0 100%;
+                transform: rotate(62deg);
+            }
+            .times{
+                height: 3rem;
+                margin-left: 1rem;
+                width: 13.5rem;
+                margin-top: 1rem;
+                text-align: center;
+                font-size: 0.6rem;
+                span{
+                    display: block;width: 100%;
+                }
+            }
+        }
+        .evaluate{
+            width: 13.5rem;
+            margin: 0 auto;
+            text-align: left;
+            font-size: 0.7rem;
+            padding-bottom: 2rem;
+            p{
+                padding: 1rem 0 0.5rem 0;
+            }
+            div{
+                border: 2px solid #23c2cc;
+                height: 4rem;;
+            }
+            .for_pro{
+                border: none;
+                .pro{
+                    height: 4rem;
+                    width: 13.5rem;
+                    display: block;
+                    border: 2px solid #23c1cc;
+                    .pro_img{
+                        height: 2rem;
+                        border: none;
+                        img{
+                            width: 2rem;
+                            margin-top: 0.5rem;
+                            margin-left: 1rem;
+                            float: left;
+                        }
+                        span{
+                            float: left;
+                            margin-top: 1rem;
+                            margin-left: 0.7rem;
+                        }
+                        
+                    }
+                    .for_pro_p{
+                            float: left;
+                            width: 10rem;
+                            padding: 0;
+                            color: #666;
+                    }
+                }
+            }
+        }
+    }
+}

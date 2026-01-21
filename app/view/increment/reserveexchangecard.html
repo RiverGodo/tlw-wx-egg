@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel='stylesheet' href='/css/increment/reserveexchangecard.css' />
+    <title>图书押题卷预订卡兑换系统</title>
+
+    <link rel="stylesheet" href="/css/total/city.css">
+    <link rel="stylesheet" type="text/css" href="/css/increment/mobileSelect.css">
+    <link rel="stylesheet" href="/css/vue_component.css">
+    <% include ../component/common_meta.html %>
+</head>
+
+<body>
+    <% include ../component/common_loading.html %>
+    <div id="app" v-cloak>
+        <tips-modal :is-show="this.paysuccess" ref="references" :page-type="pagetype"></tips-modal>
+        <div onclick="hidewind()" style="display: none;" id="paysuc" class="pay_suc">
+            <div style="display: none;" id="paysucc" class="pay_suc_main">
+                <img src="/img/volume/modal/success.png" alt="">
+                <p>支付成功</p>
+            </div>
+            <div style="display: none;" id="payfalse" class="pay_suc_main">
+                <img src="/img/volume/modal/feil.png" alt="">
+                <p>支付失败</p>
+            </div>
+        </div>
+        <div class="exchange">
+            <div id="authheader"
+                style="background: url('/img/increment/authheader.png') no-repeat; background-size: 100%;display: none;"
+                class="auth_header">
+                <div class="auth_header_main">
+                    <div class="left">
+                        <img src="<%=avatar%>" alt="">
+                    </div>
+                    <p class="title"><%=name%></p>
+                </div>
+            </div>
+
+            <div style="display: none;" id="exchangesuccess" class="exchange_success">
+                <div class="exchange_success_top">
+                    <img class="card_top" src="/img/increment/activationsuccesspageproductmap.png" alt="">
+                    <div class="exchange_success_top_right">
+                        <p class="title">2020高考命题预测与题临考押题卷【<%=typedata.versionOrder.data.version_list[0].name%>版】</p>
+                        <div class="exchange_success_top_right_end">
+                            <img src="/img/increment/successactive.png" alt="">
+                            <p>兑换成功</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="newshare">
+                    <img style="width: 4rem;margin: 0 auto;display: block;" src="/img/increment/newimg/wxercode.jpg" alt="">
+                    <p style="font-size: 0.3rem;line-height: 0.44rem;text-align: center;">如需购买【命题人密卷】-真正的考前最后一套卷</br>（电子版无需邮寄）</br>请扫码添加老师微信即可购买</p>
+                </div>
+                <% if(orderuserdata != 0){ %>
+                    <div class="user_desc">
+                        <div class="user_desc_top">
+                            <img src="/img/increment/address.png" alt="">
+                            <p class="name"><%=orderuserdata.consignee%></p>
+                            <p class="phonnumber"><%=orderuserdata.phone%></p>
+                        </div>
+                        <p class="user_desc_end"><%=orderuserdata.address%></p>
+                    </div>
+                <% } %>
+                <% if(orderData.orderData.data.order_list.length != 0){ %>
+                    <div class="pay_desc">
+                    <div class="pay_single">
+                        <p class="left">支付金额：</p>
+                        <p class="right">¥<%=orderData.orderData.data.order_list[0].order_price%></p>
+                    </div>
+                    <div class="pay_single">
+                        <p class="left">运费：</p>
+                        <p class="right">¥0.00</p>
+                    </div>
+                    <div class="pay_single">
+                        <p class="left">支付方式：</p>
+                        <p class="right">微信支付</p>
+                    </div>
+                    <div class="pay_single">
+                        <p class="left">订单编号：</p>
+                        <p class="right"><%=orderData.orderData.data.order_list[0].order_id%></p>
+                    </div>
+                    <div class="pay_single">
+                        <p class="left">兑换时间：</p>
+                        <p class="right"><%=ordertime%></p>
+                    </div>
+                </div>
+                <% } %>
+                <div class="logistics">
+                    <div class="logistics_top">
+                        <img src="/img/increment/time.png" alt="">
+                        <p class="desc">待发货</p>
+                        <div onclick="handleConsultation()" class="lineserve">
+                            <p>联系客服</p>
+                        </div>
+                    </div>
+                    <p class="logistics_end">发货时间：2020-01-04</p>
+                </div>
+                <div class="win">
+                    <div class="win_block">
+                        <div class="application"><span class="icon_left"></span>实物产品<span class="icon_right"></span>
+                        </div>
+                        <template v-for="item in win_sw">
+                            <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                        </template>
+                    </div>
+                    <div class="win_block">
+                        <div class="application"><span class="icon_left"></span>线上服务<span class="icon_right"></span>
+                        </div>
+                        <template v-for="item in win_service">
+                            <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                        </template>
+                        <img style="width: 4rem;display: block; margin: 0 auto;margin-top: 0.4rem;" src="/img/increment/newimg/newercode.png" alt="">
+                    </div>
+                    <div class="win_block">
+                        <div class="ques">如何获取押题卷线上内容？</div>
+                        <div class="detail">扫描下方二维码，进入公众号，点击弹出的模板消息，进入“图书教育小程序”图书增值页面，页面内显示您获得的押题卷线上内容。</div>
+                        <div class="qcord">
+                            <img class="user_qcode" src="/img/volume/win/qcode.png">
+                            <img class="fingerprint" src="/img/volume/win/fingerprint.png">
+                            <span>长按识别二维码</span>
+                        </div>
+                    </div>
+                    <div class="win_block">
+                        <div class="application"><span class="icon_left"></span>线上资料<span class="icon_right"></span>
+                        </div>
+                        <template v-for="item in win_material">
+                            <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                        </template>
+                    </div>
+                    <div class="win_block">
+                        <div class="application"><span class="icon_left"></span>家长权益<span class="icon_right"></span>
+                        </div>
+                        <div class="small_character">志愿填报家长预习卡</div>
+                        <div class="account">账号：12989310301</div>
+                        <div class="account">密码：12989310301</div>
+                        <div class="qcord">
+                            <img class="user_qcode" src="/img/volume/win/qcode.png">
+                            <img class="fingerprint" src="/img/volume/win/fingerprint.png">
+                            <span>长按识别二维码</span>
+                        </div>
+                        <div class="detail">
+                            使用说明：识别二维码，跳转生涯志愿帮微信公众号后，点击“我的”，点击“开通VIP”，选择“激活VIP卡”，输入卡号及密码，点击“激活会员卡”，显示激活成功后，即成功激活，立即享受志愿填报服务。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="exchangeinfo" class="exchange_info">
+            <div class="exchange_info_top">
+                <img src="/img/increment/activetsetpaper.png" alt="">
+                <p>2020高考命题预测与题临考押题卷【{{typename}}】</p>
+            </div>
+            <div class="single_block">
+                <p class="dangers">注：请认真填写此页面的收货信息，不填写或错误填写将无法收到押题卷！</p>
+                <div class="single_block_title">
+                    <p>选择试卷类型</p>
+                </div>
+                <div class="input_btn_main">
+                    <div class="input_btn">
+                        <div class="selectblock_title">
+                            <p class="star">*</p>
+                            <p class="name">卷区：</p>
+                        </div>
+                        <div id="select_version" class="selectblock">
+                            <p>请选择卷区</p>
+                            <img src="/img/increment/rightarrow.png" alt="">
+                        </div>
+                    </div>
+                    <div class="input_btn">
+                        <div class="selectblock_title">
+                            <p class="star">*</p>
+                            <p class="name">学科：</p>
+                        </div>
+                        <div id="subject_arr" class="selectblock">
+                            <p>请选择学科</p>
+                            <img src="/img/increment/rightarrow.png" alt="">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="single_block">
+                <div class="single_block_title">
+                    <p>填写收货信息</p>
+                </div>
+                <p class="dangers">注：2020图书押题卷将于2020年5月发货，如居住地点不稳定，请填写合适的收货地址。</p>
+                <div class="selectblock_title">
+                    <p class="star">*</p>
+                    <p class="name">收件人：</p>
+                    <input onclick="onfuc()" onblur="blurfuc()" type="text" id="consignee" placeholder="请输入收件人姓名">
+                </div>
+                <div class="selectblock_title">
+                    <p style="margin-left: auto;" class="name">微信号：</p>
+                    <input onclick="onfuc()" onblur="blurfuc()" type="text" id="wx" placeholder="请输入微信">
+                </div>
+                <div class="selectblock_title">
+                    <p class="star">*</p>
+                    <p class="name">手机号：</p>
+                    <input onclick="onfuc()" onblur="blurfuc()" type="text" id="phone" placeholder="请输入手机号">
+                </div>
+                <div class="input_btn">
+                    <div class="selectblock_title">
+                        <p class="star">*</p>
+                        <p class="name">地区：</p>
+                    </div>
+                    <div id="code_address" class="selectblock">
+                        <p>请选择所在地区</p>
+                        <img src="/img/increment/rightarrow.png" alt="">
+                    </div>
+                </div>
+                <div class="selectblock_title">
+                    <p class="star">*</p>
+                    <p class="name">地址：</p>
+                    <textarea onclick="onfuc()" onblur="blurfuc()" id="address"
+                        placeholder="请输入详细地址，如街道、小区、门牌号等"></textarea>
+                </div>
+            </div>
+            <div class="single_block">
+                <div class="single_block_title">
+                    <p>支付信息</p>
+                </div>
+                <div class="single_block_pay">
+                    <div class="single_block_pay_single">
+                        <p class="desc">价格：</p>
+                        <p class="paynumber">¥ {{price}}</p>
+                    </div>
+                    <% if(coupon == 1){ %>
+                    <div class="single_block_pay_single center">
+                        <p class="desc">优惠券：</p>
+                        <p class="paynumber red">- ¥ {{discount}}</p>
+                    </div>
+                    <div class="single_block_pay_single">
+                        <p class="desc">支付价格：</p>
+                        <p class="paynumber red">¥ {{realprice}}</p>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+            <div class="exchange_info_btn">
+                <div class="exchange_info_btn_left">
+                    <p class="desc">待支付：</p>
+                    <p class="paynumber">¥{{realprice}}</p>
+                </div>
+                <div class="exchange_info_btn_right">
+                    <p @click="handleExchange()">确认支付</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/city.js"></script>
+<script src="https://jic.talkingdata.com/app/h5/v1?appid=BB76658DE86D4C6FAC53D5AB1AD6E616&vc=1.0"></script>
+<script src="/js/number.js"></script>
+<% include ../component/common_select.html %>
+<% include ../component/component/get-win-item.html %>
+<script>
+    let codes = ''
+    var userinfo = {}
+    let citynumber = 0
+
+    var app = new Vue({
+        el: '#app',
+        data: {
+            ceshi: 123,
+            paysuccess: false,
+            pagetype: 2,
+            win_sw: [{
+                    info: "2020年3月8日发货",
+                    intro: "",
+                    content: [
+                        "临考押题重难点卷套装"
+                    ]
+                },
+                {
+                    info: "2020年3月28日发货",
+                    intro: "",
+                    content: [
+                        "临考押题易错点卷套装"
+                    ]
+                },
+                {
+                    info: "2020年5月8日发货",
+                    intro: "",
+                    content: [
+                        "押题卷（A/B卷）每科2套，共8套",
+                        "标题答题卡8张",
+                        "答案全能解析手册",
+                        "高考命题解题方法手册",
+                        "高考阅卷评分标准及解题攻略",
+                        "高考命题逻辑与图·知识图谱",
+                        "高考命题规律与学·重难点手册",
+                        "高考命题规律与学·易错点手册",
+                        "临考急救单词卡",
+                        "临考15天必背4页纸",
+                        "状元福卡"
+                    ]
+                },
+            ],
+            win_service: [{
+                    info: "兑换成功后立即获得",
+                    intro: "领取说明：图书增值页面，添加老师微信，进群获得",
+                    content: [
+                        "语数英特训营"
+                    ]
+                },
+                {
+                    info: "2020年3月28日上线",
+                    intro: "领取说明：图书增值页面，添加老师微信，进群获得",
+                    content: [
+                        "英语作文批改权益5篇",
+                        "语文作文批改权益5篇"
+                    ]
+                },
+                {
+                    info: "2020年5月10日上线",
+                    intro: "领取说明：图书增值页面，添加老师微信，进群获得",
+                    content: [
+                        "语数英在线答疑辅导"
+                    ]
+                }
+            ],
+            win_material: [{
+                info: "兑换成功后立即获得",
+                intro: "领取说明：方法1，图书增值页面，点击“图书会员plus”进入英语提分快小程序，获得图书会员plus；方法2，兑换成功后，微信搜索“英语提分快小程序”，进入后，直接获得图书会员plus。",
+                content: [
+                    "图书会员Plus1年"
+                ]
+            }, {
+                info: "2020年3月18日上线",
+                intro: "领取说明：本页面最下方，资料下载区，点击即可下载或发送到邮箱",
+                content: [
+                    "语文、英语考前必背范文"
+                ]
+            }, {
+                info: "2020年5月8日上线",
+                intro: "领取说明：图书增值页面，点击“在线测评”按钮，跳转测评系统即可开始诊断。",
+                content: [
+                    "个性化诊断报告"
+                ]
+            }, {
+                info: "2020年5月10日上线",
+                intro: "领取说明：图书增值页面，点击“临考押题分析课语数英三科”，可直接在线观看课程。",
+                content: [
+                    "语数英临考押题分析课"
+                ]
+            }, {
+                info: "2020年5月18日上线",
+                intro: "领取说明：图书增值页面，点击“考前抢分课语数英”，可直接在线观看课程。",
+                content: [
+                    "语数英考前抢分课"
+                ]
+            }, {
+                info: "2020年5月27日上线",
+                intro: "领取说明：图书增值页面，点击“命题人密卷提取卡”，可直接下载。",
+                content: [
+                    "命题人密卷提取卡"
+                ]
+            }],
+            typedata: ['', '', '高级版', '超级版', '全能版', '决胜版'],
+            typename: "",
+            realtypedata: JSON.parse('<%- JSON.stringify(realtypedata.versionOrder.data.version_list) %>'),
+            price: 0,
+            realprice: 0,
+            discount: 0,
+            realcoupon: 0
+        },
+        mounted() {
+            for (let i = 0; i < this.realtypedata.length; i++) {
+                if (this.realtypedata[i].id == parseInt('<%=types%>')) {
+                    this.typename = this.realtypedata[i].name
+                    this.price = this.realtypedata[i].price
+                    if (parseInt('<%=coupon%>') == 1) {
+                        switch (this.realtypedata[i].id) {
+                            case 2:
+                                this.realprice = accSub(this.realtypedata[i].price, 20)
+                                this.discount = 20
+                                this.realcoupon = 1
+                                break;
+                            case 3:
+                                this.realprice = accSub(this.realtypedata[i].price, 50)
+                                this.discount = 50
+                                this.realcoupon = 2
+                                break;
+                            case 4:
+                                this.realprice = accSub(this.realtypedata[i].price, 70)
+                                this.discount = 70
+                                this.realcoupon = 3
+                                break;
+                            case 5:
+                                this.realprice = accSub(this.realtypedata[i].price, 100)
+                                this.discount = 100
+                                this.realcoupon = 4
+                                break;
+                        }
+                    } else {
+                        this.realprice = this.realtypedata[i].price
+                    }
+                }
+            }
+        },
+        methods: {
+            handleExchange() {
+                TDAPP.onEvent("预订卡兑换页点击确认激活按钮");
+                const vial_arr = ['wx', 'phone', 'address', 'code_address', 'consignee', 'select_version',
+                    'subject_arr'
+                ];
+                const vial_arr2 = ['select_version', 'subject_arr']
+                if (!(/^[1][3,4,5,6,7,8,9][0-9]{9}$/.test(document.getElementById("phone").value)) || document
+                    .getElementById("phone").value == '') {
+                    alert('请填写正确的手机号')
+                    return false;
+                }
+                if (document.getElementById("address").value == '') {
+                    alert('请填写详细地址')
+                    return false;
+                }
+                if (document.getElementById("consignee").value == '') {
+                    alert('请填写收货人')
+                    return false;
+                }
+                if (document.getElementById("subject_arr").getElementsByTagName('p').length == 1) {
+                    alert('请选择学科数组')
+                    return false;
+                }
+                if (document.getElementById("select_version").getElementsByTagName('p').length == 1) {
+                    alert('请选择卷区信息')
+                    return false;
+                }
+                if (document.getElementById("code_address").getElementsByTagName('p').length == 1) {
+                    alert('请选择地址')
+                    return false;
+                }
+                for (let i = 0; i < vial_arr.length; i++) {
+                    userinfo[vial_arr[i].toString()] = document.getElementById(vial_arr[i].toString()).value
+                }
+                for (let p = 0; p < vial_arr2.length; p++) {
+                    userinfo[vial_arr2[p].toString()] = document.getElementById(vial_arr2[p].toString())
+                        .innerHTML
+                }
+                userinfo['code_address'] = citynumber
+                document.getElementById('loadingback').style.display = "block"
+                axios.post('/dealActivation', {
+                    no: parseInt('<%= no %>'),
+                    vid: parseInt('<%= types %>'),
+                    uid: 0,
+                    price: 0,
+                    type: 1,
+                    coupon: this.realcoupon,
+                    oprice: this.price,
+                    nprice: this.realprice,
+                    user:userinfo
+                }).then(res2 => {
+                    if (res2.data.activaInfo.dealVation.res_code == 1) {
+                        if ('<%= uid%>' == 789780) {
+                            res2.data.activaInfo.dealVation.data.token = '<%=token %>'
+                            axios.post('http://api.tledu100.com/exam_signup/api/v2/dealerActivation/wxPayTest',res2.data.activaInfo.dealVation.data).then(res3 => {
+                                if (res3.data.res_code == 1) {
+                                    this.testPay()
+                                }else{
+                                    document.getElementById('loadingback').style.display = "none"
+                                    alert(res3.data.msg)
+                                }
+                            })
+                        }else{
+                            payWX(res2.data.activaInfo.dealVation.data.pay_params)
+                        }
+                    } else {
+                        document.getElementById('loadingback').style.display = "none"
+                        alert(res2.data.activaInfo.dealVation.msg)
+                    }
+                })
+
+            },
+            testPay(){
+                document.getElementById('exchangeinfo').style.display = "none"
+                document.getElementById('exchangesuccess').style.display = "block"
+                window.location.href = "/ts?n=<%=no%>"
+            }
+        },
+    })
+
+    <% if(exchange == 1){ %>
+        document.getElementById('exchangeinfo').style.display = "none" 
+        document.getElementById('authheader').style.display = "block"
+        document.getElementById('exchangesuccess').style.display = "block"
+        TDAPP.onEvent("进入预订卡兑换成功页");
+    <% }else{ %>
+        TDAPP.onEvent("进入预订卡兑换页");
+    <% } %>
+
+
+
+    let inputfuc = 0
+
+    function onfuc() {
+        inputfuc = 1
+    }
+
+    function blurfuc() {
+        inputfuc = 0
+        setTimeout(function () {
+            if (inputfuc == 0) {
+                checkWxScroll()
+            }
+        }, 200)
+    }
+
+    function checkWxScroll() {
+        var ua = navigator.userAgent.toLowerCase();
+        var u = navigator.userAgent.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+        if (ua.match(/MicroMessenger/i) == 'micromessenger' && !!u) {
+            var currentPosition, timer;
+            var speed = 0; //页面滚动距离
+            timer = setInterval(function () {
+                currentPosition = document.documentElement.scrollTop || document.body.scrollTop;
+                currentPosition -= speed;
+                window.scrollTo(0, currentPosition); //页面向上滚动
+                currentPosition += speed; //speed变量
+                window.scrollTo(0, currentPosition); //页面向下滚动
+                clearInterval(timer);
+            }, 1);
+        }
+    }
+
+    function payWX(res3) {
+        if (typeof WeixinJSBridge == "undefined") {
+            if (document.addEventListener) {
+                document.addEventListener('WeixinJSBridgeReady', onBridgeReady, false);
+            } else if (document.attachEvent) {
+                document.attachEvent('WeixinJSBridgeReady', onBridgeReady);
+                document.attachEvent('onWeixinJSBridgeReady', onBridgeReady);
+            }
+        } else {
+            this.onBridgeReady(res3);
+        }
+    }
+
+    function onBridgeReady(res2) {
+        var vm = this
+        let p = {
+            "appId": res2.appId, //公众号名称，由商户传入     
+            "timeStamp": res2.timeStamp, //时间戳，自1970年以来的秒数     
+            "nonceStr": res2.nonceStr, //随机串     
+            "package": res2.package,
+            "signType": "MD5", //微信签名方式：     
+            "paySign": res2.paySign //微信签名 
+        };
+        WeixinJSBridge.invoke(
+            'getBrandWCPayRequest', p,
+            function (res) {
+                if (res.err_msg == "get_brand_wcpay_request:ok") {
+                    TDAPP.onEvent("预订卡兑换页支付成功");
+                    document.getElementById('paysuc').style.display = "block"
+                    document.getElementById('paysucc').style.display = "block"
+                        if (res.data.voucherData.voucherData.res_code == -1) {
+                            if (res.data.voucherData.voucherData.data != -1) {
+                                document.getElementById('loadingback').style.display = "none"
+                                alert(res.data.voucherData.voucherData.msg)
+                            }
+                        } else {
+                            document.getElementById('exchangeinfo').style.display = "none"
+                            document.getElementById('exchangesuccess').style.display = "block"
+                            window.location.href = "/ts?n=<%=no%>"
+                        }
+                } else {
+                    TDAPP.onEvent("预订卡兑换页支付失败");
+                    document.getElementById('loadingback').style.display = "none"
+                    document.getElementById('paysuc').style.display = "block"
+                    document.getElementById('payfalse').style.display = "block"
+                }
+            }
+        );
+    }
+
+    var mobileSelect1 = new MobileSelect({
+        trigger: '#select_version',
+        title: '请选择卷区',
+        wheels: [{
+            data: [
+                "全国I卷", "全国II卷,全国III卷"
+            ]
+        }],
+        position: [0] //Initialize positioning
+    });
+    var mobileSelect2 = new MobileSelect({
+        trigger: '#subject_arr',
+        title: '请选择学科',
+        wheels: [{
+            data: ['文科', '理科']
+        }],
+        position: [0] //Initialize positioning
+    });
+    var citydata = getCityData()
+    var mobileSelect3 = new MobileSelect({
+        trigger: '#code_address',
+        title: '请选择地址',
+        wheels: [{
+            data: citydata
+        }],
+        keyMap: {
+            id: "code",
+            value: "name",
+            childs: "children"
+        },
+        callback: function (code, data) {
+            citynumber = data[data.length - 1].code
+            console.log(citynumber)
+        }
+    });
+
+    function hidewind() {
+        document.getElementById('paysuc').style.display = "none"
+    }
+
+    function handleConsultation() {
+        // window.location.href = "https://cschat-ccs.aliyun.com/index.htm?tntInstId=_1BRUMCe&scene=SCE00003729"
+        TDAPP.onEvent("预订卡兑换页联系客服按钮");
+        window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020预订卡已付费"
+    }
+</script>
+
+</html>

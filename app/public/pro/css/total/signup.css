@@ -1,0 +1,770 @@
+.bgPhone {
+  font-size: 0.48rem;
+  padding-top: 1rem;
+  position: relative; }
+  .bgPhone p {
+    padding-bottom: 0.84rem;
+    text-align: center;
+    color: #030303; }
+  .bgPhone span {
+    position: relative;
+    left: 0.23rem;
+    top: 0.5rem;
+    font-size: 0.32rem;
+    color: #00A874; }
+  .bgPhone .input_phone {
+    width: 6.7rem;
+    margin: 0 auto; }
+  .bgPhone .phone {
+    width: 6.7rem;
+    border: none;
+    border-bottom: 0.02rem solid #ccc;
+    padding-left: 1rem;
+    background-color: transparent;
+    margin-bottom: 1rem;
+    font-size: 0.32rem;
+    padding-bottom: 0.32rem;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    outline: none; }
+  .bgPhone .sendBtn {
+    font-size: 0.32rem;
+    display: block;
+    background-color: #00A874;
+    border: none;
+    margin-top: 0.6rem;
+    width: 6.7rem;
+    height: 0.84rem;
+    margin: 0 auto;
+    -webkit-border-radius: 0.08rem;
+    border-radius: 0.08rem;
+    color: #fff;
+    opacity: 0.5;
+    outline: none; }
+
+.bgCode {
+  position: relative; }
+  .bgCode p {
+    font-size: 0.48rem;
+    text-align: center;
+    padding-top: 1rem;
+    padding-bottom: 0.4rem;
+    color: #030303; }
+  .bgCode .bgCodeText {
+    font-size: 0.28rem;
+    color: #8C9095;
+    text-align: center;
+    padding-bottom: 1.4rem; }
+  .bgCode span {
+    color: #00A874;
+    opacity: 0.5rem; }
+  .bgCode .virify_code {
+    position: absolute;
+    width: 100%;
+    height: 1rem;
+    margin: -1rem auto; }
+  .bgCode input {
+    border: none;
+    width: 6.4rem;
+    display: block;
+    margin: 0 auto;
+    z-index: 100;
+    position: relative;
+    opacity: 0;
+    color: #fff;
+    letter-spacing: 0.5rem;
+    padding-left: 0.4rem;
+    -webkit-appearance: none;
+    text-indent: -999em;
+    outline: none; }
+  .bgCode .dvCode {
+    width: 6.2rem;
+    height: 0.9rem;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-justify-content: space-around;
+    -ms-flex-pack: distribute;
+    justify-content: space-around;
+    margin: 0 auto; }
+    .bgCode .dvCode li {
+      width: 0.9rem;
+      border: 0.02rem solid #ccc;
+      height: 0.9rem;
+      text-align: center;
+      font-size: 0.7rem;
+      line-height: 0.9rem; }
+  .bgCode .loginEnterBtn {
+    border: none;
+    margin-top: 0.6rem;
+    margin: 0 auto;
+    width: 6rem;
+    height: 0.72rem;
+    -webkit-border-radius: 0.08rem;
+    border-radius: 0.08rem;
+    display: block;
+    background: #00A874;
+    font-size: 0.3rem;
+    color: #fff;
+    position: absolute;
+    top: 7rem;
+    left: 50%;
+    margin-left: -3rem;
+    opacity: 0.5; }
+
+.codeMode {
+  padding: 0.4rem 0.86rem;
+  width: 2.28rem;
+  background-color: #fff;
+  -webkit-box-shadow: 0rem 0rem 0.1rem 0rem #ccc;
+  box-shadow: 0rem 0rem 0.1rem 0rem #ccc;
+  margin: 0 auto;
+  -webkit-border-radius: 0.08rem;
+  border-radius: 0.08rem;
+  margin-top: 0.4rem; }
+  .codeMode p {
+    width: 2.28rem;
+    font-size: 0.36rem;
+    text-align: center;
+    color: #030303;
+    line-height: 0.5rem;
+    color: #030303; }
+
+.top {
+  height: 2.6rem;
+  padding: 0.4rem 0.24rem;
+  padding-left: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box; }
+  .top img {
+    float: left;
+    margin-right: 0.32rem;
+    width: 2rem;
+    height: 2rem;
+    padding-left: 0.4rem; }
+  .top .yd {
+    font-size: 0.36rem;
+    color: #030303;
+    margin-top: 0.1rem;
+    margin-bottom: 0.22rem;
+    line-height: 0.5rem;
+    font-weight: bold;
+    height: 1.3rem;
+    word-break: break-all; }
+  .top .price {
+    font-size: 0.28rem;
+    color: #030303;
+    font-weight: 400; }
+    .top .price span {
+      color: #F05153;
+      font-size: 0.32rem; }
+  .top .original_price {
+    color: #999;
+    position: absolute;
+    right: 0.6rem;
+    top: 2.06rem;
+    text-decoration: line-through; }
+
+.desc {
+  font-size: 0.28rem;
+  padding: 0.4rem;
+  line-height: 0.4rem;
+  color: #a5a0a0;
+  word-break: break-all; }
+
+.number {
+  height: 1.2rem;
+  padding-left: 0.4rem;
+  line-height: 0.8rem;
+  position: relative;
+  border-top: 0.02rem solid #EBEBEB; }
+  .number span {
+    font-size: 0.3rem;
+    letter-spacing: 0.02rem; }
+
+.num {
+  float: right;
+  position: absolute;
+  right: 0.8rem;
+  top: 0; }
+  .num .numChange {
+    width: 0.8rem;
+    height: 0.4rem;
+    display: inline-block;
+    background: #EEEEEE;
+    text-align: center;
+    line-height: 0.4rem; }
+  .num .num_add {
+    margin-right: 0.3rem;
+    color: #6C7075;
+    font-size: 0.5rem;
+    position: absolute;
+    top: 0.20rem;
+    right: -0.8rem; }
+  .num .num_reduce {
+    color: #6C7075;
+    position: relative;
+    right: -0.13rem;
+    top: 0.09rem;
+    font-size: 0.7rem; }
+
+.line {
+  height: 0.84rem;
+  background-color: #f5f5f5;
+  padding-left: 0.4rem;
+  font-size: 0.3rem;
+  color: #9B9B9B;
+  line-height: 0.84rem; }
+
+.infomation {
+  font-size: 0.3rem;
+  color: #030303; }
+  .infomation p {
+    height: 1.22rem;
+    line-height: 1.22rem;
+    padding-left: 0.4rem;
+    padding-right: 0.3rem; }
+  .infomation .right_icon {
+    position: absolute;
+    right: 1rem; }
+  .infomation .input_radio .radio_label {
+    margin-left: 0.28rem;
+    display: inline-block; }
+  .infomation .input_radio .radio_radio {
+    display: none; }
+  .infomation .input_radio .radio_radioInput {
+    background-color: #fff;
+    border: 0.04rem solid rgba(0, 0, 0, 0.15);
+    -webkit-border-radius: 100%;
+    border-radius: 100%;
+    display: inline-block;
+    height: 0.18rem;
+    margin-right: 0.2rem;
+    margin-top: -0.02rem;
+    vertical-align: middle;
+    width: 0.18rem;
+    line-height: 1; }
+  .infomation .input_radio .radio_radio:checked + .radio_radioInput:after {
+    background-color: #00A874;
+    -webkit-border-radius: 100%;
+    border-radius: 100%;
+    content: "";
+    display: inline-block;
+    height: 0.16rem;
+    margin-left: 0.01rem;
+    margin-top: -0.1rem;
+    width: 0.16rem;
+    position: relative;
+    top: -0.08rem; }
+  .infomation .input_radio .radio_checkbox.radio_radioInput, .infomation .input_radio .radio_radio:checked + .radio_checkbox.radio_radioInput:after {
+    -webkit-border-radius: 0;
+    border-radius: 0; }
+  .infomation .input_radio .radio_radio:checked + .radio_radioInput {
+    border: 0.04rem solid #00A874; }
+  .infomation img {
+    float: right;
+    margin-right: 0.1rem;
+    margin-top: 0.5rem;
+    vertical-align: middle;
+    width: 0.14rem; }
+
+.address {
+  position: relative; }
+  .address p {
+    font-size: 0.3rem;
+    font-weight: 700;
+    padding: 0.5rem 0.4rem;
+    height: 0;
+    line-height: 0; }
+  .address span {
+    display: block;
+    font-size: 0.26rem;
+    color: #6C7075;
+    line-height: 0.4rem;
+    padding: 0 0.4rem;
+    padding-bottom: 0.3rem; }
+  .address img {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.4rem; }
+
+.infor {
+  font-size: 0.3rem;
+  color: #030303;
+  padding-left: 0.4rem;
+  padding-bottom: 0.3rem;
+  padding-top: 0.6rem; }
+  .infor p {
+    padding-top: 0.48rem;
+    padding-bottom: 0.67rem; }
+  .infor input {
+    width: 70%;
+    height: 0.72rem;
+    padding-left: 0.2rem;
+    -webkit-appearance: none;
+    color: #9B9B9B;
+    border: 0.02rem solid #ddd;
+    -webkit-border-radius: 2px;
+    border-radius: 2px;
+    font-size: 0.3rem;
+    -webkit-appearance: none; }
+  .infor div {
+    margin-bottom: 0.3rem; }
+    .infor div label {
+      display: block;
+      float: left;
+      width: 1.5rem;
+      min-width: 0.9rem;
+      height: 0.72rem;
+      line-height: 0.72rem; }
+
+.payMode div {
+  border-bottom: 0.02rem solid #EBEBEB; }
+
+.payMode p {
+  font-size: 0.3rem;
+  color: #000000;
+  height: 1.02rem;
+  padding-left: 0.4rem;
+  line-height: 1.02rem;
+  letter-spacing: 1px; }
+
+.payMode .span {
+  display: block;
+  height: 1rem;
+  -webkit-border-radius: 0.02rem;
+  border-radius: 0.02rem;
+  font-size: 0.3rem;
+  color: #000000;
+  letter-spacing: 1px;
+  line-height: 1rem;
+  margin-left: 0.4rem; }
+  .payMode .span img {
+    vertical-align: middle;
+    width: 0.4rem; }
+
+.payMode .left {
+  border: none; }
+
+.payMode .right {
+  border: none;
+  color: #F16B31;
+  float: none; }
+
+.toggle {
+  color: #8C9095;
+  font-size: 0.28rem;
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
+  display: inline-block;
+  padding-left: 0.3rem;
+  margin-bottom: 1.5rem; }
+
+.typeMode {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.49); }
+  .typeMode img {
+    vertical-align: middle;
+    width: 0.36rem;
+    float: right;
+    margin-right: 0.58rem;
+    margin-top: 0.38rem; }
+
+.chooseType {
+  position: absolute;
+  bottom: 0;
+  background-color: #fff;
+  width: 100%; }
+  .chooseType .typeTop {
+    font-size: 0.36rem;
+    color: #030303;
+    letter-spacing: 0.6px;
+    text-align: center;
+    height: 1.36rem;
+    line-height: 1.36rem; }
+  .chooseType .juan {
+    height: 1rem;
+    padding-left: 0.51rem;
+    font-size: 0.3rem;
+    color: #030303;
+    line-height: 1rem;
+    background: #F5F5F5; }
+  .chooseType a {
+    display: block;
+    border: 0.02rem solid #00A874;
+    -webkit-border-radius: 0.08rem;
+    border-radius: 0.08rem;
+    width: 7.2rem;
+    height: 0.72rem;
+    line-height: 0.72rem;
+    text-align: center;
+    font-size: 0.3rem;
+    color: #00A874;
+    margin: 0 auto;
+    margin-bottom: 0.14rem;
+    text-decoration: none;
+    margin-top: 0.58rem; }
+
+.pay_info {
+  font-size: 0.3rem;
+  margin-bottom: 2rem;
+  height: 3.62rem;
+  padding-left: 0.4rem;
+  padding-right: 0.4rem; }
+  .pay_info p {
+    height: 0.82rem;
+    line-height: 0.82rem; }
+  .pay_info .goods_title {
+    float: left; }
+  .pay_info .goods_price {
+    float: right;
+    font-weight: 700; }
+  .pay_info .payInfo_line {
+    height: 0.01rem;
+    background: #EBEBEB; }
+
+.lxkf {
+  float: left;
+  text-align: center;
+  width: 100%;
+  color: #a5a0a0;
+  font-size: 0.26rem; }
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  font-size: 0.3rem;
+  padding-top: 0.1rem;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  background: #fff; }
+  footer .footerBorder {
+    border-top: 0.01rem solid #ccc;
+    padding-top: 0.035rem;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: row;
+    -ms-flex-direction: row;
+    flex-direction: row; }
+    footer .footerBorder button {
+      height: 0.8rem;
+      background: #00A874;
+      color: #fff;
+      -webkit-border-radius: 0.08rem;
+      border-radius: 0.08rem;
+      border: none; }
+    footer .footerBorder .replace {
+      -webkit-box-flex: 1;
+      -webkit-flex: 1;
+      -ms-flex: 1;
+      flex: 1;
+      background-color: #fff;
+      border: 0.02rem solid #BDBFC2;
+      margin-left: 0.38rem;
+      margin-right: 0.3rem;
+      color: #030303; }
+
+.mode {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7); }
+
+.pay_success, .pay_fail {
+  background-color: #fff;
+  width: 5.6rem;
+  text-align: center;
+  padding-top: 0.4rem;
+  position: absolute;
+  top: 5rem;
+  left: 50%;
+  margin-left: -2.8rem;
+  -webkit-border-radius: 0.08rem;
+  border-radius: 0.08rem; }
+
+.pay_success img {
+  width: 1rem; }
+
+.pay_success p {
+  color: #00A874;
+  font-size: 0.3rem;
+  padding-top: 0.22rem;
+  padding-bottom: 0.2rem; }
+
+.pay_success span {
+  font-family: PingFangSC-Medium;
+  color: #030303;
+  display: block;
+  font-size: 0.4rem;
+  height: 1.0rem; }
+
+.pay_fail {
+  font-size: 0; }
+  .pay_fail button {
+    width: 2.8rem;
+    display: inline-block;
+    border: none;
+    background-color: #fff;
+    font-size: 0.3rem;
+    line-height: 0.92rem; }
+  .pay_fail p {
+    font-size: 0.3rem;
+    padding-top: 0.22rem;
+    padding-bottom: 0.62rem;
+    border-bottom: 0.02rem solid #EEE; }
+
+.type {
+  font-size: 0.3rem; }
+  .type p {
+    padding: 0 0.4rem;
+    height: 1.04rem;
+    line-height: 1.04rem; }
+
+.anotherPayAddress p {
+  font-size: 0.3rem;
+  font-weight: 700;
+  padding: 0.3rem 0.4rem; }
+
+.anotherPayAddress span {
+  display: block;
+  font-size: 0.26rem;
+  color: #6C7075;
+  line-height: 0.4rem;
+  padding: 0 0.4rem;
+  padding-bottom: 0.3rem; }
+
+.anotherPay {
+  display: block;
+  width: 6.9rem;
+  margin: 0 auto; }
+
+.empty {
+  width: 100%;
+  height: 1.0rem; }
+
+.pop_window {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0rem;
+  left: 0rem;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000; }
+
+.select_project {
+  -webkit-border-top-left-radius: 0.2em;
+  border-top-left-radius: 0.2em;
+  -webkit-border-top-right-radius: 0.2em;
+  border-top-right-radius: 0.2em;
+  position: fixed;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  right: 0rem;
+  left: 0rem;
+  z-index: 2001;
+  bottom: 0rem;
+  height: 7rem;
+  background: #FFFFFF; }
+  .select_project .project_title {
+    font-family: PingFangSC-Regular;
+    width: 100%;
+    height: 0.5rem;
+    margin-top: 0.4rem;
+    font-size: 0.36rem;
+    line-height: 0.5rem;
+    color: #030303;
+    text-align: center; }
+  .select_project .project_list {
+    width: 98%;
+    margin: 0px auto;
+    font-family: PingFangSC-Regular; }
+    .select_project .project_list .typeCity {
+      position: absolute;
+      top: 2.2rem;
+      display: block;
+      padding-left: 0.51rem;
+      padding-bottom: 0.2rem;
+      margin-top: 0rem;
+      padding-top: 0.2rem;
+      padding-right: 0.2rem;
+      height: 0.52rem;
+      line-height: 0.52rem;
+      font-size: 0.28rem;
+      color: #6C7075;
+      font-family: PingFangSC-Regular; }
+    .select_project .project_list img {
+      width: 0.36rem;
+      position: absolute;
+      right: 0.1rem;
+      top: 0.2rem; }
+    .select_project .project_list .pro_span {
+      position: relative;
+      color: #030303;
+      width: 2rem;
+      height: 0.8rem;
+      line-height: 0.8rem;
+      display: block;
+      text-align: center;
+      font-size: 0.3rem;
+      margin-left: 0.3rem;
+      margin-top: 0.32rem;
+      background: #F5F5F5;
+      border: 0.02rem solid #F5F5F5;
+      float: left;
+      -webkit-border-radius: 0.1rem;
+      border-radius: 0.1rem; }
+    .select_project .project_list .pro_span2 {
+      position: relative;
+      color: #00A874;
+      width: 2rem;
+      height: 0.8rem;
+      line-height: 0.8rem;
+      display: block;
+      text-align: center;
+      font-size: 0.3rem;
+      margin-left: 0.3rem;
+      margin-top: 0.32rem;
+      border: 0.02rem solid #00A874;
+      float: left;
+      -webkit-border-radius: 0.1rem;
+      border-radius: 0.1rem; }
+  .select_project .project_buy {
+    font-size: 0.3rem;
+    position: absolute;
+    bottom: 0.6rem;
+    left: 10%;
+    text-align: center;
+    color: #fff;
+    line-height: 0.68rem;
+    width: 80%;
+    height: 0.68rem;
+    background: #00A874; }
+
+.mode_region {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 20000; }
+  .mode_region .choose_area {
+    height: 8.5rem;
+    -webkit-border-radius: 0.2rem 0.2rem 0 0;
+    border-radius: 0.2rem 0.2rem 0 0;
+    background: #fff;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0; }
+    .mode_region .choose_area h3 {
+      font-family: PingFangSC-Regular;
+      font-size: 0.32rem;
+      color: #030303;
+      letter-spacing: 0.9px;
+      font-weight: 400;
+      text-align: center;
+      line-height: 1.04rem;
+      padding: 0 0.4rem; }
+      .mode_region .choose_area h3 button {
+        line-height: 0rem;
+        height: 0.1rem;
+        margin-top: 0.3rem;
+        margin-right: -0.2rem;
+        font-size: 0.42rem;
+        border: none;
+        background-color: #fff;
+        color: #CDCED3;
+        letter-spacing: 0.04rem;
+        text-align: center;
+        float: right; }
+    .mode_region .choose_area h5 {
+      opacity: 0.5;
+      font-family: PingFangSC-Regular;
+      font-size: 0.26rem;
+      color: #030303;
+      letter-spacing: 0;
+      padding: 0 0.4rem;
+      font-weight: 600;
+      margin: 0.25rem 0rem; }
+    .mode_region .choose_area .line_hot_city {
+      height: 1.44rem;
+      background: #FAFAFA;
+      padding: 0px;
+      background-color: #fff;
+      padding-left: 0.4rem;
+      font-size: 0.3rem;
+      color: #9B9B9B;
+      line-height: 0.72rem; }
+      .mode_region .choose_area .line_hot_city .selected_hot_city {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: horizontal;
+        -webkit-box-direction: normal;
+        -webkit-flex-direction: row;
+        -ms-flex-direction: row;
+        flex-direction: row;
+        -webkit-flex-wrap: wrap;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        -webkit-justify-content: space-around;
+        -ms-flex-pack: distribute;
+        justify-content: space-around; }
+        .mode_region .choose_area .line_hot_city .selected_hot_city div {
+          margin: 0 0.5rem; }
+    .mode_region .choose_area .line {
+      height: 0.72rem;
+      background: #FAFAFA;
+      padding: 0px; }
+      .mode_region .choose_area .line .selected_region {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: horizontal;
+        -webkit-box-direction: normal;
+        -webkit-flex-direction: row;
+        -ms-flex-direction: row;
+        flex-direction: row;
+        -webkit-justify-content: space-around;
+        -ms-flex-pack: distribute;
+        justify-content: space-around;
+        font-size: 0.29rem; }
+        .mode_region .choose_area .line .selected_region .unselected {
+          height: 0.72rem;
+          font-family: PingFangSC-Regular;
+          font-size: 0.29rem;
+          color: #00A874;
+          letter-spacing: 0;
+          -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+          border-bottom: 0.03rem solid #00A874; }
+    .mode_region .choose_area ul {
+      padding: 0 0.4rem; }
+    .mode_region .choose_area li {
+      font-size: 0.3rem;
+      border-bottom: 0.02rem solid #F5F5F5;
+      position: relative;
+      height: 1rem;
+      line-height: 1rem; }
+    .mode_region .choose_area img {
+      position: absolute;
+      right: 0;
+      top: 0.4rem; }

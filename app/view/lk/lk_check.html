@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>超级全能生联考</title>
+  <% include ../component/common_meta.html %>
+  <% include ../component/_common_tongji.html %>
+  <link rel="stylesheet" href="/css/lk/lk_check.css">
+  <link rel="stylesheet" href="/css/total/city.css">
+</head>
+
+<body class="pcStyle">
+  <div id="app" style="background: white" v-cloak>
+    <div v-if="false" style="font-size:0.3rem;" id="show">您的浏览器版本太低请升级浏览器或者使用Chrome浏览器</div>
+    <div class="content">
+      <!-- 标题背景 -->
+      <div class="bg" v-if="!is_show_head">
+        <img class="bg_d" src="/img/lk/lk_bg_n.png" alt="">
+        <div class="head_photo">
+          <img class="head" :src="head_img" :style="{width:img_width}" alt="">
+        </div>
+        <div class="title">{{head_title}}</div>
+      </div>
+      <div class="bg" v-else>
+        <img class="bg_d" src="/img/lk/lk_bg_y.png" alt="">
+        <img src="/img/lk/log.png" class="logo" alt="">
+        <img src="/img/lk/super.png" class="super" alt="">
+        <img src="<%=pm.title_url%>" class="eryue" alt="">
+
+
+      </div>
+      <!-- 中间内容 -->
+      <div class="contents">
+        <% if(!is_user){%>
+        <div v-if="!show_phone">
+          <div class="top">
+            试卷类型：<span class="title"><%=exam_types%></span>
+          </div>
+          <div class="bot">对答案、查排名功能是为参加二月超级全能生全国联考的考生和购买了联考AB卷的考生开放的，查询前需要先进行身份验证</div>
+        </div>
+        <%}else{%>
+        <div class="info" v-if="!show_find_score">
+          <div class="head">·&nbsp;&nbsp;基本信息&nbsp;&nbsp;·</div>
+          <div class="in_con">
+            试卷类型：<span class="title"><%=exam_types%></span>
+          </div>
+          <div class="in_con">
+            考生姓名：<%=user_name%>
+          </div>
+          <div class="in_con">
+            所在地区：<%=province%><%=city%><%=area%>
+          </div>
+          <div class="in_con in_con_bom">
+            所在学校：<%=school%>
+          </div>
+        </div>
+        <%}%>
+      </div>
+    </div>
+    <!-- form表单 -->
+    <div class="forms">
+        <% if(!is_user){%>
+        <!-- 身份验证 -->
+        <div v-if="!show_phone">
+          <div class="form_cell" @click.capture.stop="handleChooseRegion()">
+            <label>地区</label>
+            <div class="input earn">
+              <span v-for="item in city.select_region">{{item}}</span>
+              <img class="addr" src="/img/lk/icon/addr.png" alt="">
+            </div>
+          </div>
+          <div class="form_cell">
+            <label>学校</label>
+            <div class="input">
+              <input type="text" @focus="iosFocus()" @blur.prevent="iosBottom()" placeholder="请输入所在学校"
+                v-model="user_info.school">
+            </div>
+
+          </div>
+          <div class="form_cell">
+            <label>姓名</label>
+            <div class="input">
+              <input type="text" @focus="iosFocus()" @blur.prevent="iosBottom()" placeholder="请输入真实姓名"
+                v-model="user_info.user_name">
+            </div>
+          </div>
+        </div>
+        <!-- 手机号验证 -->
+        <div v-else>
+          <div class="form_cell form_phone" style="border:none">
+            <div class="input" style="border:none">
+              <input type="text" @focus="iosFocus()" @blur.prevent="iosBottom()" placeholder="请输入手机号"
+                v-model="loginInfo.phone">
+            </div>
+            <span class="code_title clors" v-if="smsText.length<4">{{smsText}}后重新获取</span>
+            <span class="code_title" @click="handleSend" v-else>{{smsText}}</span>
+          </div>
+          <div class="form_cell" style="border-bottom: 0.01rem solid #EEEEEE;">
+            <div class="input" style="border:none">
+              <input type="text" @focus="iosFocus()" @blur.prevent="iosBottom()" placeholder="请输入验证码"
+                style="border:none" v-model="loginInfo.sms">
+            </div>
+          </div>
+        </div>
+        <%}else{%>
+        <!-- 成绩查询 -->
+        <div v-if="show_find_score">
+          <% if(exam_type=='zj'){%>
+          <div class=" form_cell sele_sub" @click="show_shadow_sub = true">
+            <span>添加学科</span>
+          </div>
+          <%}%>
+          <div class="form_phone"></div>
+          <div v-for="item in score_list"  class="form_cell" v-if="item.is_input">
+            <label>{{item.subject}}</label>
+            <div class="input">
+            <input type="text" @focus="iosFocus()" @blur.prevent="iosBottom()" :placeholder="'请输入'+item.subject+'成绩'" v-model="item.score">
+            </div>
+          </div>
+        </div>
+        <%}%>
+        </div>
+        <!-- 底部输入 -->
+        <% if(!is_user){%>
+        <div class="but" @click="userAuto">确定</div>
+        <%}else{%>
+        <div v-if="!show_find_score">
+          <div class="but buts" v-if="pm.answer.show" @click="findAnswer" style="<% if(!pm.show_answer|| lk_num=='2y'){%> background:#DDDDDD;color:#8A8A8A <%}%>">查看答案</div>
+          <div class="but buts" v-if="pm.lkpm.show" @click="showRank" style="<% if(!pm.show_lkpm){%> background:#DDDDDD;color:#8A8A8A <%}%>">查看排名</div>
+          <div class="bot_title buts">
+            <span v-if="!pm.show_answer&&pm.answer.show">查看答案功能将于{{pm.answer_time}}正式开放，</span>
+            <span v-if="!pm.show_lkpm&&pm.lkpm.show">查看排名功能将于{{pm.lkpm_time}}正式开放，</span>
+            <span v-if="(!pm.show_lkpm&&pm.answer.show)||(!pm.show_answer&&pm.lkpm.show)">敬请期待！</span></div>
+        </div>
+        <div v-else class="but bottom" @click="findRank">确定</div>
+        <%}%>
+    
+    
+    <!-- 弹框 -->
+    <% if(!is_user){%>
+        <div class=" popout" v-if="show_sucess">
+            <div class="p_content">
+              <span class="collback" @click="reload">x</span>
+              <div class="head">预约成功</div>
+              <div class="pop">
+                您已成功预约了<span><%=exam_types%></span> 核对答案服务，核对答案功能将于 <span>{{answer_time}}</span>
+                正式开放！届时将给您推送提醒消息。
+              </div>
+            </div>
+          </div>
+
+          <%}else{%>
+          <div class="select_project" v-show="show_shadow_sub" @click.self.prevent="show_shadow_sub=false">
+            <div class="project_content">
+              <div class="project_title">
+                选择学科
+              </div>
+              <div class="project_list" style="text-overflow:ellipsis;z-index:200" id="project_list">
+                <div class="over_scroll">
+                  <div class="pro_span" v-for="(item,index) in subject_detail" v-if="default_sub.indexOf(item)<0"
+                    :style="{marginLeft:pc_marginLeft}" @click="selectSubject(index,item,$event)">{{item}}</div>
+                </div>
+                <div class="project_buy" v-show="show_sure" @click="show_shadow_sub=false">
+                  确定
+                </div>
+              </div>
+            </div>
+          </div>
+          <%}%>
+        <% include ../component/city.html %>
+        </div>
+        <% include ../component/common_js.html %>
+        <!-- 控制电脑还是手机的显示效果 -->
+        <script src="/js/view-mode.js"></script>
+        <script src="/js/login.js"></script>
+        <!-- Initialize Swiper -->
+        <script>
+          var app = new Vue({
+            el: '#app',
+            data: {
+            in_forcus: false,
+            img_width: "0.77rem",
+            is_show_head: "<%=is_user%>",
+            type:1,  //1查看排名七选三 2查看答案
+            head_img: '/img/lk/icon/head.png',
+            head_title: "身份验证",
+            enter: false, //防止重复请求
+            /** 验证码发送*/
+            smsText: '获取验证码',
+            show_sucess: false, //手机号成功后弹框
+            smsSending: false,
+            loginInfo: {
+              phone: '',
+              sms: '',
+              smsNum: '',
+              isSend: false,
+              mode: false,
+            },
+            show_sure:true, 
+            show_phone: <%=show_phone%>,    //是否显示手机号验证
+            answer_time: "",//核对答案开放时间
+            /** 用户基本信息*/
+            user_info: {
+              school: "",  //学校	
+              user_name: "",  //姓名
+              province: "", //省 
+              city: "",  //市	
+              area: "",  //区	
+              lk_num: "",  //联考编号	
+            },
+            /** 选取城市信息*/
+            city: city,
+            /**排名相关*/
+            pc_marginLeft: "0.3rem", //兼容pc
+            pm: JSON.parse('<%- JSON.stringify(pm)%>'), //排名信息
+            show_shadow_sub: false, //选择学科
+            show_find_score: false, //显示查看成绩分数模块
+            default_sub: ["英语", "数学", "语文"],//默认学科
+            sub_seled: [],//已选学科
+            subject_detail: ["英语", "数学", "物理", "化学", "生物", "政治", "历史", "地理", "技术"],//可选学科
+            score_list: [
+              { subject: "英语", score: "", is_input: true },
+              { subject: "数学", score: "", is_input: true },
+              { subject: "语文", score: "", is_input: true },
+              { subject: "文综", score: "", is_input: "<%=exam_type%>" == "zj"||'<%=exam_types%>'.indexOf("文科") ==-1 ? false : true },
+              { subject: "理综", score: "", is_input: "<%=exam_type%>" == "zj"||'<%=exam_types%>'.indexOf("理科") ==-1 ? false : true },
+              { subject: "物理", score: "", is_input: false },
+              { subject: "化学", score: "", is_input: false },
+              { subject: "生物", score: "", is_input: false },
+              { subject: "政治", score: "", is_input: false },
+              { subject: "历史", score: "", is_input: false },
+              { subject: "地理", score: "", is_input: false },
+              { subject: "技术", score: "", is_input: false }
+            ]
+          },
+          mounted: function() {
+            <% if (!is_user && !show_phone) {%>
+              this.setLogs("open_page", "lk_check_user_auto", "<%=lk_num_url%>")
+              <%} else if (!is_user && show_phone) {%>
+                this.setImgHead("手机号验证")
+                this.setLogs("open_page", "lk_check_phone_auto", "<%=lk_num_url%>")
+                  <%} else {%>
+                    this.setLogs("open_page", "lk_check", "<%=lk_num_url%>")
+                    <%}%>
+          },
+          methods: {
+            /** 城市相关*/
+            handleChooseRegion: handleChooseRegion,
+              handleChooseXZCity: handleChooseXZCity,
+                handleChooseXZArea: handleChooseXZArea,
+                  handleGetAreaName: handleGetAreaName,
+                    selectedRegion: selectedRegion,
+                      handleModeFalse: handleModeFalse,
+                        handleChooseHot: handleChooseHot,
+                          /** 个人信息录入相关*/
+
+                          //身份录入或者手机号验证
+                          userAuto() {
+              if (!this.show_phone) {   //个人信息录入
+                var title_arr = ["省份", "市级", "地区"]
+                var region_arr = this.city.region_arr
+                for (var i = 0; i < region_arr.length; i++) {
+                  if (region_arr[i] == "请选择") {
+                    alert("请选择" + title_arr[i] + "的信息")
+                    return;
+                  }
+                }
+                if (this.user_info.school == "") {
+                  alert("学校名称不能为空")
+                  return;
+                }
+                if (this.user_info.user_name == "") {
+                  alert("姓名不能为空")
+                  return;
+                }
+                this.userIden()
+              } else {   //手机号验证
+                if (this.loginInfo.phone == "") {
+                  alert('请填写手机号！');
+                  return;
+                }
+                if (!(/^[1][3,4,5,6,7,8,9][0-9]{9}$/.test(this.loginInfo.phone))) {
+                  alert("请输入正确的手机号码！");
+                  return false;
+                }
+                if (this.loginInfo.sms == "") {
+                  alert('请填写验证码！');
+                  return;
+                }
+
+                this.phoneIden()
+              }
+            },
+            //绑定身份信息
+            userIden() {
+              if (this.enter) {
+                return;
+              }
+              this.enter = true;
+              this.user_info.province = this.city.region_arr[0]
+              this.user_info.city = this.city.region_arr[1]
+              this.user_info.area = this.city.region_arr[2]
+              this.user_info.lk_num = '<%=lk_num%>'
+              this.user_info.token = '<%=token%>'
+              let vm = this
+              api.post('/api/v2/nceeQuery/setUserInfo', this.user_info).then(function (res) {
+                if (res.data.res_code == 1) {
+                  vm.setImgHead("手机号验证")
+                  vm.setLogs("open_page", "lk_check_phone_auto", "<%=lk_num_url%>")
+                  vm.show_phone = true;
+                  vm.enter = false;
+                }
+              }).catch(function (err) {
+                alert('超时，请刷新重试');
+                setLog('/api/v2/nceeQuery/setUserInfo:fail', JSON.stringify(this.user_info),
+                  JSON.stringify(err));
+                vm.enter = false;
+              });
+            },
+            //绑定手机号
+            phoneIden() {
+              if (this.enter) {
+                return;
+              }
+              this.enter = true;
+              let vm = this
+              api.post('/api/v2/nceeQuery/bindPhone', {
+                phone: vm.loginInfo.phone,
+                sms_code: vm.loginInfo.sms,
+                token: '<%=token%>'
+              }).then(function (res) {
+                if (res.data.res_code == 1) {
+                  vm.subscribeLkAnswerMsg()
+
+                } else {
+                  alert("短信验证码错误")
+                  vm.loginInfo.sms = '';
+                }
+                vm.enter = false;
+              }).catch(function (err) {
+                alert('超时，请刷新重试');
+                setLog('/api/v2/nceeQuery/bindPhone:fail', JSON.stringify({
+                  phone: vm.loginInfo.phone,
+                  sms_code: vm.loginInfo.sms
+                }), JSON.stringify(err));
+                vm.enter = false;
+              });
+            },
+            //核对答案开放时间
+            subscribeLkAnswerMsg() {
+              var subsrc_data = {
+                exam_cid: Number('<%=exam_cid%>'),
+                lk_num: '<%=lk_num%>',
+                subject: '<%=subject%>',
+                token: '<%=token%>',
+                url: '<%=lk_num_url%>'
+              }
+              let vm = this
+              api.post('/api/v2/nceeQuery/subscribeLkAnswerMsg', subsrc_data).then(function (res) {
+                if (res.data.res_code == 1) {
+                  vm.show_sucess = true;
+                  vm.answer_time = res.data.data.answer
+                }
+              }).catch(function (err) {
+                alert('超时，请刷新重试');
+                setLog('/api/v2/nceeQuery/subscribeLkAnswerMsg:fail', JSON.stringify(subsrc_data), JSON.stringify(err));
+              });
+            },
+            // 发送验证码
+            handleSend: function () {
+              send(this);
+            },
+
+            /**答案相关*/
+            //查看答案
+            findAnswer() {
+              if("<%=lk_num%>"=="2y"){
+                alert("由于某些地区考试暂未完成，答案暂不可浏览")
+                return false;
+              }
+              if (!this.pm.show_answer) {
+                alert("功能暂未开放")
+              } else {
+                this.show_sure = false;
+                this.type=2
+                this.show_shadow_sub = true;
+                this.default_sub = [];
+                this.subject_detail = ["语文", "数学", "英语", "文综", "理综", "物理", "化学", "生物", "政治", "历史", "地理", "技术"]
+                if ('<%=exam_types%>'.indexOf("文科") > 0) {
+                  this.subject_detail = ["语文", "数学", "英语", "文综",]
+                } else if ('<%=exam_types%>'.indexOf("理科") > 0) {
+                  this.subject_detail = ["语文", "数学", "英语", "理综"]
+                } else {
+                  this.subject_detail = ["语文", "数学", "英语", "物理", "化学", "生物", "政治", "历史", "地理", "技术"]
+                }
+                
+              }
+            },
+            /**排名相关*/
+            //点击排名
+            showRank() {
+              if (this.pm.msg_lkpm) {   //提示未参加活动 todo
+                alert(this.pm.msg_lkpm)
+                return;
+              }
+              if (this.pm.pm_id && this.pm.show_lkpm) {
+                window.location.href = "/score_rank?id=" + this.pm.pm_id
+                return false;
+              }
+              if (!this.pm.pm_id && this.pm.show_lkpm) {
+                this.is_show_head = false;
+                this.type=1
+                this.show_sure = true;
+                this.setImgHead("分数验证")
+                this.default_sub = ["英语", "数学", "语文"]
+                this.subject_detail = ["英语", "数学", "物理", "化学", "生物", "政治", "历史", "地理", "技术"]
+                this.show_find_score = true;
+              }
+            },
+            //设置头部图片样式
+            setImgHead(_name){
+              if (_name == "分数验证") {
+                this.head_img = "/img/lk/icon/search.png";
+                this.head_title = "分数验证"
+                this.img_width = "0.7rem"
+              }
+              if (_name == "手机号验证") {
+                this.head_img = "/img/lk/icon/phone.png";
+                this.head_title = "手机号验证"
+                this.img_width = "0.59rem"
+              }
+            },
+            //查看排名
+            findRank() {
+              if ("<%=exam_type%>" == "zj" && this.sub_seled.length != 3) {
+                var len = 3 - this.sub_seled.length
+                alert("请再选择" + len + "门学科！")
+                return false
+              }
+              var list = this.score_list
+              var score_data = []
+              for (var i = 0; i < list.length; i++) {
+                if (list[i].is_input) {
+                  if (isNaN(list[i].score) || list[i].score <= 0) {
+                    alert(list[i].subject + "成绩必须是大于0数字,并且不能为空")
+                    return;
+                  }
+                  score_data.push({
+                    subject: list[i].subject,
+                    score: Number(list[i].score)
+                  })
+                }
+              }
+              if (this.enter) {
+                return;
+              }
+              this.enter = true;
+              let vm = this
+              var set_data = {
+                exam_cid: Number('<%=exam_cid%>'),
+                lk_num: '<%=lk_num%>',
+                token: '<%=token%>',
+                score_list: score_data
+              }
+              api.post('/api/v2/nceeQuery/setUserLkpmData', set_data).then(function (res) {
+                if (res.data.res_code == 1) {
+                  window.location.href = "/score_rank?id=" + res.data.data.pm_id
+                }
+                vm.enter = false;
+              }).catch(function (err) {
+                alert('超时，请刷新重试');
+                setLog('/api/v2/nceeQuery/setUserLkpmData:fail', set_data, JSON.stringify(err));
+                vm.enter = false;
+              });
+
+            },
+            //选择具体科目(七选三)或者选中答案_type 1七选三 2选中答案
+            selectSubject: function (_index, _name, _event) {
+              if (this.type == 2) {
+                window.location.href = "/lk/lk_answer?lk_num=<%=lk_num%>&exam_cid=<%=exam_cid%>&subject="+_name+"&exam_types=<%=exam_types%>"+_name
+              } else {
+                var qs_node = _event.target
+                if (qs_node.className == "pro_span") {   //选中数据
+                  if (this.sub_seled.length >= 3) {
+                    alert("最多可选三门")
+                    return false;
+                  }
+                  qs_node.className = "pro_span2"
+                  qs_node.innerHTML = _name + "<img src = '/img/6_05.png'  />"
+                  this.sub_seled.push(_name)
+                } else {                                      //删除
+                  if (qs_node.tagName == "IMG") {
+                    qs_node.parentNode.className = "pro_span"
+                    qs_node.parentNode.innerHTML = _name
+                  } else {
+                    qs_node.className = "pro_span"
+                    qs_node.innerHTML = _name
+                  }
+                  this.sub_seled.splice(this.sub_seled.indexOf(_name), 1);
+                }
+                //控制页面上成绩输出的显示和隐藏
+                this.score_list.forEach(item => {
+                  if (item.subject == _name) {
+                    item.is_input = qs_node.className == "pro_span2" ? true : false;
+                  }
+                })
+              }
+
+            },
+            //重新加载此页面
+            reload() {
+              window.location.reload()
+            },
+            //记录打开页面
+            setLogs(_open_page, _check_score, _event_args) {
+              axios.post('https://api.tledu100.com/exam_signup/api/v2/log/setLog', {
+                token: "<%=token%>",
+                event_name: _open_page,
+                event_value: _check_score,
+                event_args: _event_args
+              }).then(res => {
+                if (res.data.res_code === 1) {
+                } else if (res.data.res_code < -900) {
+                  axios.get("/clear_token").then(res => {
+                    if (res.data.res_code == 1) {
+                      window.location.reload()
+                    }
+                  })
+                }
+              })
+            },
+            //解决苹果输入法调用后不回弹
+            iosFocus(){
+              this.in_forcus = true
+            },
+            iosBottom(){
+              let _this = this
+              _this.in_forcus = false
+              setTimeout(function () {
+                if (_this.in_forcus == false) {
+                  _this.checkWxScroll()
+                }
+              }, 200)
+            },
+            checkWxScroll(){
+              var ua = navigator.userAgent.toLowerCase();
+              var u = navigator.userAgent.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+              if (ua.match(/MicroMessenger/i) == 'micromessenger' && !!u) {
+                var currentPosition, timer;
+                var speed = 0;//页面滚动距离
+                timer = setInterval(function () {
+                  currentPosition = document.documentElement.scrollTop || document.body.scrollTop;
+                  currentPosition -= speed;
+                  window.scrollTo(0, currentPosition);//页面向上滚动
+                  currentPosition += speed; //speed变量
+                  window.scrollTo(0, currentPosition);//页面向下滚动
+                  clearInterval(timer);
+                }, 1);
+              }
+            }
+          },
+          
+          })
+        </script>
+</body>
+
+</html>

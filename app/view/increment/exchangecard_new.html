@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel='stylesheet' href='/css/increment/exchangecard.css' />
+    <title>图书押题卷兑换系统</title>
+    <link rel="stylesheet" href="/css/total/city.css">
+    <link rel="stylesheet" type="text/css" href="/css/increment/mobileSelect.css">
+    <link rel="stylesheet" href="/css/vue_component.css">
+
+    <script src="https://libs.baidu.com/jquery/1.11.3/jquery.min.js"></script>
+    <style type="text/css">
+        .exchange_success .exchange_success_top .exchange_success_top_right_desc{justify-content: center;}
+        .exchange_success .exchange_success_top .exchange_success_top_right_desc .desc_left{margin:0 10px;}
+        .exchange_success .pay_desc{height:auto;padding-bottom:0.4rem;margin-bottom: .3rem;}
+        .exchange_success .pay_desc .pay_single p{font-size:0.28rem;}
+        .exchange_success .pay_desc .pay_single .left{margin-left:0.4rem;white-space:nowrap;}
+        .exchange_success .pay_desc .pay_single .right{margin-right:0.4rem;}
+        .newshare{display:none !important;}
+        .exchange_success .pay_desc .pay_single{justify-content: space-between;}
+        .exchange_success .pay_desc .pay_single:last-child{margin-bottom:0;}
+        .input_btn_main{width:6.43rem;margin-left:auto;margin-right:auto;}
+        .user_qcode{margin-bottom:0.2rem !important;}
+
+        /*兑换流程-str*/
+        .styone{width:90%;margin:auto;padding-bottom:0.4rem;}
+        .styone .styonetit{font-weight:normal;background:#F1F8F8;font-size:14px;color:#007266;text-align:center;padding:6px 0;border-radius:2px;margin-bottom:5px;}
+        .styone .styonep1{font-size:14px;color:#000;margin-bottom:5px;}
+        .styone .styonep2{font-size: .24rem;color:#f00;margin-bottom:0.2rem;line-height:1.6;}
+        .styonesub{overflow:hidden;margin-bottom:10px;display:flex;}
+        .styonesubbtn{display:flex;align-items: center;padding:5px 20px;    font-size: .34rem;color:#fff;margin-right:0.2rem;text-decoration: none;background:#007266;border-radius:4px;}
+        .styonesubtext{flex:1;padding:5px 10px;    font-size: .24rem;color:#f00;line-height:1.6;text-decoration: none;}
+
+        .styoneliuchengmask{position:fixed;top:0;bottom:0;left:0;right:0;z-index:999;background:rgba(0,0,0,0.5);display: -webkit-box;
+        display: -ms-flexbox;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        -webkit-justify-content: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        -webkit-align-items: center;
+        align-items: center;display:none;}
+        .styoneliuchengmaskmain{width:80%;background:#fff;text-align:justify;padding:0.2rem;border-radius:10px;}
+        .styoneliuchengmasktit{font-size: .24rem;color:#333;font-weight:bold;}
+        .styoneliuchengmasktext{font-size: .24rem;color:#333;padding:0.2rem;position:relative;}
+        .styoneliuchengmasktextp{padding-bottom:5px;line-height:1.6;}
+        .styoneliuchengmasktextplay1{width:2rem;height:2rem;border-radius:2rem;background:rgba(22,155,213,0.06);position:absolute;top:20px;left:50px;
+            -webkit-animation:play1 8s linear infinite alternate;
+            animation:play1 8s linear infinite alternate;
+        }
+        .styoneliuchengmasktextplay2{width:3rem;height:3rem;border-radius:3rem;background:rgba(22,155,213,0.06);position:absolute;bottom:10px;right:20px;
+            -webkit-animation:play2 10s linear infinite alternate;
+            animation:play2 10s linear infinite alternate;
+        }
+        @-webkit-keyframes play1{
+             0%{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);}
+            10%{-webkit-transform:translate3d(5px,6px,0);transform:translate3d(5px,6px,0);}
+            20%{-webkit-transform:translate3d(8px,8px,0);transform:translate3d(8px,8px,0);}
+            30%{-webkit-transform:translate3d(10px,16px,0);transform:translate3d(10px,16px,0);}
+            40%{-webkit-transform:translate3d(14px,14px,0);transform:translate3d(14px,14px,0);}
+            50%{-webkit-transform:translate3d(18px,12px,0);transform:translate3d(18px,12px,0);}
+            60%{-webkit-transform:translate3d(20px,8px,0);transform:translate3d(20px,8px,0);}
+            70%{-webkit-transform:translate3d(16px,4px,0);transform:translate3d(16px,4px,0);}
+        }
+        @keyframes play1{
+             0%{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);}
+            10%{-webkit-transform:translate3d(5px,6px,0);transform:translate3d(5px,6px,0);}
+            20%{-webkit-transform:translate3d(8px,8px,0);transform:translate3d(8px,8px,0);}
+            30%{-webkit-transform:translate3d(10px,16px,0);transform:translate3d(10px,16px,0);}
+            40%{-webkit-transform:translate3d(14px,14px,0);transform:translate3d(14px,14px,0);}
+            50%{-webkit-transform:translate3d(18px,12px,0);transform:translate3d(18px,12px,0);}
+            60%{-webkit-transform:translate3d(20px,8px,0);transform:translate3d(20px,8px,0);}
+            70%{-webkit-transform:translate3d(16px,4px,0);transform:translate3d(16px,4px,0);}
+        }
+        @-webkit-keyframes play2{
+             0%{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);}
+            10%{-webkit-transform:translate3d(-5px,-6px,0);transform:translate3d(-5px,-6px,0);}
+            20%{-webkit-transform:translate3d(-8px,-8px,0);transform:translate3d(-8px,-8px,0);}
+            30%{-webkit-transform:translate3d(-10px,-16px,0);transform:translate3d(-10px,-16px,0);}
+            40%{-webkit-transform:translate3d(-14px,-14px,0);transform:translate3d(-14px,-14px,0);}
+            50%{-webkit-transform:translate3d(-18px,-12px,0);transform:translate3d(-18px,-12px,0);}
+            60%{-webkit-transform:translate3d(-20px,-8px,0);transform:translate3d(-20px,-8px,0);}
+            70%{-webkit-transform:translate3d(-16px,-4px,0);transform:translate3d(-16px,-4px,0);}
+        }
+        @keyframes play2{
+             0%{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);}
+            10%{-webkit-transform:translate3d(-5px,-6px,0);transform:translate3d(-5px,-6px,0);}
+            20%{-webkit-transform:translate3d(-8px,-8px,0);transform:translate3d(-8px,-8px,0);}
+            30%{-webkit-transform:translate3d(-10px,-16px,0);transform:translate3d(-10px,-16px,0);}
+            40%{-webkit-transform:translate3d(-14px,-14px,0);transform:translate3d(-14px,-14px,0);}
+            50%{-webkit-transform:translate3d(-18px,-12px,0);transform:translate3d(-18px,-12px,0);}
+            60%{-webkit-transform:translate3d(-20px,-8px,0);transform:translate3d(-20px,-8px,0);}
+            70%{-webkit-transform:translate3d(-16px,-4px,0);transform:translate3d(-16px,-4px,0);}
+        }
+        /*兑换流程-end*/
+
+        .btnbox{text-align:center;overflow:hidden;}
+        .btnbox .btn{display:block;width:80%;margin:auto;padding:0.2rem 0;background:#007266;border-radius:4px;font-size:0.34rem;color:#fff;text-decoration: none;}
+    </style>
+    <% include ../component/common_meta.html %>
+</head>
+
+<body>
+    <% include ../component/common_loading.html %>
+
+    <div style="background: url('/img/increment/authheader.png') no-repeat; background-size: 100%;" class="auth_header">
+        <div class="auth_header_main">
+            <div class="left">
+                <img src="<%=avatar%>" alt="">
+            </div>
+            <p class="title"><%=name%></p>
+        </div>
+    </div>
+
+    <div id="app" v-cloak class="exchange">
+<!--  第一步  验证兑换卡-->
+        <div id="exchangemain" class="exchange_main">
+            <% if(versionid == 28 || versionid == 29  ) { %> <img class="step" src="/img/increment/step1_28.png" alt=""><% }else{ %>  <img class="step" src="/img/increment/step1.png" alt=""> <% } %>
+            <div class="interblock">
+                <div style="display: none;" id="errmsg" class="errmsg">
+                    <img src="/img/increment/inputerror.png" alt="">
+                    <p id="errmsgs">验证码错误，请重新输入</p>
+                </div>
+                <input onclick="onfuc()" onblur="blurfuc()" type="text" id="checkcode"
+                    placeholder="输入兑换码">
+            </div>
+            <div onclick="checkCode()" class="to_exchange">
+                <p>验证兑换卡</p>
+            </div>
+            <p class="desc">* 兑换卡验证成功后，填写收货信息，押题卷将于5月8日陆续发货。</p>
+        </div>
+<!--  第一步  验证兑换卡  end -->
+
+<!--   第三步 兑换成功后展示物流页面  div  -->
+        <div style="display: none;" id="exchangesuccess" class="exchange_success">
+            <div class="exchange_success_top">
+                <% if(versionid ==8 ){ %>
+                <img class="card_top" src="/img/increment/edition/activetsetpaper_8.png" alt="">
+                <% }else if(versionid == 9  ){ %>
+                <img class="card_top" src="/img/increment/edition/activetsetpaper_9.png" alt="">
+                <% }else if(versionid == 10  ){ %>
+                <img class="card_top" src="/img/increment/edition/activetsetpaper_10.png" alt="">
+                <% }else if(versionid == 11  ){ %>
+                <img class="card_top" src="/img/increment/edition/activetsetpaper_11.png" alt="">
+                <% }else if(versionid == 12  ){ %>
+                <img class="card_top" src="/img/increment/edition/activetsetpaper_12.png" alt="">
+                <% }else if(versionid == 28  ){ %>
+                <img class="card_top" src="/img/increment/edition/activetsetpaper_28.png" alt="">
+                <% }else if(versionid == 29  ){ %>
+                <img class="card_top" src="/img/increment/edition/activetsetpaper_29.png" alt="">
+                <% }else if(versionid >= 13 || versionid <= 22  ){ %>
+                <img class="card_top" src="/img/increment/edition/activetsetpaper_13_22.png" alt="">
+                <% }else if(versionid >= 23 || versionid <= 27  ){ %>
+                <img class="card_top" src="/img/increment/edition/activetsetpaper_13_22.png" alt="">
+                <% }else { %>
+                <img class="card_top" src="/img/increment/activationsuccesspageproductmap.png" alt="">
+                <% } %>
+
+                <div class="exchange_success_top_right">
+                    <p class="title">{{cardname}}</p>
+                    <div class="exchange_success_top_right_end">
+                        <img src="/img/increment/successactive.png" alt="">
+                        <p>兑换成功</p>
+                    </div>
+                    <% if(orderuserdata != 0){ %>
+                        <div class="exchange_success_top_right_desc">
+                            <% if(versionid == 12 ||  (versionid > 17 && versionid < 23 ) ){ %>
+                            <div class="desc_left">
+                                <p>省份:<%=orderuserdata.province%></p>
+                            </div>
+                            <% } %>
+                            <% if(versionid == 8 || versionid == 10 || (versionid > 12 && versionid < 18 ) ){ %>
+                            <div class="desc_left">
+                                <p>科目:<%=orderuserdata.subject_arr%></p>
+                            </div>
+                            <% } %>
+                            <% if(versionid == 30 ){ %>
+                            <div class="desc_left">
+                                <p>科目组合:<%=orderuserdata.zuhe%></p>
+                            </div>
+                            <% } %>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="newshare">
+                <img style="width: 4rem;margin: 0 auto;display: block;" src="/img/increment/newimg/wxercode.jpg" alt="">
+                <p style="font-size: 0.3rem;line-height: 0.44rem;text-align: center;">如需购买【命题人密卷】-真正的考前最后一套卷</br>（电子版无需邮寄）</br>请扫码添加老师微信即可购买</p>
+            </div>
+
+            <% if(orderuserdata != 0){ %>
+            <div class="user_desc">
+                <div class="user_desc_top">
+                    <img src="/img/increment/address.png" alt="">
+                    <p class="name"><%=orderuserdata.consignee%></p>
+                    <p class="phonnumber"><%=orderuserdata.phone%></p>
+                </div>
+                <p class="user_desc_end"> <span id="my_address"></span> <%=orderuserdata.address%></p>
+            </div>
+            <% } %>
+
+            <% if(orderData.orderData.data.order_list.length != 0){ %>
+            <div class="pay_desc">
+                <div class="pay_single">
+                    <p class="left">订单编号：</p>
+                    <p class="right"><%=orderData.orderData.data.order_list[0].order_id%></p>
+                </div>
+                <div class="pay_single">
+                    <p class="left">兑换时间：</p>
+                    <p class="right"><%=ordertime%></p>
+                </div>
+            </div>
+            <% } %>
+        <!-- 兑换流程 str-->
+
+        <!-- 兑换流程 end-->
+
+<!--            兑换产品详情列表 div -->
+            <% if(versionid == 28 || versionid == 29  ){ %>
+            <div class="win">
+                <div class="win_block">
+                    <% if(versionid == 28   ){ %>
+                    <div class="qcord">
+                        <div class="user_qcode">
+                            <canvas width="400" height="400" style="display: none;"></canvas>
+                            <img src="/img/increment/newimg/newercode28.png" style="display: block;">
+                        </div>
+<!--                        <img class="fingerprint" src="/img/increment/newimg/fingerprint.png">-->
+                        <span>扫描二维码，进群领取课程</span>
+                    </div>
+                    <% }else{ %>
+                        <div class="btnbox">
+                            <a href="https://fudao.qq.com/pc/course.html?course_id=278303" class="btn">点击领取课程</a>
+                        </div>
+                    <% } %>
+                </div>
+<!--                联考兑换码-->
+                <% if( examData.examData.data.length == 1 ) { %>
+                <div class="styone" >
+                    <template v-for="item in exam_service.data<%=versionid%>">
+                        <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                    </template>
+                    <!--                    <h2 class="styonetit" ></h2>-->
+                    <!--                    <p class="styonep1">"超级全能生"2021高考全国卷名校4月线上联考</p>-->
+                    <p class="styonep2">注意：须先完成兑换，才可以去考试，若您已兑换过，只需点击去考试按钮即可去参加考试。</p>
+                    <% if( examData.examData.data[0].state == 1  ) { %>
+                    <div class="styonesub">
+                        <% if( examData.examData.data[0].exam_id > 168  ) { %>
+                        <a href="javascript:;"  class="styonesubbtn">暂不可兑换</a>
+                        <% }else{ %>
+                        <a href="/tlmall/signup?exam_id=<%=examData.examData.data[0].exam_id %>&sale_id=1&jd_code=<%=examData.examData.data[0].code %>" class="styonesubbtn">去兑换</a>
+                        <% } %>
+
+                        <a href="javascript:;" class="styonesubtext styoneliuchengbtn">点击查看兑换流程</a>
+                    </div>
+                    <% }else { %>
+                    <div class="styonesub">
+                        <a href="/tlmall/order_list?exam_id=<%=examData.examData.data[0].exam_id %>&sale_id=1" class="styonesubbtn">去考试</a>
+                        <a href="javascript:;" class="styonesubtext">注：若没有登录，须先点击此按钮进行登录。</a>
+                    </div>
+                    <% } %>
+                </div>
+                <div class="styoneliuchengmask">
+                    <div class="styoneliuchengmaskmain">
+                        <p class="styoneliuchengmasktit">兑换流程</p>
+                        <div class="styoneliuchengmasktext">
+                            <p class="styoneliuchengmasktextp">1、点击去兑换按钮，进入手机号验证页面</p>
+                            <p class="styoneliuchengmasktextp">2、输入您的手机号点击发送获取验证码</p>
+                            <p class="styoneliuchengmasktextp">3、输入对应的验证码点击登录进入兑换码验证页面</p>
+                            <p class="styoneliuchengmasktextp">4、输入您的兑换码，点击确定按钮进入填写个人信息页面</p>
+                            <p class="styoneliuchengmasktextp">5、根据您的实际情况填写具体的信息（注：若为全国版联考需要选择文理科）</p>
+                            <p class="styoneliuchengmasktextp">6、填写完成后点击立即兑换按钮即可兑换成功（兑换成功后页面会跳转到我的订单页）</p>
+                            <p class="styoneliuchengmasktextp">7、在订单页面选择需要参加的联考点击进入详情页，在详情页点击去考试按钮即可参加本次联考</p>
+                            <div class="styoneliuchengmasktextplay1"></div>
+                            <div class="styoneliuchengmasktextplay2"></div>
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+<!--                联考兑换码  END-->
+            </div>
+            <% }else{ %>
+<!--            查看物流 div -->
+            <div class="logistics">
+                <% if(orderData.orderData.data.order_list[0] && orderData.orderData.data.order_list[0].courier_company){ %>
+                <div class="logistics_top">
+                    <img src="/img/increment/time.png" alt="">
+                    <p class="desc">已发货</p>
+                    <div onclick="handleConsultation()" class="lineserve">
+                        <p>联系客服</p>
+                    </div>
+                </div>
+                <p class="logistics_end"> <%=orderData.orderData.data.order_list[0]&&orderData.orderData.data.order_list[0].courier_company%>：<%=orderData.orderData.data.order_list[0].courier_number%></p>
+                <div onclick="handleViewCourier()" class="logistics_end_btn">
+                    <p>查看物流</p>
+                </div>
+                <% } else { %>
+                <div class="logistics_top">
+                    <img src="/img/increment/time.png" alt="">
+                    <p class="desc">待发货</p>
+                    <div onclick="handleConsultation()" class="lineserve">
+                        <p>联系客服</p>
+                    </div>
+                </div>
+                <p class="logistics_end">
+                    <% if( versionid ==8  || versionid == 9 ){ %>
+                    发货时间：2021-03-01
+                    <% }else if( versionid>9  && versionid <28 ){  %>
+                    发货时间：2021-05-08
+                    <% } %>
+                </p>
+                <% } %>
+            </div>
+<!--            查看物流 div end -->
+
+            <div class="win">
+<!--                实物产品-->
+                <div v-show="win_sw.length != 0" class="win_block">
+                    <div class="application"><span class="icon_left"></span>实物产品<span class="icon_right"></span></div>
+                    <template v-for="item in win_sw.data<%=versionid%>">
+                        <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                    </template>
+                </div>
+<!--                实物产品 end -->
+
+<!--                进群领取-->
+                <div v-show="win_service.length != 0" class="win_block">
+                    <div class="application"><span class="icon_left"></span>进群领取<span class="icon_right"></span></div>
+                    <% if(versionid == 8 ||  versionid == 9 ){ %>
+                    <img style="width: 4rem;display: block; margin: 0 auto;margin-top: 0.4rem;" src="/img/increment/newimg/newercode2.png" alt="">
+                    <% }else if( versionid > 9 ||  versionid < 28  ){ %>
+                    <img style="width: 4rem;display: block; margin: 0 auto;margin-top: 0.4rem;" src="/img/increment/newimg/newercode3.png" alt="">
+                    <% }else if( versionid != 30  ){ %>
+                    <!--                        <img style="width: 4rem;display: block; margin: 0 auto;margin-top: 0.4rem;" src="/img/increment/newimg/newercode3.png" alt="">-->
+                    <% } %>
+                    <template v-for="item in win_service.data<%=versionid%>">
+                        <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                    </template>
+                </div>
+<!--                进群领取 end -->
+
+<!--                联考兑换码-->
+                <% if( examData.examData.data.length == 1 ) { %>
+                <div class="styone" >
+                    <template v-for="item in exam_service.data<%=versionid%>">
+                        <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                    </template>
+<!--                    <h2 class="styonetit" ></h2>-->
+<!--                    <p class="styonep1">"超级全能生"2021高考全国卷名校4月线上联考</p>-->
+                    <p class="styonep2">注意：须先完成兑换，才可以去考试，若您已兑换过，只需点击去考试按钮即可去参加考试。</p>
+                    <% if( examData.examData.data[0].state == 1  ) { %>
+                    <div class="styonesub">
+                        <% if( examData.examData.data[0].exam_id > 168  ) { %>
+                        <a href="javascript:;"  class="styonesubbtn">暂不可兑换</a>
+                        <% }else{ %>
+                        <a href="/tlmall/signup?exam_id=<%=examData.examData.data[0].exam_id %>&sale_id=1&jd_code=<%=examData.examData.data[0].code %>" class="styonesubbtn">去兑换</a>
+                        <% } %>
+                        <a href="javascript:;" class="styonesubtext styoneliuchengbtn">点击查看兑换流程</a>
+                    </div>
+                    <% }else { %>
+                    <div class="styonesub">
+                        <a href="/tlmall/order_list?exam_id=<%=examData.examData.data[0].exam_id %>&sale_id=1" class="styonesubbtn">去考试</a>
+                        <a href="javascript:;" class="styonesubtext">注：若没有登录，须先点击此按钮进行登录。</a>
+                    </div>
+                    <% } %>
+                </div>
+                <div class="styoneliuchengmask">
+                    <div class="styoneliuchengmaskmain">
+                        <p class="styoneliuchengmasktit">兑换流程</p>
+                        <div class="styoneliuchengmasktext">
+                            <p class="styoneliuchengmasktextp">1、点击去兑换按钮，进入手机号验证页面</p>
+                            <p class="styoneliuchengmasktextp">2、输入您的手机号点击发送获取验证码</p>
+                            <p class="styoneliuchengmasktextp">3、输入对应的验证码点击登录进入兑换码验证页面</p>
+                            <p class="styoneliuchengmasktextp">4、输入您的兑换码，点击确定按钮进入填写个人信息页面</p>
+                            <p class="styoneliuchengmasktextp">5、根据您的实际情况填写具体的信息（注：若为全国版联考需要选择文理科）</p>
+                            <p class="styoneliuchengmasktextp">6、填写完成后点击立即兑换按钮即可兑换成功（兑换成功后页面会跳转到我的订单页）</p>
+                            <p class="styoneliuchengmasktextp">7、在订单页面选择需要参加的联考点击进入详情页，在详情页点击去考试按钮即可参加本次联考</p>
+                            <div class="styoneliuchengmasktextplay1"></div>
+                            <div class="styoneliuchengmasktextplay2"></div>
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+<!--                联考兑换码  END-->
+
+                <% if( [8, 9, 11, 30].indexOf(versionid) == -1 ) { %>
+<!--                线上获取-->
+                <div v-show="win_material.data<%=versionid%>.length != 0" class="win_block">
+                    <div class="application"><span class="icon_left"></span>线上获取<span class="icon_right"></span></div>
+                    <template v-for="item in win_material.data<%=versionid%>">
+                        <get-win-item :info="item.info" :content="item.content" :intro="item.intro"></get-win-item>
+                    </template>
+                </div>
+<!--                线上获取 end -->
+                <% } %>
+
+<!--                家长权益 13 -->
+                <% if(vouData.getUserData.data.length == 1 && [12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27].indexOf(versionid) != -1 ) { %>
+                <!--  生涯志愿帮 -->
+                <div class="win_block">
+                    <div class="application"><span class="icon_left"></span>家长权益<span class="icon_right"></span></div>
+                    <div class="small_character">志愿填报家长预习卡(截止兑换日期：6月1日)</div>
+                    <div class="account">账号：<%=vouData.getUserData.data[0].no%></div>
+                    <div class="account account_end">密码：<%=vouData.getUserData.data[0].pwd%></div>
+                    <div class="small_character" style="color: red;">注：预习卡激活后有效期为一个月</div>
+                    <div class="qcord">
+                        <img class="user_qcode" src="/img/volume/win/qrcode3.png">
+                        <img class="fingerprint" src="/img/volume/win/fingerprint.png">
+                        <span>长按识别二维码</span>
+                    </div>
+                    <div class="detail">
+                        使用说明：识别二维码，跳转到生涯志愿帮的小程序后，点击“进入首页”，点击“会员”，选择“会员卡激活”，进入“激活VIP卡”页面，输入对应的卡号和密码，点击“激活会员卡”，显示激活成功后，立即享受志愿填报服务。
+                    </div>
+                </div>
+                <% } %>
+<!--                家长权益 end -->
+            </div>
+            <% } %>
+<!--            兑换产品详情列表 div end -->
+        </div>
+<!--   第三步 兑换成功后展示物流页面  div  end   -->
+
+<!--    兑换码错误提示框 div -->
+        <div style="display: none;" id="exchangewind" class="exchange_wind">
+            <div class="exchange_wind_main">
+                <div class="top">
+                    <p id="exchangerr">兑换码错误</p>
+                </div>
+                <div onclick="hideExchangeWind()" class="end">
+                    <p>确认</p>
+                </div>
+            </div>
+        </div>
+<!--    兑换码错误提示框 div  end  -->
+    </div>
+
+<!--  第二步  兑换信息填写-->
+    <div style="display: none;" id="exchangeinfo" class="exchange_info">
+        <% if(versionid == 28  || versionid == 29) { %> <img class="step" src="/img/increment/step2_28.png" alt=""><% }else{ %>  <img class="step" src="/img/increment/step2.png" alt=""> <% } %>
+<!--        选择试卷类型  -->
+        <% if(versionid == 8 || versionid == 10 || versionid == 30 ||(versionid > 11 && versionid < 23 )  ){ %>
+        <div class="single_block">
+            <p class="dangers">注：请认真填写此页面的收货信息，不填写或错误填写将无法收到押题卷！</p>
+            <div class="single_block_title">
+                <p>选择试卷类型</p>
+            </div>
+
+            <% if(versionid == 12 ||  (versionid > 17 && versionid < 23 ) ){ %>
+<!--            分省选择 div -->
+            <div class="input_btn_main">
+                <div class="input_btn">
+                    <div class="selectblock_title">
+                        <p class="star">*</p>
+                        <p class="name">省份：</p>
+                    </div>
+                    <div id="province" class="selectblock">
+                        <p>请选择省份</p>
+                        <img src="/img/increment/rightarrow.png" alt="">
+                    </div>
+                </div>
+            </div>
+<!--            分省选择 div  end  -->
+            <% }%>
+
+            <% if(  versionid !=12  &&  versionid < 18 ){ %>
+            <div class="input_btn_main">
+                <div class="input_btn">
+                    <div class="selectblock_title">
+                        <p class="star">*</p>
+                        <p class="name">学科：</p>
+                    </div>
+                    <div id="subject_arr" class="selectblock">
+                        <p>请选择学科</p>
+                        <img src="/img/increment/rightarrow.png" alt="">
+                    </div>
+                </div>
+            </div>
+            <% }%>
+
+            <% if(versionid == 30 ){ %>
+            <div class="input_btn_main">
+                <div class="input_btn">
+                    <div class="selectblock_title">
+                        <p class="star">*</p>
+                        <p class="name">科目组合：</p>
+                    </div>
+                    <div id="zuhe_arr" class="selectblock">
+                        <p>请选择组合</p>
+                        <img src="/img/increment/rightarrow.png" alt="">
+                    </div>
+                </div>
+            </div>
+            <% }%>
+        </div>
+        <% } %>
+<!--        选择试卷类型 end -->
+
+        <div class="single_block">
+            <div class="single_block_title">
+                <p><% if(versionid != 28) { %> 填写收货信息 <% }else{ %> 填写个人信息<% } %></p>
+            </div>
+            <% if(versionid == 8 || versionid == 9 ) { %>
+            <p class="dangers">注：2021图书押题卷将于2021年3月1日发货，如居住地点不稳定，请填写合适的收货地址。</p>
+            <% }else if( versionid > 9 && versionid < 28){ %>
+            <p class="dangers">注：2021图书押题卷将于2021年5月8日发货，如居住地点不稳定，请填写合适的收货地址。</p>
+            <% } %>
+            <div class="selectblock_title">
+                <p class="star">*</p>
+                <p class="name"><% if(versionid != 28) { %> 收件人 <% }else{ %> 姓名<% } %>：</p>
+                <input onclick="onfuc()" onblur="blurfuc()" type="text" id="consignee" placeholder="请输入姓名">
+            </div>
+            <div class="selectblock_title">
+                <p style="margin-left: auto;" class="name">微信号：</p>
+                <input onclick="onfuc()" onblur="blurfuc()" type="text" id="wx" placeholder="请输入微信">
+            </div>
+            <div class="selectblock_title">
+                <p class="star">*</p>
+                <p class="name">手机号：</p>
+                <input onclick="onfuc()" onblur="blurfuc()" type="text" id="phone" placeholder="请输入手机号">
+            </div>
+
+            <div class="input_btn">
+                <div style="margin:0;margin-left: auto;" class="selectblock_title">
+                    <p class="star">*</p>
+                    <p class="name">地区：</p>
+                </div>
+                <div id="code_address" style="margin-right: 0.2rem;" class="selectblock">
+                    <p>请选择所在地区</p>
+                    <img src="/img/increment/rightarrow.png" alt="">
+                </div>
+            </div>
+
+            <% if(versionid == 28 || versionid == 29 ){  %>
+            <div class="selectblock_title">
+                <p class="star">*</p>
+                <p class="name">学校：</p>
+                <input onclick="onfuc()" onblur="blurfuc()" type="text" id="address" placeholder="请输入学校名称">
+            </div>
+            <% }else{  %>
+            <div class="selectblock_title">
+                <p class="star">*</p>
+                <p class="name">地址：</p>
+                <textarea onclick="onfuc()" onblur="blurfuc()" id="address"
+                    placeholder="请输入详细地址，如街道、小区、门牌号等"></textarea>
+            </div>
+            <% } %>
+
+        </div>
+        <div onclick="handleExchange()" class="sure_btn">
+            <p>确认</p>
+        </div>
+    </div>
+<!--  第二步 兑换信息填写 end -->
+</body>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/city.js"></script>
+<script src='https://sfile.tledu100.com/js/libs/moment.min.js'></script>
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script src='https://sfile.tledu100.com/js/libs/qrcode.min.js'></script>
+<script src="https://jic.talkingdata.com/app/h5/v1?appid=BB76658DE86D4C6FAC53D5AB1AD6E616&vc=1.0"></script>
+<% include ../component/component/get-win-item.html %>
+<% include ../component/common_select.html %>
+
+<!--  兑换内容 Vue  -->
+<script>
+    let codes = ''
+    let citynumber = 0
+
+    var app = new Vue({
+        el: '#app',
+        data: {
+            ceshi: 123,
+            cardtype: parseInt("<%=typedata.versionOrder.data.version_list[0]%>"),
+            //实物产品
+            win_sw:{
+                //测试
+                data7:[
+                    {
+                        info: "兑换成功后立即发货",
+                        intro: "",
+                        content: [
+                            "押题卷（A/B卷）8套2"
+                        ]
+                    }
+                ],
+                //易错点押题卷（全国卷版）
+                data8:[
+                    {
+                        info: "2021年3月1日发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·易错点押题卷（全国卷版）（1册）",
+                            "答案全能解析（1册）",
+                            "“超级全能生”决胜高考联考大数据易错点分析手册（1册）",
+                        ]
+                    }
+                ],
+                //易错点押题卷（新高考版）
+                data9:[
+                    {
+                        info: "2021年3月1日发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·易错点押题卷（新高考版）（1册）",
+                            "答案全能解析（1册）",
+                            "决胜新高考联考大数据易错点分析手册（1册）",
+                        ]
+                    }
+                ],
+                //临考押题卷（全国卷版）
+                data10: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷(全国卷版)(1册)",
+                            "临考押题卷答题卡(8张)",
+                            "答案全能解析(1册)",
+                            "高考解题规律与学解题方法手册（1册）",
+                            "阅卷评分标准及解题攻略(1册)",
+                            "五年高考真题高频备考手册(1册)",
+                        ]
+                    }
+                ],
+                //临考押题卷 浙江专版
+                data11:[
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（浙江版）（6套）",
+                            "临考押题卷答题卡（6张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）",
+                        ]
+                    },
+                ],
+                // 临考押题卷 新高考版
+                data12: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）",
+                        ]
+                    }
+                ],
+
+                // 中间态押题密盒 · 全国卷版（698）
+                data13: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（全国卷版）（1册）",
+                            "临考押题卷答题卡（8张）",
+                            "答案全能解析手册（1册）",
+                            "高考解题规律与学解题方法手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "5年高考真题高频考点备考手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 全国卷版（998）
+                data14: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（全国卷版）（1册）",
+                            "临考押题卷答题卡（8张）",
+                            "答案全能解析手册（1册）",
+                            "高考解题规律与学解题方法手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "5年高考真题高频考点备考手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 全国卷版（1298）
+                data15: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（全国卷版）（1册）",
+                            "临考押题卷答题卡（8张）",
+                            "答案全能解析手册（1册）",
+                            "高考解题规律与学解题方法手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "5年高考真题高频考点备考手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 全国卷版（1598）
+                data16: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（全国卷版）（1册）",
+                            "临考押题卷答题卡（8张）",
+                            "答案全能解析手册（1册）",
+                            "高考解题规律与学解题方法手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "5年高考真题高频考点备考手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 全国卷版（1898）
+                data17: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（全国卷版）（1册）",
+                            "临考押题卷答题卡（8张）",
+                            "答案全能解析手册（1册）",
+                            "高考解题规律与学解题方法手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "5年高考真题高频考点备考手册（1册）"
+                        ]
+                    }
+                ],
+
+                // 中间态押题密盒 · XX省版（698）
+                data18: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · XX省版（998）
+                data19: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · XX省版（1298）
+                data20: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · XX省版（1598）
+                data21: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · XX省版（1898）
+                data22: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）"
+                        ]
+                    }
+                ],
+
+                // 中间态押题密盒 · 河北专版（698）
+                data23: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 河北专版（998）
+                data24: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 河北专版（1298）
+                data25: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 河北专版（1598）
+                data26: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）"
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 河北专版（1898）
+                data27: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "高考命题预测与题·临考押题卷（新高考版）",
+                            "临考押题卷答题卡（18张）",
+                            "答案全能解析手册（1册）",
+                            "阅卷评分标准及解题攻略（1册）",
+                            "高考解题规律与学解题方法手册（1册）"
+                        ]
+                    }
+                ],
+
+                // 中间态二轮重难点130分解决方案 · 新高考版
+                data28: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "教辅教培中间态二轮重难点130分解决方案产品手册(1册)",
+                            "决胜新高考:名校交流联考真题卷(语数英三科》(信封装)",
+                            "高考命题预测与题，重难点押题卷(新高考版) (1册)",
+                            "答案全能解析(1册）",
+                            "“超级全能生”决胜高考联考大数据重难点分析手册(1册)",
+                            "课程兑换卡(1张) (信封装)",
+                            "课程手册(1册)"
+                        ]
+                    }
+                ],
+
+                // 中间态二轮重难点130分解决方案 · 河北专版
+                data29: [
+                    {
+                        info: "2021/5/8发货",
+                        intro: "",
+                        content: [
+                            "教辅教培中间态二轮重难点130分解决方案产品手册(1册)",
+                            "决胜新高考:名校交流联考真题卷(语数英三科》(信封装)",
+                            "答案全能解析(1册）",
+                            "高考命题预测与题，重难点押题卷(新高考版) (1册)",
+                            "“超级全能生”决胜高考联考大数据重难点分析手册(1册)",
+                            "课程兑换卡(1张) (信封装)",
+                            "课程手册(1册)",
+                        ]
+                    }
+                ],
+
+                // 强基计划培优提分方案
+                data30: [
+                    {
+                        info: "2020/2/1",
+                        intro: "电商发货，实物",
+                        content: [
+                            "强基计划与自主招生真题汇编（蓝皮书主册，1册）",
+                            "中国高校强基计划指南（蓝皮书附册，1册）",
+                            "强基计划学科创新测评模拟卷（3套）",
+                            "模拟卷详解全析（1册）",
+                            "强基计划培优特训提分卡（1张）",
+                            "强基计划产品使用指南（1册）"
+
+                        ]
+                    }
+                ]
+
+            },
+
+            //进群领取
+            win_service:{
+                //测试
+                data7:[
+                    {
+                        info: "兑换成功后立即发货",
+                        intro: "",
+                        content: [
+                            "押题卷（A/B卷）8套2"
+                        ]
+                    }
+                ],
+                //易错点押题卷（全国卷版）
+                data8:[
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "电子版个性化诊断报告"
+                        ]
+                    },
+                    {
+                        info: "4月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "易错点押题卷名师课",
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期3个月）"
+                        ]
+                    }
+                ],
+                //易错点押题卷（新高考版）
+                data9:[
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "电子版个性化诊断报告"
+                        ]
+                    },
+                    {
+                        info: "4月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "易错点押题卷专家课1次",
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡3个月"
+                        ]
+                    }
+                ],
+                //临考押题卷（全国卷版）
+                data10: [
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告"
+                        ]
+                    },
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷名师课（3科）",
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡有效期6个月"
+                        ]
+                    }
+                ],
+                //临考押题卷 浙江专版
+                data11:[
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷名师课（1次）",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡有效期6个月"
+                        ]
+                    }
+                ],
+                // 临考押题卷 新高考版
+                data12: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡有效期6个月"
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "电子个性化诊断报告1次"
+                        ]
+                    }
+                ],
+
+                // 中间态押题密盒 · 全国卷版（698）
+                data13: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷名师课（3科）",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 全国卷版（998）
+                data14: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷名师课（3科）",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 全国卷版（1298）
+                data15: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷名师课（3科）",
+
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 全国卷版（1598）
+                data16: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "临考押题卷名师课（3科）",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 全国卷版（1898）
+                data17: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "临考押题卷名师课（3科）",
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                ],
+
+                // 中间态押题密盒 · XX省版（698）
+                data18: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · XX省版（998）
+                data19: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · XX省版（1298）
+                data20: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · XX省版（1598）
+                data21: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · XX省版（1898）
+                data22: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+
+                // 中间态押题密盒 · 河北专版（698）
+                data23: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 河北专版（998）
+                data24: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 河北专版（1298）
+                data25: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 河北专版（1598）
+                data26: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 河北专版（1898）
+                data27: [
+                    {
+                        info: "5月份直播",
+                        intro: "扫描二维码进群等待通知",
+                        content: [
+                            "临考押题卷专家课",
+                        ]
+                    },
+                    {
+                        info: "考后既得",
+                        intro: "完成在线联考后立即获得",
+                        content: [
+                            "个性化诊断报告（1次）"
+                        ]
+                    },
+                    {
+                        info: "2021/1/16",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "图书38套会员卡（有效期6个月）"
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "考前作文密押",
+                        ]
+                    },
+                ],
+
+                // 中间态二轮重难点130分解决方案 听课卡180新东方
+                data28: [
+                    {
+                        info: "1.23/1.30 19:00-20:00直播",
+                        intro: "张兴凯主讲",
+                        content: [
+                            "【数学】直面高考：圆锥曲线定点问题思路精析",
+                        ]
+                    },
+                    {
+                        info: "1.24/1.31 9:00-10:00",
+                        intro: "张兴凯主讲",
+                        content: [
+                            "【数学】必会技巧篇二：数列的求和与放缩",
+                        ]
+                    },
+                    {
+                        info: "1.16/1.23 19:00-20:00直播",
+                        intro: "杨洋主讲",
+                        content: [
+                            "【语文】一节课看透高考语文作文的命题",
+                        ]
+                    },
+                    {
+                        info: "1.17/1.24 9:00-10:00直播",
+                        intro: "杨洋主讲",
+                        content: [
+                            "【语文】一节课看懂文学阅读的核心题目",
+                        ]
+                    },
+                    {
+                        info: "1.16/1.23 20:30-21:30直播",
+                        intro: "屈威呈主讲",
+                        content: [
+                            "【英语】7选5一招制胜",
+                        ]
+                    },
+                    {
+                        info: "1.17/1.24 10:30-11:30直播",
+                        intro: "屈威呈主讲",
+                        content: [
+                            "【英语】阅读理解一击必中",
+                        ]
+                    },
+                    {
+                        info: "2021/2/16 14:00-15:00直播",
+                        intro: "杨洋主讲",
+                        content: [
+                            "【语文】一节课拿下今年最实用作文素材",
+                        ]
+                    },
+                    {
+                        info: "2021/2/16 15:30-16:30直播",
+                        intro: "张兴凯主讲",
+                        content: [
+                            "【数学】必会技巧篇一：离心率问题方法合集",
+                        ]
+                    },
+                    {
+                        info: "2021/2/16 17:00-18:00直播",
+                        intro: "屈威呈主讲",
+                        content: [
+                            "【英语】完形填空极速通关",
+                        ]
+                    }
+
+                ],
+                // 中间态二轮重难点130分解决方案 听课卡180企鹅辅导
+                data29: [
+
+                ],
+
+                // 强基计划学科创新测评模拟卷
+                data30: [
+                    {
+                        info: "2021/1/17上线",
+                        intro: "扫描培优提分卡背后“注册二维码”进入对应科目组合课程群，获取课程",
+                        content: [
+                            "2021年强基计划备考指导公开课（4课时）",
+                            "强基计划培优特训基础课（12课时/学科）",
+                        ]
+                    },
+                    {
+                        info: "2021/3/1线上考试",
+                        intro: "课程群内推送考试系统地址和流程",
+                        content: [
+                            "强基计划学科创新测评（1次/学科）",
+                        ]
+                    },
+                    {
+                        info: "考后1周",
+                        intro: "在线考试系统获取",
+                        content: [
+                            "强基计划学科创新测评个性化诊断报告（1份/学科）"
+                        ]
+                    }
+                ]
+
+            },
+
+            //线上
+            win_material: {
+                //测试
+                data7: [
+                    {
+                        info: "兑换成功后立即获得",
+                        intro: "",
+                        content: [
+                                "图书38套会员卡（有效期3个月）"
+                            ]
+                    }
+                ],
+                //易错点押题卷（全国卷版）
+                data8: [
+
+                ],
+                //易错点押题卷（新高考版）
+                data9: [
+
+                ],
+                //临考押题卷 浙江专版
+                data10: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）"
+                        ]
+                    }
+                ],
+                //临考押题卷 浙江专版
+                data11: [
+
+                ],
+                // 临考押题卷 新高考版
+                data12: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                ],
+
+                // 中间态押题密盒 · 全国卷版（698）
+                data13: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（1科）",
+                        ]
+                    },
+
+                ],
+                // 中间态押题密盒 · 全国卷版（998
+                data14: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（2科）",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 全国卷版（1298）
+                data15: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描二维码进群领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（3科）",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 全国卷版（1598）
+                data16: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（4科）",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 全国卷版（1898）
+                data17: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（5科）",
+                        ]
+                    },
+                ],
+
+                // 中间态押题密盒 · XX省版（698）
+                data18: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（1科）",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · XX省版（998）
+                data19: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（2科）",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · XX省版（1298）
+                data20: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（3科）",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · XX省版（1598）
+                data21: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（4科）",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · XX省版（1898
+                data22: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（5科）",
+                        ]
+                    },
+                ],
+
+                // 中间态押题密盒 · 河北专版（698）
+                data23: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（1科）",
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 河北专版（998）
+                data24: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（2科）",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 河北专版（1298）
+                data25: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（3科）",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 河北专版（1598）
+                data26: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（4科）",
+                        ]
+                    },
+                ],
+                // 中间态押题密盒 · 河北专版（1898）
+                data27: [
+                    {
+                        info: "2021/5/9",
+                        intro: "扫描押题卷封面上的二维码，进入图书增值小程序领取",
+                        content: [
+                            "临考15天熟背4页纸（6科）",
+                            "语文考前背范文（10篇）",
+                            "英语考前背范文（10篇）",
+                        ]
+                    },
+                    {
+                        info: "5月份",
+                        intro: "扫描课程兑换卡上二维码领取",
+                        content: [
+                            "名师押题课（5科）",
+                        ]
+                    },
+                ],
+
+                // 中间态二轮重难点130分解决方案 听课卡180 新东方
+                data28: [
+
+                ],
+                // 中间态二轮重难点130分解决方案 听课卡180 企鹅辅导
+                data29: [
+
+                ],
+
+                // 强基计划学科创新测评模拟卷
+                data30: [
+
+                ]
+            },
+
+            //线上联考
+            exam_service:{
+                //测试
+                data7:[
+
+                ],
+                //易错点押题卷（全国卷版）
+                data8:[
+                    {
+                        info: "3月26日-3月28日",
+                        intro: "",
+                        content: [
+                            "“超级全能生”2021高考全国卷地区3月线上联考",
+                        ]
+                    }
+                ],
+                //易错点押题卷（新高考版）
+                data9:[
+                    {
+                        info: "3月26日-3月28日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”3月线上联考",
+                        ]
+                    }
+                ],
+                //临考押题卷（全国卷版）
+                data10: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“超级全能生”2021高考全国卷名校4月线上联考",
+                        ]
+                    }
+                ],
+                //临考押题卷 浙江专版
+                data11:[
+
+                ],
+                // 临考押题卷 新高考版
+                data12: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+                ],
+
+                // 中间态押题密盒 · 全国卷版（698）
+                data13: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 全国卷版（998）
+                data14: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        ]
+                    }
+
+                ],
+                // 中间态押题密盒 · 全国卷版（1298）
+                data15: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        ]
+                    }
+
+                ],
+                // 中间态押题密盒 · 全国卷版（1598）
+                data16: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        ]
+                    }
+
+                ],
+                // 中间态押题密盒 · 全国卷版（1898）
+                data17: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“超级全能生”2021高考全国卷名校4月线上联考（1次）",
+                        ]
+                    }
+
+                ],
+
+                // 中间态押题密盒 · XX省版（698）
+                data18: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+
+                ],
+                // 中间态押题密盒 · XX省版（998）
+                data19: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+
+                ],
+                // 中间态押题密盒 · XX省版（1298）
+                data20: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · XX省版（1598）
+                data21: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+
+                ],
+                // 中间态押题密盒 · XX省版（1898）
+                data22: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+
+                ],
+
+                // 中间态押题密盒 · 河北专版（698）
+                data23: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 河北专版（998）
+                data24: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 河北专版（1298）
+                data25: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 河北专版（1598）
+                data26: [
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+                ],
+                // 中间态押题密盒 · 河北专版（1898）
+                data27:[
+                    {
+                        info: "2021年4月23日-4月25日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”4月线上联考",
+                        ]
+                    }
+            ],
+
+                // 中间态二轮重难点130分解决方案 听课卡180新东方
+                data28:[
+                    {
+                        info: "2021年2月26 - 2月28日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”2月线上联考",
+                        ]
+                    }
+                ],
+                // 中间态二轮重难点130分解决方案 听课卡180企鹅辅导
+                data29:[
+                    {
+                        info: "2021年2月26 - 2月28日",
+                        intro: "",
+                        content: [
+                            "“决胜新高考·名校交流”2月线上联考",
+                        ]
+                    }
+                ],
+                // 强基计划学科创新测评模拟卷
+                data30: [
+
+                ]
+            },
+
+            cardname: "<%=typedata.versionOrder.data.version_list[0].name%>"
+        },
+        mounted() {
+            // switch (parseInt('<%= versionid %>')) {
+            //     case 2:
+            //         this.win_sw = this.windata.win1_data.win1_sw
+            //         this.win_service = this.windata.win1_data.win1_service
+            //         this.win_material = this.windata.win1_data.win1_material
+            //         this.cardname = "2020高考命题预测与题临考押题卷【高级版】"
+            //         break;
+            //     case 3:
+            //         this.win_sw = this.windata.win2_data.win2_sw
+            //         this.win_service = this.windata.win2_data.win2_service
+            //         this.win_material = this.windata.win2_data.win2_material
+            //         this.cardname = "2020高考命题预测与题临考押题卷【超级版】"
+            //         break;
+            //     case 4:
+            //         this.win_sw = this.windata.win3_data.win3_sw
+            //         this.win_service = this.windata.win3_data.win3_service
+            //         this.win_material = this.windata.win3_data.win3_material
+            //         this.cardname = "2020高考命题预测与题临考押题卷【全能版】"
+            //         break;
+            // }
+        }
+    })
+
+    <% if(exchange == 1){ %>
+        document.getElementById('exchangeinfo').style.display = "none"
+        document.getElementById('exchangemain').style.display = "none"
+        document.getElementById('exchangesuccess').style.display = "block"
+        TDAPP.onEvent("进入普通卡兑换成功页面");
+    <% }else{ %>
+        TDAPP.onEvent("进入普通卡验证兑换码页面");
+    <% } %>
+</script>
+<!--  兑换内容 Vue  end  -->
+<script>
+    function checkCode() {
+        TDAPP.onEvent("普通卡点击验证兑换码");
+        if (document.getElementById('checkcode').value.replace(/\s*/g, "").length != 10) {
+            document.getElementById('errmsg').style.display = "flex"
+            document.getElementById('errmsgs').innerHTML = "验证码错误，请重新输入"
+        } else {
+            document.getElementById('loadingback').style.display = "block"
+            axios.post('/checkChangeCode', {
+                no: parseInt('<%= no %>'),
+                code: document.getElementById('checkcode').value.replace(/\s*/g, "").toUpperCase()
+            }).then(res => {
+                document.getElementById('loadingback').style.display = "none"
+                let versionid = parseInt('<%= versionid %>');
+                if (res.data.checkInfo.checkCode.res_code == 1) {
+                    // if( versionid == 29 ){
+                    //     axios.post('/changeVoucher', {
+                    //         user: { phone:'100000000000', address:'企鹅辅导',  code_address:1, consignee:'企鹅辅导' },
+                    //         code: document.getElementById('checkcode').value.replace(/\s*/g, ""),
+                    //         no: parseInt('<%= no %>'),
+                    //         version: parseInt('<%= versionid %>')
+                    //     }).then(res => {
+                    //         document.getElementById('loadingback').style.display = "block"
+                    //         if (res.data.voucherData.voucherData.res_code == -1) {
+                    //             if (res.data.voucherData.voucherData.data != -1) {
+                    //                 TDAPP.onEvent("普通卡兑换失败");
+                    //                 document.getElementById('loadingback').style.display = "none"
+                    //                 alert(res.data.voucherData.voucherData.msg)
+                    //             }else{
+                    //                 TDAPP.onEvent("普通卡兑换成功");
+                    //                 window.location.href = window.location.href + "&time=" + new Date()
+                    //                 windowfuc()
+                    //             }
+                    //         }
+                    //         else {
+                    //             window.location.href = window.location.href + "&time=" + new Date()
+                    //             windowfuc()
+                    //         }
+                    //     })
+                    // }else{
+                        codes = document.getElementById('checkcode').value.replace(/\s*/g, "")
+                        document.getElementById('exchangemain').style.display = "none"
+                        document.getElementById('exchangeinfo').style.display = "block"
+                        TDAPP.onEvent("普通卡点击验证兑换码成功");
+                    // }
+                } else {
+                    document.getElementById('errmsg').style.display = "flex"
+                    document.getElementById('errmsgs').innerHTML = res.data.checkInfo.checkCode.msg
+                    TDAPP.onEvent("普通卡点击验证兑换码失败");
+                }
+            })
+        }
+    }
+
+    function hideExchangeWind() {
+        document.getElementById('exchangewind').style.display = "none"
+    }
+
+    function handleExchange() {
+        TDAPP.onEvent("普通卡点击兑换");
+        let userinfo = {}
+
+        const vial_arr = ['wx', 'phone', 'address', 'code_address', 'consignee' ,'school' ];
+        const vial_arr2 = [ 'subject_arr']
+        if (!(/^[1][3,4,5,6,7,8,9][0-9]{9}$/.test(document.getElementById("phone").value)) || document.getElementById("phone").value == '') {
+            alert('请填写正确的手机号')
+            return false;
+        }
+
+        if (document.getElementById("consignee").value == '') {
+            alert('请填写收货人')
+            return false;
+        }
+    <% if(versionid == 8 || versionid == 10 || (versionid > 12 && versionid < 18 ) ){ %>
+        if (document.getElementById("subject_arr").getElementsByTagName('p').length == 1) {
+            alert('请选择学科数组')
+            return false;
+        }
+            for (let p = 0; p < vial_arr2.length; p++) {
+                userinfo[vial_arr2[p].toString()] = document.getElementById(vial_arr2[p].toString()).innerHTML;
+            }
+    <% } %>
+
+    <% if(versionid == 12 ||  (versionid > 17 && versionid < 23 ) ){ %>
+            if (document.getElementById("province").getElementsByTagName('p').length == 1) {
+                alert('请选择省份')
+                return false;
+            }
+            userinfo["province"] = document.getElementById("province").innerHTML;
+    <% } %>
+    <% if(versionid == 30 ){ %>
+            if (document.getElementById("zuhe_arr").getElementsByTagName('p').length == 1) {
+                alert('请选择组合')
+                return false;
+            }
+            userinfo["zuhe"] = document.getElementById("zuhe_arr").innerHTML;
+    <% } %>
+        if (document.getElementById("code_address").getElementsByTagName('p').length == 1) {
+            alert('请选择地址')
+            return false;
+        }
+
+        for (let i = 0; i < vial_arr.length; i++) {
+            console.log(vial_arr[i].toString());
+            if(document.getElementById(vial_arr[i].toString())){
+                userinfo[vial_arr[i].toString()] = document.getElementById(vial_arr[i].toString()).value;
+            }
+        }
+
+
+        userinfo['code_address'] = citynumber
+        axios.post('/changeVoucher', {
+            user: userinfo,
+            code: codes,
+            no: parseInt('<%= no %>'),
+            version: parseInt('<%= versionid %>')
+        }).then(res => {
+            document.getElementById('loadingback').style.display = "block"
+            if (res.data.voucherData.voucherData.res_code == -1) {
+                if (res.data.voucherData.voucherData.data != -1) {
+                    TDAPP.onEvent("普通卡兑换失败");
+                    document.getElementById('loadingback').style.display = "none"
+                    alert(res.data.voucherData.voucherData.msg)
+                }else{
+                    TDAPP.onEvent("普通卡兑换成功");
+                    window.location.href = window.location.href + "&time=" + new Date()
+                    windowfuc()
+                }
+            }
+            else {
+                window.location.href = window.location.href + "&time=" + new Date()
+                windowfuc()
+            }
+        })
+    }
+</script>
+<!-- 验证兑换卡  END -->
+<script>
+    let inputfuc = 0
+
+    function onfuc() {
+        inputfuc = 1
+    }
+
+    function blurfuc() {
+        inputfuc = 0
+        setTimeout(function () {
+            if (inputfuc == 0) {
+                checkWxScroll()
+            }
+        }, 200)
+    }
+
+    function checkWxScroll() {
+        var ua = navigator.userAgent.toLowerCase();
+        var u = navigator.userAgent.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+        if (ua.match(/MicroMessenger/i) == 'micromessenger' && !!u) {
+            var currentPosition, timer;
+            var speed = 0; //页面滚动距离
+            timer = setInterval(function () {
+                currentPosition = document.documentElement.scrollTop || document.body.scrollTop;
+                currentPosition -= speed;
+                window.scrollTo(0, currentPosition); //页面向上滚动
+                currentPosition += speed; //speed变量
+                window.scrollTo(0, currentPosition); //页面向下滚动
+                clearInterval(timer);
+            }, 1);
+        }
+    }
+
+    var mobileSelect1 = new MobileSelect({
+        trigger: '#province',
+        title: '请选择省份',
+        wheels: [{
+    <% if( versionid == 12  ){ %>
+            data: [
+                "山东","江苏", "辽宁","湖南", "湖北", "河北", "广东", "福建", "重庆"
+            ]
+    <% }else{ %>
+            data: [
+                "山东","江苏", "辽宁","湖南", "湖北", "广东", "福建", "重庆"
+            ]
+    <% } %>
+        }],
+        position: [0] //Initialize positioning
+    });
+    var mobileSelect2 = new MobileSelect({
+        trigger: '#subject_arr',
+        title: '请选择学科',
+        wheels: [{
+            data: ['文科', '理科']
+        }],
+        position: [0] //Initialize positioning
+    });
+    var mobileSelect4 = new MobileSelect({
+        trigger: '#zuhe_arr',
+        title: '请选择科目组合',
+        wheels: [{
+            data: ['数学物理', '数学物理化学', '语文政治历史', '语文数学历史']
+        }],
+        position: [0] //Initialize positioning
+    });
+    var citydata = getCityData()
+    var mobileSelect3 = new MobileSelect({
+        trigger: '#code_address',
+        title: '请选择地址',
+        wheels: [{
+            data: citydata
+        }],
+        keyMap: {
+            id: "code",
+            value: "name",
+            childs: "children"
+        },
+        callback: function (code, data) {
+            citynumber = data[data.length - 1].code
+        }
+    });
+
+    function handleConsultation() {
+        // window.location.href = "https://cschat-ccs.aliyun.com/index.htm?tntInstId=_1BRUMCe&scene=SCE00003729"
+        <% if (typedata.versionOrder.data.version_list[0].type == 3) { %>
+            TDAPP.onEvent("预定卡兑换成功页联系客服");
+            window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020预定卡已付费"
+        <% }else{ %>
+            TDAPP.onEvent("普通卡兑换成功页联系客服");
+            window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020普通卡已付费"
+        <% } %>
+
+    }
+    function handleViewCourier(){
+        window.location.href = "https://www.kuaidi100.com/chaxun?com=<%=orderData.orderData.data.order_list[0] ? orderData.orderData.data.order_list[0].courier_company : ''%>&nu=<%=orderData.orderData.data.order_list[0] ? orderData.orderData.data.order_list[0].courier_number : ''%>"
+    }
+</script>
+<!-- 显示查询 省市区信息 -->
+<script>
+    //显示查询 省市区信息
+    window.onload = function () {
+        var myaddr = getCityData()
+        var myaddr_code ="<%=orderuserdata.code_address%>"
+        var myaddr_code_to_addr = ""
+        for(var i = 0,len = myaddr.length ;i < len;i++){
+            if(myaddr[i].code == myaddr_code.slice(0,2)){
+                console.log(myaddr[i].name)
+                myaddr_code_to_addr+=myaddr[i].name
+                var myaddrj = myaddr[i].children
+                for(var j = 0,jlen = myaddrj.length ;j < jlen;j++){
+                    if(myaddrj[j].code == myaddr_code.slice(0,4)){
+                        myaddr_code_to_addr+=myaddrj[j].name
+                        console.log(myaddrj[j].name)
+                        var myaddrk = myaddrj[j].children
+                        for(var k = 0,klen = myaddrk.length ;k < klen;k++){
+                            if(myaddrk[k].code == myaddr_code.slice(0)){
+                                console.log(myaddrk[k].name)
+                                myaddr_code_to_addr+=myaddrk[k].name
+                                document.getElementById("my_address").innerText = myaddr_code_to_addr
+                                break
+                            }
+
+                        }
+                        break
+                    }
+
+                }
+                break
+            }
+
+        }
+        console.log(myaddr_code_to_addr)
+    };
+
+    function windowfuc() {
+        window.location.href = window.location.href + "&time=" + new Date()
+    }
+
+    function downfile(type) {
+        document.getElementById('loadingback').style.display = "block"
+        axios.post('/getMaterials', {
+            mode: type,
+            id: parseInt('<%= versionid %>'),
+            email: document.getElementById('email').value
+        }).then(res => {
+           document.getElementById('loadingback').style.display = "none"
+           if (type == 1) {
+            if (res.data.orderData.getMaterials.res_code == 1) {
+                // document.getElementById('sendsuccess').style.display = "block"
+                window.open(res.data.orderData.getMaterials.data.download_url)
+            }else{
+                alert(res.data.orderData.getMaterials.msg)
+            }
+           }else{
+            if (res.data.orderData.getMaterials.res_code == 1) {
+                document.getElementById('sendsuccess').style.display = "block"
+            }else{
+                alert(res.data.orderData.getMaterials.msg)
+            }
+           }
+        })
+    }
+    //userAgent 属性是一个只读的字符串，声明了浏览器用于 HTTP 请求的用户代理头的值
+    var u = navigator.userAgent;
+    //iOS终端
+    var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+    if(isiOS){
+        //如果为iOS
+        document.getElementById('androbtn').style.display = "none"
+        document.getElementById('iosbtn').style.display = "block"
+    }
+
+</script>
+<!-- 显示查询 省市区信息  end -->
+<!-- 兑换流程-str -->
+<script type="text/javascript">
+    $(".styoneliuchengbtn,.styoneliuchengmask").click(function(){
+        if($(".styoneliuchengmask").css("display") == "none"){
+            $(".styoneliuchengmask").css({"display":"flex"});
+        }else{
+            $(".styoneliuchengmask").css({"display":"none"});
+        }
+    })
+</script>
+<!-- 兑换流程-end -->
+</html>

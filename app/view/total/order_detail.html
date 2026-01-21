@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>订单详情</title>
+  <link rel="stylesheet" href="/css/total/check.css">
+  <% include ../component/_common_tongji.html %>
+  <% include ../component/common_meta.html %>
+</head>
+
+<body>
+  <div id="app" class="pcStyle">
+    <div v-if="false" style="font-size:0.3rem;" id="show">您的浏览器版本太低请升级浏览器或者使用Chrome浏览器</div>
+    <div class="content" v-cloak>
+      <div class="top">
+        <img :src="order_title_img" alt="">
+        <p class="title"><%=orderInfo.order_title%></p>
+        <p class="num">数量<%=orderInfo.exam_count%></p>
+        <p class="price">价格：<%= orderInfo.original_price %>
+        </p>
+        <span class="share_money" @click="handleShareMoney" v-if="orderInfo.state != 0">
+          <img src="/img/money.png" alt=""> 分享领取助学金
+        </span>
+      </div>
+
+      <div v-if="orderInfo.state != 0">
+
+        <%if(orderInfo.type!=2 && orderInfo.exam_type!=6){%>
+        <div class="line" id="redeem_code" style="overflow: hidden">
+          <div style="margin-top:50px"><%=orderInfo.ex_code%></div>
+        </div>
+        <div class="qr">
+          <div class="qr_title">您的兑换码</div>
+          <div class="qr_code">
+            <% for(item in orderInfo.ex_code){%>
+            <span ><%=orderInfo.ex_code[item]%></span>
+            <%}%>
+           </div>
+          <div class="qr_c_title">复制兑换码，长按二维码兑换后学习课程</div>
+          <div class="qr_copy redeem_btn" @click="handleCopy('.redeem_btn')" id="id_copy" data-clipboard-action="copy"
+            data-clipboard-target="#redeem_code">复制</div>
+          <div class="qr_small">
+            <img src="/img/s_q.jpg" alt="">
+          </div>
+        </div>
+        <%}%>
+        <%if(orderInfo.type==2){%>
+        <div class="address">
+          <div class="express_code">
+            <div class="express">
+              <p class="express_p">配送方式：
+                <span>顺丰</span>
+              </p>
+              <div>快递单号：
+                <span id="express_code"><%=orderInfo.express_no%></span>
+                <button class="copy express_btn" @click="handleCopy('.express_btn')" id="id_copy"
+                  data-clipboard-action="copy" data-clipboard-target="#express_code">复制</button>
+              </div>
+            </div>
+          </div>
+          <div class="address_right">
+            <p><%=orderInfo.realname%>&nbsp;<%=orderInfo.phone%></p>
+            <span><%=orderInfo.address%></span>
+          </div>
+        </div>
+        <%}%>
+        <div class="line"></div>
+        <% if(orderInfo.exam_type==6){%>
+          <% if(orderInfo.exam_id==132){%>
+            <div class="xi_an">
+              线上联考安排
+              <div class="xi_an_detail">
+                <p> 考试系统开放时间：4月11日 7:20</p>
+                <p> 下载试卷开放时间：4月10日 12:00</p>
+                <p> 提交答案截止时间：4月14日 23:59</p>
+                <!-- <p>1、选择线下联考考生考试报名后，在订单查询页查看具体线下考试安排</p>
+                <p> 2、考场地址：陕西省西安市莲湖区土门街道丰镐西路186号隆基大厦14楼图书教育</p>
+                <p> 3、考试时间为9月15-16日09:00开考</p>
+                <p> 具体考试安排如下：</p>
+                <p> 9月15日<br>语文考场：上午 09:00-11:30 <br>数学考场（文/ 理）：下午 15:00-17:00</p>
+                <p> 9月16日<br>英语考场：上午 09:00-11:30<br>文综/ 理综： 下午 14:00-17:00</p>
+                <p>4、线下联考由培训学校教师阅卷，将成绩输入平台获得联考成绩排名和成绩报告。并于一周后，出具更详细的个人诊断，为学生分析知识漏洞</p> -->
+              </div>
+            </div>
+          <%}%>
+          <% if(orderInfo.exam_id==133){%>
+            <div class="xi_an">
+              线上联考安排
+              <div class="xi_an_detail">
+                <p> 考试系统开放时间：4月25日 7:30</p>
+                <p> 下载试卷开放时间：4月25日 7:10</p>
+                <p> 提交答案截止时间：4月26日 23:59</p>
+            </div>
+          </div>
+          <%}%>
+
+          <% if(orderInfo.exam_id==138){%>
+            <div class="xi_an">
+              线上联考安排
+              <div class="xi_an_detail">
+                <p> 考试系统开放时间：6月13日 7:30</p >
+                <p> 下载试卷开放时间：6月12日 7:30</p >
+                <p> 提交答案截止时间：6月15日 23:59</p >
+            </div>
+          </div>
+          <%}%>
+          <% if(orderInfo.exam_id==140){%>
+            <div class="xi_an">
+              线上联考安排
+              <div class="xi_an_detail">
+                <p> 考试系统开放时间：7月23日 7:40</p >
+                <p> 下载试卷开放时间：7月24日 16:05</p >
+                <p> 提交答案截止时间：7月26日 23:59</p >
+            </div>
+          </div>
+          <%}%>
+          <div class="xi_an" @click="downloadExam('<%=orderInfo.exam_id%>')">
+            下载试卷<img class="right_icon" src="/img/right.png" alt=""/>
+          </div>
+        <%}%>
+        <!-- <% if(orderInfo.exam_id!="102"){%>
+            <div class="xi_an">
+              增值福利
+              <span><img src="/img/right.png" alt=""></span>
+            </div>
+            <%}%>
+        <div class="xi_an"  @click="show.scholarship=!show.scholarship">
+            如何领图书助学金？
+            <span>{{show.scholarship?"收起":"查看"}}</span>
+            <div class="xi_an_detail" v-if="show.scholarship">
+                <p> 1、报名缴费成功后，点击右下角按钮“分享领助学金及图书学分”，给好友分享一张你的超级全能生联考专属海报；</p>
+                <p> 2、好友通过海报扫码购买，每邀请一名好友成功报名参加超级全能生线上联考，即可获得1000学分与图书助学金<%=orderInfo.shareMoney%>元；</p>
+            <p> 3、邀请好友数量不限，多次邀请好友成功报名缴费，即可累计获得1000学分与图书助学金<%=orderInfo.shareMoney%>元；</p>
+            <p> 4、一定记得加入我们的联考群哟！以便统计发放联考助学金！</p>
+          </div>
+        </div> -->
+
+      <div v-if="orderInfo.state == 0">
+        <p class="needpay"><span>需支付</span>￥<%=orderInfo.price%></p>
+      <div class="explain">
+        <p style="padding-bottom: 0.3rem;">好友代付说明：</p>
+        <p> 1、代付发起后24小时内无人付款，订单将自动取消；</p>
+        <p>2、如果订单申请退款，已支付金额将原路退还代付人；</p>
+        <p>3、付款前请您务必和好友再次确认，避免遇到诈骗行为。</p>
+      </div>
+      <%if(orderInfo.type==5){%>
+      <div class="address">
+        <div class="line"></div>
+        <div class="address_right">
+          <p><%=orderInfo.realname%>&nbsp;<%=orderInfo.phone%></p>
+          <span><%=orderInfo.address%></span>
+        </div>
+      </div>
+      <%}%>
+      </div>
+      <div class="line"></div>
+      <div class="goods_prece">
+        <% if(orderInfo.exam_id==138 || orderInfo.exam_id==140 ){%>
+        <p>
+          <span class="payInfo_left">姓名</span>
+          <span class="payInfo_right"><%=orderInfo.user_info.real_name%></span>
+        </p>
+        <p>
+          <span class="payInfo_left">手机号</span>
+          <span class="payInfo_right"><%=orderInfo.user_info.phone%></span>
+        </p>
+        <p>
+          <span class="payInfo_left">科目</span>
+          <span class="payInfo_right"><%=orderInfo.user_info.subjects%></span>
+        </p>
+        <%}%>
+        <p>
+          <span class="payInfo_left">商品价格</span>
+          <span class="payInfo_right">￥<%=orderInfo.original_price%></span>
+        </p>
+      <p>
+        <span class="payInfo_left">运费</span>
+        <span class="payInfo_right">+￥0</span>
+      </p>
+      <p style="border-bottom: 0.02rem solid #EBEBEB;">
+        <span class="payInfo_left">优惠</span>
+        <span class="payInfo_right">-￥<%=orderInfo.money%></span>
+      </p>
+      <p class="payInfo_right pay_ment">实付款：
+        <span>￥<%=orderInfo.price%></span>
+      </p>
+    </div>
+    <div class="line"></div>
+    <div class="order">
+      <ul>
+        <li class="order_number">订单编号：
+          <span id="order_number"><%=orderInfo.order_id%></span>
+          <button class="copy order_btn" @click="handleCopy('.order_btn')" id="id_copy" data-clipboard-action="copy"
+            data-clipboard-target="#order_number">复制</button>
+        </li>
+        <li>支付时间：
+          <span>{{moment('<%=orderInfo.create_time%>').format('YYYY-MM-DD HH:mm')}}</span>
+        </li>
+        <li>支付方式：
+          <span>{{'<%=orderInfo.pay_type%>' ? '<%=orderInfo.pay_type%>' : '兑换码'}}支付</span>
+        </li>
+      </ul>
+    </div>
+    <div class="line"></div>
+    <footer>
+      <a href='/tlmall/intro?o=detail&exam_id=<%=exam_id%>&sale_id=<%=sale_id%>'  v-if="show.showhome">
+        <button class="home">返回首页</button>
+      </a>
+      <% if(orderInfo.exam_type==6){%>
+        <button @click="goExam('<%=orderInfo.exam_id%>')" class="footer_btn">去考试</button>
+      <%}else{%>
+        <% if(showQun!='hide'){%>
+        <a href="<%=qq_url%>"> <button class="footer_btn">加入VIP群</button></a>
+        <%}%>
+      <%}%>
+        <!-- <% if(orderInfo.exam_id=="102"){%>
+      <button @click='show.showPic =show.showPic' class="footer_btn">加入VIP群</button>
+      <%}%>
+        <div class='showPic' v-if="show.showPic">
+          <img src="/img/share1.jpg" alt="">
+        </div>   -->
+      </footer>
+      <div class="mode" v-if="show.showPosters" @click.self="show.showPosters = false">
+          <div class="paySuccess payFinish" >
+            <img src="/img/9_02.png" alt="">
+            <p >该分享无海报，暂时不可领取</p>
+          </div>
+      </div>
+      <div class="share_link" v-if="show.showShareLink" @click="show.showShareLink = false">
+        <img :src="orderInfo.share_link" alt="">
+        <p>
+          长按保存图片，发给好友或分享朋友圈，
+          <br> 每邀请1位好友购买课程，您将立即获得
+          <span><%=orderInfo.shareMoney%></span>元的助学金
+      </p>
+  </div>
+  </div>
+  </div>
+  <% include ../component/common_js.html %>
+  <!-- 控制电脑还是手机的显示效果 -->
+  <script src="/js/view-mode.js"></script>
+  <script src="https://sfile.tledu100.com/js/libs/moment.min.js"></script>
+  <script src="https://sfile.tledu100.com/js/libs/clipboard.min.js"></script>
+  <!-- Initialize Swiper -->
+  <script>
+    var app = new Vue({
+      el: '#app',
+      data: {
+        order_title_img: '<%=orderInfo.order_title_img%>' ? '<%=orderInfo.order_title_img%>' : '/img/tl.jpg',
+        orderInfo: {
+          share_link: '/img/loading.png',
+          state: "<%= orderInfo.state %>",
+        },
+        show: {
+          scholarship: false, //展示下拉如何领取助学金
+          show_below: false,  //展示下拉查看线下领取说明
+          showShareLink: false,
+          showloading: false, //防止重复请求
+          showhome: false,
+          showPosters: false,
+          showPic: false,     //加入vip群
+        }
+      },
+      mounted: function () {
+        <% if (origin != '') {%>
+          this.show.showhome = true;
+          document.querySelector('.footer_btn').style.width = '3.5rem';
+          <%}%>
+          //控制pc端显示
+          if (localStorage.getItem("is_pc") == "pc") {
+          document.getElementsByClassName("share_money")[0].style.right = "9.3rem"
+        }
+      },
+      methods: {
+        //下载试卷
+        downloadExam(_exam_id) {
+          if (_exam_id == "132" && moment().isBefore('2020-04-10 12:00:00')) {
+            alert("暂未开放");
+            return;
+          }
+          if (_exam_id == "133" && moment().isBefore('2020-04-25 07:10:00')) {
+            alert("暂未开放");
+            return;
+          }
+          if (_exam_id == "138" && moment().isBefore('2020-06-12 07:30:00')) {
+            alert("暂未开放");
+            return;
+          }
+          if (_exam_id == "140" && moment().isBefore('2020-07-24 16:05:00')) {
+            alert("暂未开放");
+            return;
+          }
+          if (_exam_id == "165" && moment().isBefore('2021-02-25 09:00:00')) {
+            alert("暂未开放");
+            return;
+          }
+
+          console.log(moment());
+          console.log(_exam_id);
+          console.log( moment().isBefore('2021-02-25 09:00:00') );
+          // alert(moment().isBefore('2021-02-25 09:00:00'));
+          // return;
+          if (_exam_id == "166" && moment().isBefore('2021-02-25 09:00:00')) {
+            alert("暂未开放");
+            return;
+          }
+          window.location.href = '/tlmall/downloads' + location.search;
+        },
+        goExam(_exam_id){
+          if(_exam_id == '132' && moment().isBefore('2020-04-11 07:30:00')){
+              alert("暂未开放，请稍候尝试！");
+              return;
+          }
+          if(_exam_id == '133' && moment().isBefore('2020-04-25 07:30:00')){
+              alert("暂未开放，请稍候尝试！");
+              return;
+          }
+          if(_exam_id == '138' && moment().isBefore('2020-06-13 07:30:00')){
+              alert("暂未开放，请稍候尝试！");
+              return;
+          }
+          if(_exam_id == '140' && moment().isBefore('2020-07-26 23:59:00')){
+              alert("暂未开放，请稍候尝试！");
+              return;
+          }
+          if(_exam_id == '165' && moment().isBefore('2021-02-25 23:59:00')){
+            alert("暂未开放，请稍候尝试！");
+            return;
+          }
+          if(_exam_id == '166' && moment().isBefore('2021-02-25 23:59:00')){
+            alert("暂未开放，请稍候尝试！");
+            return;
+          }
+          window.location.href = "http://weixin.521ke.com/sso/xuege/login?examId="+_exam_id+"&orderId=<%=orderInfo.order_id%>";
+        },
+        //复制内容
+        handleCopy(_param) {
+          var vm = this;
+          var clipboard = new ClipboardJS(_param);
+          console.log(_param)
+          clipboard.on("success", function (e) {
+            alert('复制成功');
+            clipboard.destroy()
+          });
+          clipboard.on("error", function (e) {
+            clipboard.destroy()
+          })
+        },
+        //点击分享领助学金
+        handleShareMoney() {
+          this.show.showloading = true;
+          var vm = this;
+          api.post('/api/v2/order/getShareImage', {
+            order_id: "<%= order_id %>",
+            token: "<%= token %>"
+          }).then(res => {
+            if (res.data.res_code == 1) {
+              vm.show.showShareLink = true;
+              vm.orderInfo.share_link = res.data.data.img_url;
+            } else {
+              vm.show.showShareLink = false;
+              vm.show.showPosters = true;
+            }
+            vm.show.showloading = false;
+          }).catch(err => {
+            setLog('/api/v2/order/getShareImage:catch', JSON.stringify({
+              order_id: "<%= order_id %>",
+              token: "<%= token %>"
+            }), JSON.stringify(err));
+          })
+        }
+      }
+    })
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+<script>
+     Vue.component('popup', {
+     props: {
+          isShow: {
+               type: Boolean,
+               default: false
+          },
+          title: {
+               type: String,
+               default: "选择押题卷版本"
+          }
+     },
+     data() {
+          return {
+               showModal: false
+          };
+     },
+     computed: {
+
+          transX() {
+               return {
+                    transform: this.showModal ? "translate(0, -9.466667rem)" : ""
+               };
+          }
+     },
+     watch: {
+          isShow(value) {
+               if (value) {
+                    // console.log(55555)
+                    this.showModal = true;
+               }
+          },
+          showModal(value) {
+               if (!value) {
+                    this.$emit("closemodal");
+               }
+          }
+     },
+     methods: {
+          clearData() {
+               this.showModal = false;
+          },
+          openData() {
+               this.showModal = true;
+          }
+     },
+     template: ` 
+     <div v-show="showModal" class="popup">
+          <div @click="clearData" class="bg" ></div>
+          <div id="content" class="content" :style="transX">
+               <div class="top">{{title}}</div>
+               <div class="cont">
+               <slot></slot>
+               </div>
+          </div>
+     </div>
+     `
+})
+
+</script>

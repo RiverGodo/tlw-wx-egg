@@ -1,0 +1,16 @@
+<div class="typeMode" v-if="typeMode2">
+  <div class="chooseType">
+    <p class="typeTop">选择学科</p>
+    <p class="juan" @click="changeSubject('文科')">文科生专用
+      <img v-if="signUpInfo.exam_option.subject == '文科'" src="/img/6_05.png" alt="">
+      <img v-if="signUpInfo.exam_option.subject != '文科'" src="/img/choose.png" alt="">
+    </p>
+    <span class="typeCity">语文 数学 英语 文科综合</span>
+    <p class="juan" @click="changeSubject('理科')">理科生专用
+      <img v-if="signUpInfo.exam_option.subject == '理科'" src="/img/6_05.png" alt="">
+      <img v-if="signUpInfo.exam_option.subject != '理科'" src="/img/choose.png" alt="">
+    </p>
+    <span class="typeCity">语文 数学 英语 理科综合</span>
+    <a href="javacript:;" @click="handleCancel">取消</a>
+  </div>
+</div>

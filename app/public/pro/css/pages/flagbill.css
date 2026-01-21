@@ -1,0 +1,413 @@
+body {
+  margin: 0;
+  padding: 0; }
+  body p {
+    margin: 0;
+    padding: 0; }
+
+[v-cloak] {
+  display: none; }
+
+.flagbill .flagbill_top {
+  height: 3.46rem; }
+  .flagbill .flagbill_top .flagbill_topimg {
+    height: 100%; }
+
+.flagbill .flagbill_main {
+  width: 6.74rem;
+  margin: 0 auto;
+  background: #FFB104;
+  border: 0.02rem solid #000000;
+  -webkit-border-radius: 0.1rem;
+  border-radius: 0.1rem;
+  border-radius: 0.1rem;
+  position: relative; }
+  .flagbill .flagbill_main .bigblock {
+    width: 0.3rem;
+    height: 0.3rem;
+    -webkit-transform: rotate(-45deg);
+    -ms-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+    background: #FFFFFF;
+    border: 0.02rem solid #000000;
+    -webkit-border-radius: 0.02rem;
+    border-radius: 0.02rem;
+    border-radius: 0.02rem;
+    position: absolute;
+    top: -0.18rem;
+    right: 0.4rem; }
+  .flagbill .flagbill_main .smallblock {
+    width: 0.16rem;
+    height: 0.16rem;
+    -webkit-transform: rotate(-45deg);
+    -ms-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+    background: #FFFFFF;
+    border: 0.02rem solid #000000;
+    -webkit-border-radius: 0.02rem;
+    border-radius: 0.02rem;
+    border-radius: 0.02rem;
+    position: absolute;
+    right: -0.1rem;
+    top: 2.86rem; }
+  .flagbill .flagbill_main .smallblock2 {
+    width: 0.16rem;
+    height: 0.16rem;
+    -webkit-transform: rotate(-45deg);
+    -ms-transform: rotate(-45deg);
+    transform: rotate(-45deg);
+    background: #FFFFFF;
+    border: 0.02rem solid #000000;
+    -webkit-border-radius: 0.02rem;
+    border-radius: 0.02rem;
+    border-radius: 0.02rem;
+    position: absolute;
+    right: -0.1rem;
+    bottom: 1.268rem; }
+  .flagbill .flagbill_main .flagbill_main_top .line_bar {
+    width: 3.3rem;
+    margin-top: 0.28rem;
+    margin-left: 0.46rem; }
+    .flagbill .flagbill_main .flagbill_main_top .line_bar .line_bar_top {
+      width: 3.02rem;
+      height: 0.16rem;
+      background: #000000;
+      position: relative; }
+      .flagbill .flagbill_main .flagbill_main_top .line_bar .line_bar_top .top_dot {
+        width: 0.22rem;
+        height: 0.22rem;
+        background: #F5384F;
+        border: 0.02rem solid #000000;
+        -webkit-border-radius: 50%;
+        border-radius: 50%;
+        position: absolute;
+        right: -0.2rem;
+        top: -0.04rem; }
+    .flagbill .flagbill_main .flagbill_main_top .line_bar .line_bar_left {
+      width: 0.16rem;
+      background: #000000;
+      height: 2.22rem;
+      position: relative; }
+      .flagbill .flagbill_main .flagbill_main_top .line_bar .line_bar_left .left_dot {
+        width: 0.22rem;
+        height: 0.22rem;
+        background: #F5384F;
+        border: 0.02rem solid #000000;
+        -webkit-border-radius: 50%;
+        border-radius: 50%;
+        position: absolute;
+        bottom: -0.2rem;
+        left: -0.04rem; }
+  .flagbill .flagbill_main .flagbill_main_top .flagbill_main_topleft {
+    width: 1.9rem;
+    position: absolute;
+    right: 0.3rem;
+    top: 0.28rem; }
+  .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    top: 0; }
+    .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .flagbill_main_input_block {
+      width: 6.06rem;
+      margin: 0 auto;
+      margin-top: 0.76rem;
+      margin-bottom: 0.3rem; }
+      .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .flagbill_main_input_block .flagbill_main_input_single {
+        background: #FFFFFF;
+        border: 0.02rem solid #000000;
+        -webkit-border-radius: 0.12rem;
+        border-radius: 0.12rem;
+        border-radius: 0.12rem;
+        width: 6.06rem;
+        height: 1.04rem;
+        -webkit-box-shadow: 0.08rem 0.1rem rgba(255, 255, 255, 0.4);
+        box-shadow: 0.08rem 0.1rem rgba(255, 255, 255, 0.4);
+        margin-top: 0.46rem;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        -ms-flex-align: center;
+        align-items: center;
+        position: relative; }
+        .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .flagbill_main_input_block .flagbill_main_input_single .select_block {
+          width: 0.46rem;
+          height: 0.44rem;
+          background: #F5384F;
+          border: 0.02rem solid #000000;
+          -webkit-border-radius: 0.12rem;
+          border-radius: 0.12rem;
+          border-radius: 0.12rem;
+          position: absolute;
+          left: 0;
+          top: 0;
+          border-left: none;
+          border-top: none; }
+          .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .flagbill_main_input_block .flagbill_main_input_single .select_block .select {
+            width: 0.3rem;
+            display: block;
+            margin: 0 auto;
+            margin-top: 0.08rem; }
+        .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .flagbill_main_input_block .flagbill_main_input_single .single_block {
+          margin-left: 0.76rem;
+          height: 0.8rem;
+          display: -webkit-box;
+          display: -webkit-flex;
+          display: -ms-flexbox;
+          display: flex;
+          -webkit-box-align: center;
+          -webkit-align-items: center;
+          -ms-flex-align: center;
+          align-items: center;
+          -webkit-box-pack: justify;
+          -webkit-justify-content: space-between;
+          -ms-flex-pack: justify;
+          justify-content: space-between;
+          width: 100%; }
+          .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .flagbill_main_input_block .flagbill_main_input_single .single_block input {
+            display: block;
+            height: 0.8rem;
+            width: 3.6rem;
+            font-family: PingFangSC-Regular;
+            font-size: 0.32rem;
+            color: #000000;
+            letter-spacing: 0.0088rem;
+            text-align: justify;
+            border: none; }
+          .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .flagbill_main_input_block .flagbill_main_input_single .single_block input:focus {
+            outline: medium; }
+          .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .flagbill_main_input_block .flagbill_main_input_single .single_block .delete {
+            width: 0.4rem;
+            margin-right: 0.5rem; }
+          .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .flagbill_main_input_block .flagbill_main_input_single .single_block .shadow {
+            width: 6.06rem;
+            height: 1.04rem;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0.5;
+            background: #FFFFFF;
+            border: 0.02rem solid rgba(0, 0, 0, 0.5);
+            -webkit-border-radius: 0.12rem;
+            border-radius: 0.12rem;
+            border-radius: 0.12rem; }
+    .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .add_new {
+      width: 1.14rem;
+      height: 0.52rem;
+      background: #F5384F;
+      border: 0.02rem solid #000000;
+      -webkit-border-radius: 0.12rem;
+      border-radius: 0.12rem;
+      border-radius: 0.12rem;
+      font-family: PingFangSC-Regular;
+      font-size: 0.28rem;
+      color: #FFFFFF;
+      letter-spacing: 0.0078rem;
+      text-align: justify;
+      margin-left: 5.26rem; }
+      .flagbill .flagbill_main .flagbill_main_top .flagbill_main_input .add_new p {
+        text-align: center;
+        line-height: 0.52rem; }
+  .flagbill .flagbill_main .flagbill_main_middle {
+    margin-top: 0.2rem; }
+    .flagbill .flagbill_main .flagbill_main_middle img {
+      width: 1.98rem;
+      height: 1.98rem;
+      display: block;
+      margin: 0 auto;
+      border: 0.02rem solid #000000;
+      margin-bottom: 0.28rem; }
+    .flagbill .flagbill_main .flagbill_main_middle p {
+      text-align: center;
+      font-family: PingFangSC-Regular;
+      font-size: 0.28rem;
+      color: #000000;
+      letter-spacing: 0.0078rem;
+      text-align: center;
+      line-height: 0.44rem; }
+    .flagbill .flagbill_main .flagbill_main_middle span {
+      background: #F5384F;
+      color: #FFFFFF; }
+  .flagbill .flagbill_main .flagbill_main_btn {
+    background: #F5384F;
+    border: 0.02rem solid #000000;
+    -webkit-border-radius: 0.12rem;
+    border-radius: 0.12rem;
+    border-radius: 0.12rem;
+    width: 6.06rem;
+    height: 0.94rem;
+    margin: 0 auto;
+    margin-top: 0.6rem;
+    margin-bottom: 0.54rem; }
+    .flagbill .flagbill_main .flagbill_main_btn p {
+      font-family: PingFangSC-Regular;
+      font-size: 0.36rem;
+      color: #FFFFFF;
+      letter-spacing: 0.01rem;
+      text-align: center;
+      line-height: 0.94rem; }
+
+.flagbill .flagbill_end {
+  height: 0.7rem;
+  float: right; }
+
+.fillsuccess {
+  width: 6.9rem;
+  margin: 0 auto;
+  margin-top: 0.3rem; }
+  .fillsuccess .flagbill_top {
+    height: 3.18rem; }
+  .fillsuccess .flagbill_topimg {
+    width: 6.76rem; }
+  .fillsuccess .flagbill_main {
+    width: 6.14rem; }
+  .fillsuccess .flagbill_main_input_block {
+    width: 5.46rem !important; }
+    .fillsuccess .flagbill_main_input_block .flagbill_main_input_single {
+      width: 5.46rem !important; }
+  .fillsuccess .flagbill_main_middle {
+    width: 5.58rem !important;
+    margin: 0 auto;
+    margin-bottom: 0.84rem; }
+    .fillsuccess .flagbill_main_middle p {
+      font-size: 0.24rem !important; }
+    .fillsuccess .flagbill_main_middle span {
+      font-size: 0.24rem !important; }
+  .fillsuccess .line_bar {
+    width: 2.7rem !important; }
+    .fillsuccess .line_bar .line_bar_top {
+      width: 2.42rem !important; }
+  .fillsuccess span {
+    font-family: PingFangSC-Semibold;
+    font-size: 0.28rem;
+    color: #F5384F !important;
+    letter-spacing: 0.0078rem;
+    text-align: center;
+    line-height: 0.44rem;
+    background: none !important; }
+
+.flagbillpage {
+  background: #FDC217;
+  padding-bottom: 1rem; }
+
+.fillimage {
+  border: 0.04rem solid #000000;
+  padding-bottom: 1rem;
+  background: #FDC217; }
+
+.fillsuccess_end {
+  padding-bottom: 30px; }
+  .fillsuccess_end .fillsuccess_end_top {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-justify-content: space-around;
+    -ms-flex-pack: distribute;
+    justify-content: space-around;
+    margin-top: 0.5rem; }
+    .fillsuccess_end .fillsuccess_end_top .saveimg {
+      width: 3.34rem;
+      height: 0.82rem;
+      background: #FFB104;
+      border: 0.02rem solid #000000;
+      -webkit-border-radius: 0.12rem;
+      border-radius: 0.12rem;
+      border-radius: 0.12rem; }
+      .fillsuccess_end .fillsuccess_end_top .saveimg p {
+        font-family: PingFangSC-Regular;
+        font-size: 0.36rem;
+        color: #FFFFFF;
+        letter-spacing: 0.01rem;
+        text-align: center;
+        line-height: 0.82rem; }
+    .fillsuccess_end .fillsuccess_end_top .share {
+      width: 3.34rem;
+      height: 0.82rem;
+      background: #F5384F;
+      border: 0.02rem solid #000000;
+      -webkit-border-radius: 0.12rem;
+      border-radius: 0.12rem;
+      border-radius: 0.12rem; }
+      .fillsuccess_end .fillsuccess_end_top .share p {
+        font-family: PingFangSC-Regular;
+        font-size: 0.36rem;
+        color: #FFFFFF;
+        letter-spacing: 0.01rem;
+        text-align: center;
+        line-height: 0.82rem; }
+  .fillsuccess_end .changefill {
+    font-family: PingFangSC-Regular;
+    font-size: 0.28rem;
+    color: #666666;
+    letter-spacing: 0.0078rem;
+    text-align: center;
+    text-decoration: underline;
+    width: 2rem;
+    margin: 0 auto;
+    margin-top: 0.3rem;
+    margin-bottom: 0.5rem; }
+
+.single_block_desc {
+  font-family: PingFangSC-Regular;
+  font-size: 0.32rem;
+  color: #000000;
+  letter-spacing: 0.0088rem;
+  text-align: justify; }
+
+.modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10; }
+
+.modal img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 5rem; }
+
+.fillimgback {
+  width: 6.9rem;
+  margin: 0 auto;
+  position: absolute;
+  z-index: 9;
+  top: 0.3rem; }
+
+.loading {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 9; }
+
+.loading img {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  /* margin-left: -50%; */
+  -webkit-transform: translateX(-50%);
+  -ms-transform: translateX(-50%);
+  transform: translateX(-50%);
+  -webkit-animation: rotate 1s linear infinite;
+  animation: rotate 1s linear infinite; }
+
+.left_save {
+  width: 2.6rem;
+  margin-left: auto;
+  margin-top: 0.4rem; }
+  .left_save p {
+    font-size: 0.24rem;
+    margin-left: auto;
+    color: #707070; }

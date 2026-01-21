@@ -1,0 +1,408 @@
+body {
+  background: url("/img/long_bg.jpg") no-repeat;
+  -webkit-background-size: cover;
+  background-size: cover; }
+
+[v-cloak] {
+  display: none; }
+
+.header {
+  position: relative;
+  width: 100%;
+  height: 1.8rem;
+  margin-bottom: 2.5rem; }
+
+.header .l {
+  position: absolute;
+  width: 3.07rem;
+  height: 0.88rem;
+  left: 0.2rem;
+  top: 0.3rem; }
+
+.header .r {
+  position: absolute;
+  width: 1.68rem;
+  height: 1.06rem;
+  right: 0.2rem;
+  top: 0.3rem; }
+
+.header .m1, .header .m2 {
+  position: absolute;
+  width: 6rem;
+  height: 0.76rem;
+  left: 50%;
+  top: 1.50rem;
+  margin-left: -3rem;
+  font-size: 0.5rem;
+  color: #f6bc00;
+  text-align: center; }
+
+.header .m2 {
+  top: 2.2rem; }
+
+.content {
+  width: 100%;
+  margin: 0 auto; }
+
+.content .rank {
+  width: 86%;
+  height: 7.2rem;
+  background: #fff;
+  margin: 0 auto;
+  -webkit-border-radius: 0.2rem;
+  border-radius: 0.2rem;
+  padding-top: 0.2rem; }
+
+.content .rank .my_rank {
+  font-size: 0.3rem;
+  width: 6rem;
+  height: 2rem;
+  padding: 0.2rem;
+  font-family: PingFangSC-Medium;
+  color: #333333;
+  letter-spacing: 0;
+  line-height: 0.5rem;
+  margin: 0px auto;
+  text-indent: 0.6rem; }
+
+.content .rank .less {
+  font-size: 0.3rem;
+  width: 6rem;
+  height: 2rem;
+  padding: 0.2rem;
+  font-family: PingFangSC-Medium;
+  color: #333333;
+  letter-spacing: 0;
+  line-height: 0.5rem;
+  margin: 0px auto;
+  text-indent: 0.6rem; }
+
+.content .rank .more {
+  font-size: 0.3rem;
+  width: 6rem;
+  height: 1.5rem;
+  font-family: PingFangSC-Medium;
+  color: #333333;
+  letter-spacing: 0;
+  line-height: 0.5rem;
+  margin: 0 auto;
+  text-indent: 0.6rem; }
+
+.content .rank .echarts {
+  width: 6rem;
+  height: 3.7rem;
+  margin: 0 auto; }
+
+.content .rank .h6 {
+  width: 6rem;
+  height: 1rem;
+  font-family: PingFangSC-Semibold;
+  font-size: 0.48rem;
+  color: #333333;
+  letter-spacing: 0.01rem;
+  text-align: center;
+  line-height: 1rem;
+  margin: 0 auto; }
+
+.content .rank .h6 span {
+  font-family: PingFangSC-Semibold;
+  color: #F6BC02;
+  letter-spacing: 0.01rem;
+  line-height: 0.4rem; }
+
+.content .service {
+  padding-top: 0.2rem;
+  font-size: 0.3rem;
+  width: 86%;
+  height: 5.4rem;
+  background: #fff;
+  margin: 0 auto;
+  -webkit-border-radius: 0.2rem;
+  border-radius: 0.2rem;
+  margin-top: 0.6rem; }
+
+.content .service .title {
+  width: 6rem;
+  height: 0.8rem;
+  font-family: PingFangSC-Medium;
+  font-size: 0.45rem;
+  color: #333333;
+  letter-spacing: 0.0138rem;
+  text-align: center;
+  line-height: 0.8rem;
+  margin: 0px auto; }
+
+.content .service .contener {
+  font-size: 0.3rem;
+  width: 6rem;
+  height: 3rem;
+  font-family: PingFangSC-Medium;
+  color: #333333;
+  letter-spacing: 0;
+  line-height: 0.5rem;
+  padding: 0.2rem;
+  padding-bottom: 0;
+  margin: 0px auto; }
+
+.content .service .join {
+  width: 3.6rem;
+  height: 0.8rem;
+  line-height: 0.8rem;
+  font-size: 0.36rem;
+  background: #F6BC02;
+  margin-top: 0.4rem;
+  text-align: center;
+  -webkit-border-radius: 1rem;
+  border-radius: 1rem;
+  margin: 0 auto; }
+
+.content .service .join_club {
+  position: absolute;
+  width: 6rem;
+  height: 6rem;
+  background: #fff;
+  top: -2rem;
+  left: 50%;
+  margin-left: -3rem;
+  border: 1px solid gray;
+  -webkit-border-radius: 0.05rem;
+  border-radius: 0.05rem; }
+
+.content .service .join_club img {
+  width: 5rem;
+  height: 5rem;
+  margin: 0 0.5rem; }
+
+.content .service .join_club div {
+  text-align: center; }
+
+.content .class_list {
+  width: 100%; }
+
+.item {
+  width: 86%;
+  height: 2.38rem;
+  background: #fff;
+  margin: 0.3rem auto;
+  -webkit-border-radius: 0.15rem;
+  border-radius: 0.15rem; }
+
+.item .class_info {
+  width: 90%;
+  padding: 0.2rem 5% 0.2rem;
+  height: 0.6rem;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: baseline;
+  -webkit-align-items: baseline;
+  -ms-flex-align: baseline;
+  align-items: baseline; }
+
+.item .subject, .item .grade {
+  font-size: 0.24rem;
+  padding: 0.04rem;
+  border: 1px solid #63AAFD;
+  -webkit-border-radius: 0.04rem;
+  border-radius: 0.04rem;
+  color: #63AAFD;
+  margin-right: 0.1rem; }
+
+.item .grade {
+  border: 1px solid #FC8635;
+  color: #FC8635; }
+
+.item .class_name {
+  font-family: PingFangSC-Regular;
+  font-size: 0.3rem;
+  display: inline-block;
+  width: 4.6rem;
+  height: 0.5rem;
+  margin-bottom: -0.1rem;
+  color: #030303;
+  white-space: nowrap;
+  overflow: hidden;
+  -o-text-overflow: ellipsis;
+  text-overflow: ellipsis; }
+
+.item .goods_info {
+  width: 90%;
+  height: 1.3rem;
+  overflow: hidden;
+  margin: 0 auto; }
+
+.item .goods_info .heads {
+  float: left;
+  width: 0.9rem;
+  height: 1.3rem;
+  -webkit-border-radius: 50%;
+  border-radius: 50%;
+  margin-right: 0.1rem; }
+
+.item .goods_info .head {
+  width: 1rem;
+  height: 1rem;
+  -webkit-border-radius: 50%;
+  border-radius: 50%; }
+
+.item .goods_info .teacher {
+  float: left;
+  font-size: 0.28rem;
+  width: 3rem;
+  height: 1.1rem;
+  margin-left: 0.3rem; }
+
+.item .goods_info .teacher .author {
+  width: 3rem;
+  height: 0.5rem;
+  line-height: 0.5rem; }
+
+.item .goods_info .teacher .bug_count {
+  width: 3.1rem;
+  height: 0.5rem;
+  line-height: 0.5rem;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center; }
+
+.people {
+  margin-left: 0.1rem; }
+
+.item .goods_info .price {
+  float: right;
+  width: 3rem;
+  height: 1rem;
+  text-align: right; }
+
+.item .goods_info .price ._price {
+  height: 0.5rem;
+  width: 3rem; }
+
+.item .goods_info .price .now_price {
+  font-size: 0.3rem;
+  margin-right: 0.5rem;
+  color: #FF4300; }
+
+.item .goods_info .price .before {
+  font-size: 0.3rem;
+  color: #8A8A8A; }
+
+.item .goods_info .price .study_score {
+  width: 1.33rem;
+  height: 0.45rem;
+  font-size: 0.3rem;
+  line-height: 0.45rem;
+  border: 1px solid #F5A623;
+  -webkit-border-radius: 0.25rem;
+  border-radius: 0.25rem;
+  text-align: center;
+  color: #F5A623;
+  float: right; }
+
+.showCode {
+  position: fixed;
+  width: 5rem;
+  -webkit-border-radius: 0.15rem;
+  border-radius: 0.15rem;
+  top: 1.5rem;
+  left: 50%;
+  margin-left: -2.8rem;
+  background: #fff;
+  z-index: 90;
+  padding: 0.3rem;
+  padding-top: 0.6rem;
+  border: 1px solid gray; }
+
+.showCode ._header {
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  -webkit-border-radius: 50%;
+  border-radius: 50%;
+  top: -0.55rem;
+  left: 50%;
+  margin-left: -0.55rem;
+  z-index: 91; }
+
+.show-code-close {
+  font-size: 0.36rem;
+  position: absolute;
+  top: 0.1rem;
+  right: 0.2rem;
+  text-align: center; }
+
+.showCode .code {
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: 0.5rem; }
+
+.showCode ._title {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: baseline;
+  -webkit-align-items: baseline;
+  -ms-flex-align: baseline;
+  align-items: baseline; }
+
+.showCode ._close {
+  width: 5rem;
+  height: 0.5rem;
+  line-height: 0.3rem;
+  text-align: center;
+  font-size: 0.3rem; }
+
+.content .subject_low {
+  width: 86%;
+  height: 2.6rem;
+  margin: 0 auto;
+  -webkit-border-radius: 0.2rem;
+  border-radius: 0.2rem; }
+
+.content .subject_low .pd {
+  font-size: 0.32rem;
+  height: 1.5rem;
+  font-family: PingFangSC-Medium;
+  color: #ffff;
+  letter-spacing: 0;
+  line-height: 0.5rem;
+  padding-top: 0.2rem;
+  margin: 0 auto; }
+
+.content .subject_low .down_arrow1 {
+  display: block;
+  width: 0.3rem;
+  height: 0.26rem;
+  margin: 0.5rem auto; }
+
+.footer {
+  width: 100%;
+  height: 2rem;
+  background: #01695F;
+  text-align: center; }
+
+.footer .b_l {
+  width: 2.85rem;
+  height: 0.74rem;
+  margin-top: 0.7rem; }
+
+.footer .leaf1 {
+  width: 1.13rem;
+  height: 1.6rem;
+  float: left;
+  margin-top: 0.4rem; }
+
+.footer .leaf2 {
+  width: 1.31rem;
+  height: 1.37rem;
+  float: right;
+  margin-top: 0.66rem; }

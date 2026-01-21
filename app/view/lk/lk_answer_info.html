@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>超级全能生联考</title>
+  <% include ../component/common_meta.html %>
+  <% include ../component/_common_tongji.html %>
+  <link rel="stylesheet" href="/css/lk/lk_check.css">
+  <link rel="stylesheet" href="/css/total/city.css">
+  <style>
+    .contents .top {
+      margin-top: 0.52rem;
+    }
+  </style>
+</head>
+
+<body class="pcStyle">
+  <div id="app" style="background: white" v-cloak>
+    <div v-if="false" style="font-size:0.3rem;" id="show">您的浏览器版本太低请升级浏览器或者使用Chrome浏览器</div>
+    <div class="content">
+      <div class="bg">
+        <img class="bg_d" src="/img/lk/lk_bg_y.png" alt="">
+        <img src="/img/lk/super.png" class="super" alt="">
+        <div class="eryue">
+          <p><%=lkInfo.lk_data.title_name1%></p>
+          <p><%=lkInfo.lk_data.title_name2%></p>
+        </div>
+      </div>
+      <!-- 中间内容 -->
+      <div class="contents">
+        <div class="top">
+          <div>
+            <span style="width:2rem">试卷类型：</span> 
+            <span class="title">{{lkInfo.subject_type}}</span>
+          </div>
+          <div class="bot">同学，你好！欢迎预约查看分析报告和排名百分比服务，试卷答疑请进群。</div>
+        </div>
+      </div>
+    </div>
+      <div>
+        <template>
+            <div class="but buts" @click="handleMake">{{text}}</div>
+            <div class="but buts" @click="handleQun" >加入答疑群</div>
+        </template>
+      </div>
+      <div class="report_imgs">
+          <div class="text">你知道联考分析报告有多重要吗？你了解联考分析报告包含哪些内容吗？在真正的分析报告出炉之前，请先浏览下面的介绍先睹为快吧：</div>
+          <img src="/img/lk/lk_report1.jpg" alt="">
+          <img src="/img/lk/lk_report2.jpg" alt="">
+          <img src="/img/lk/lk_report3.jpg" alt="">
+          <img src="/img/lk/lk_report4.jpg" alt="">
+      </div>
+  </div>
+  <% include ../component/common_js.html %>
+  <script src="/js/login.js"></script>
+  <script src="https://sfile.tledu100.com/js/libs/moment.min.js"></script>
+  <script>
+    var app = new Vue({
+      el: '#app',
+      data: {
+        text: '预约查询服务',
+        img_width: "0.77rem",
+        type: 1,  //1查看排名七选三 2查看答案
+        head_img: '/img/lk/icon/head.png',
+        /** 选取城市信息*/
+        lkInfo:JSON.parse('<%- JSON.stringify(lkInfo)%>'), //联考信息
+      },
+      mounted: function() {
+        if (!moment(new Date()).isBefore(this.lkInfo.lk_data.answer.open_time)) {
+          this.text = '查询服务';
+        }
+        // this.setLogs("open_page", `${this.lkInfo.lk_num}_index`, this.lkInfo.lk_key);
+      },
+      methods: {
+        handleMake () {
+          window.location.href = '/lk/a_r_info?lk_key=' + this.lkInfo.lk_key
+        },
+        handleQun () {
+          if (this.lkInfo.lk_key.indexOf('2019_sxjc') > -1) {
+            window.location.href = 'https://gWyNGeJE3yMwZouD.1391bt.cn/s/jq9HC22013671137';
+          } else if (this.lkInfo.lk_key.indexOf('2019_03_sx') > -1) {
+            window.location.href = 'https://gWyNGeJE3yMwZouD.1391bt.cn/s/3RE2g11537271093'
+          }
+        },
+        //设置头部图片样式
+        setImgHead(_name){
+          if (_name == "分数验证") {
+            this.head_img = "/img/lk/icon/search.png";
+            this.img_width = "0.7rem"
+          }
+          if (_name == "手机号验证") {
+            this.head_img = "/img/lk/icon/phone.png";
+            this.img_width = "0.59rem"
+          }
+        },
+        //记录打开页面
+        // setLogs(_open_page, _check_score, _event_args) {
+        //   api.post('/api/v2/log/setLog', {
+        //     token: this.token,
+        //     event_name: _open_page,
+        //     event_value: _check_score,
+        //     event_args: _event_args
+        //   });
+        // },
+        
+      },
+    })
+  </script>
+</body>
+
+</html>

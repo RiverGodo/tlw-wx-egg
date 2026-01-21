@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>我的地址</title>
+  <link rel="stylesheet" href="/css/total/address.css">
+  <% include ../component/common_meta.html %>
+  <% include ../component/_common_tongji.html %>
+</head>
+
+<body class="pcStyle">
+  <div id="app" >
+    <div v-if="false" style="font-size:0.3rem;" id="show">您的浏览器版本太低请升级浏览器或者使用Chrome浏览器</div>
+    <div class="content" v-cloak>
+      <%if(address_origin == 'order' || address_origin == 'signup') {%>
+        <% addr_list.forEach(function(item){ %>
+          <div class="address">
+            <p> <%=item.name%>&nbsp;&nbsp; <%=item.phone%>
+              <em @click="handleEditAddress( <%=item.id%>)" class="edit">修改</em>
+              <em @click="handleDelectAddress( <%=item.id%>)" class="delete">删除</em>
+              <span v-if=" <%=item.is_default%> == 1">默认</span>
+            </p>
+            <p class="choose" @click="handleChooseAddress(<%=item.id%>)" v-if="address_origin == 'signup'">选中</p>
+            <span class="address_span"> <%=item.code_address%> <%=item.user_address%></span>
+          </div>
+        <%})%>
+        <p class="address_margin"></p>
+        <p v-if="address_add_alert" class="p-alert">您还没有地址，请新建地址</p>
+        <button @click="handleAddAddress" class="btn">新建收货地址</button> 
+        <%} else {%>
+          <div class="name">
+            <label for="name">收货人：</label>
+            <input type="text" id="name" :style="{width:list_border_style}" v-model="address_info.name">
+          </div>
+          <div class="lx_way">
+            <label for="lx_way">联系方式：</label>
+            <input type="text" id="lx_way" :style="{width:list_border_style}" v-model="address_info.phone">
+          </div>
+          <div class="area" @click="handleChooseArea">
+            <p>所在地区：{{address_info.code_address}}
+              <img src="/img/right.png" alt="">
+            </p>
+            <span :style="{width:list_border_style}"></span>
+          </div>
+          <div class="mode" v-if="area_mode" @click.self="handleModeFalse" :style="{left:mode_left,right:mode_right}">
+            <div class="choose_area">
+              <h3>选择地区
+                <button @click="handleModeFalse">取消</button>
+              </h3>
+              <div class="line"></div>
+              <div style="height: 100%;overflow: auto;">
+                <ul v-if="is_province">
+                  <li v-for="item in XZPList" @click="handleChooseXZCity(item.code,item.name)">{{item.name}}
+                    <img src="/img/right.png" alt="">
+                  </li>
+                </ul>
+                <ul v-if="is_city">
+                  <li v-for="item in XZPList" @click="handleChooseXZArea(item.code,item.province_code,item.name)">{{item.name}}
+                    <img src="/img/right.png" alt="">
+                  </li>
+                </ul>
+                <ul v-if="is_area">
+                  <li v-for="item in XZPList" @click="handleGetAreaName(item.name)">{{item.name}}
+                    <img src="/img/right.png" alt="">
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="x_addreaa">
+            <label for="x_addreaa">详细地址：</label>
+            <input type="text" id="x_addreaa" :style="{width:list_border_style}" placeholder="街道、楼牌号等" v-model="address_info.user_address">
+          </div>
+          <div class="default">
+            <p>设为默认地址</p>
+            <span v-if="!address_info.is_default" @click="handleDefault">
+              <img src="/img/down.png" alt="">
+            </span>
+            <span v-if="address_info.is_default" @click="handleDefault">
+              <img src="/img/up.png" alt="">
+            </span>
+          </div>
+          <div class="keepcontent" style="">
+              <div class=" keep "  @click="handleKeepAddress">
+                  保存并使用
+                </div>
+          </div>
+         
+        <%}%>
+    </div>
+  </div>
+  <% include ../component/common_js.html %>
+  <!-- 控制电脑还是手机的显示效果 -->
+ <script src="/js/view-mode.js" ></script> 
+  <!-- Initialize Swiper -->
+  <script>
+    var app = new Vue({
+      el: '#app',
+      data: {
+        invitation_code: '',
+        address_info: {
+          name: '',
+          phone: '',
+          token: '<%=token%>',
+          receiving_info_id: '<%=receiving_info_id%>',
+          province_code: '', //省份代码
+          city_code: '',  //市代码
+          code_address: '',   //通过代码地址拼接出来的地址
+          user_address: '',   //用户添加的详细地址
+          address: '',
+          is_default: false,
+        },
+        addressList: [],
+        XZPList: [], //省份
+        address_origin: '<%= address_origin %>',  // 地址来源   =signup 支付页进的   =edit  编辑  =order 订单页进的
+        area_mode: false,
+        is_province: true, // 是否显示省列表
+        is_city: false,  // 是否显示市列表
+        is_area: false, // 是否显示区列表
+        is_add: false, // 新建地址，
+        choose_area: false, 
+        address_add_alert: false,
+        list_border_style:"6.8rem",
+        mode_left:"0",
+        mode_right:"0",
+      },
+      mounted: function () {
+        if(!"<%=addr_list%>"){
+          this.address_add_alert= true
+        }
+        //控制pc端显示
+        if(localStorage.getItem("is_pc")=="pc"){
+         this.list_border_style="8.3rem"
+         this.mode_left="9.3rem";
+         this.mode_right="9.3rem";
+        }
+        //点击修改的默认地址
+        <% if (receiving_info_id != '') { %>
+          this.address_info.name =  '<%= selected_addr.name %>';
+          this.address_info.phone =  '<%= selected_addr.phone %>';
+          this.address_info.user_address =  '<%= selected_addr.user_address %>';
+          this.address_info.code_address =  '<%= selected_addr.code_address %>';
+        <%}%>
+      },
+      methods: {
+         // 设置默认地址
+        handleDefault() {
+          this.address_info.is_default = !this.address_info.is_default;
+        },
+        //保存并使用
+        handleKeepAddress() {
+          String.prototype.trim = function() {
+            return this.replace(/^\s\s*/, '').replace(/\s\s*$/, '');
+          }
+          // 添加收货地址
+          if (this.is_add) {
+            return;
+          }
+          if (this.address_info.name.trim() == '') {
+            alert('收货人不能为空')
+            return;
+          }
+          if (this.address_info.phone.trim() == '') {
+            alert('手机号不能为空')
+            return;
+          }
+          if (this.address_info.name.trim().length > 6) {
+            alert('最多输入6个汉字或英文字母！')
+            return;
+          }
+          if (this.address_info.code_address.trim() == '' && this.address_info.user_address.trim() == "") {
+            alert('收货地址不能为空');
+            return;
+          }
+          this.is_add = true;
+          if (this.address_origin == 'add') {
+            api.post('/api/v2/receiving_info/addReceivingInfo', this.address_info).then(res => {
+              if (res.data.res_code == 1) {
+                alert('保存成功');
+                window.location.href = document.referrer
+                this.is_add = false;
+              }
+            }).catch(err => {
+              this.is_add = false;
+              setLog('/api/v2/receiving_info/addReceivingInfo:catch',JSON.stringify(this.address_info), JSON.stringify(err));
+            })
+          } else if (this.address_origin == 'edit') {
+            api.post('/api/v2/receiving_info/updateReceivingInfo', this.address_info).then(res => {
+              if (res.data.res_code == 1) {
+                alert('编辑成功')
+                window.location.replace('/tlmall/address?address_origin=order');
+                this.is_add = false;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+              }
+            }).catch(err => {
+              this.is_add = false;
+              setLog('/api/v2/receiving_info/updateReceivingInfo:catch',JSON.stringify(this.address_info), JSON.stringify(err));
+            })
+          }
+        },
+        // 显示选择地区, 选择省级
+        handleChooseArea() {
+          if (this.choose_area) {
+            return;
+          }
+          this.area_mode = true;
+          var vm = this;
+          this.choose_area = true;
+          this.is_province =this.is_province?this.is_province:true;
+          api.post('/api/base_info/getXZProvinceList').then(res => {
+            vm.XZPList = res.data.msg;
+            this.choose_area = false;
+          }).catch(err => {
+            this.choose_area = false;
+            setLog('/api/base_info/getXZProvinceList:catch',JSON.stringify({}), JSON.stringify(err));
+          })
+        },
+        // 取消选择地区弹框
+        handleModeFalse() { 
+          this.area_mode = false;
+          this.address_info.code_address = '';
+          this.address_info.province_code = '';
+          this.address_info.city_code = '';
+          this.address_info.user_address = '';
+        },
+        handleChooseXZCity(_province_code, _province_name) {
+          var vm = this;
+          this.is_province = false;
+          this.is_city = true;
+          this.address_info.province_code = _province_code;
+          this.address_info.code_address = _province_name;
+          api.post('/api/base_info/getXZCityList', {
+            province_code:_province_code
+          }).then(res => {
+            vm.XZPList = res.data.msg;
+          }).catch(err => {
+            setLog('/api/base_info/getXZCityList:catch',JSON.stringify({
+              province_code:_province_code
+            }), JSON.stringify(err));
+          })
+        },
+         // 省市列表隐藏显示区
+        handleChooseXZArea(_city_code, _province_code, _city_name) {
+          this.address_info.city_code = _city_code;
+          this.is_city = false;
+          this.is_province = false
+          this.is_area = true;
+          this.address_info.code_address += _city_name;
+          var vm = this;
+          api.post('/api/base_info/getXZAreaList', {
+            province_code:_province_code,
+            city_code:_city_code
+          }).then(res => {
+            vm.XZPList = res.data.msg;
+          }).catch(err => {
+            setLog('/api/base_info/getXZAreaList:catch',JSON.stringify({
+                  province_code:_province_code,
+                  city_code:_city_code
+                }), JSON.stringify(err));
+          })
+        },
+        handleGetAreaName(_area_name) {
+          this.address_info.code_address += _area_name;
+          this.area_mode = false;
+          this.is_city = false;
+          this.is_province = false;
+          this.is_area = false;
+          // this.handleChooseArea = "";
+        },
+        // 新建收货地址
+        handleAddAddress() {
+          location.href = '/tlmall/address?address_origin=add'
+        },
+        // 编辑地址 
+        handleEditAddress(_receiving_info_id) {       
+          location.href = '/tlmall/address?address_origin=edit&receiving_info_id=' + _receiving_info_id;
+        },
+        // 删除地址
+        handleDelectAddress (_receiving_info_id) {
+          if (window.confirm('确定要删除吗？')) {
+            api.post('/api/v2/receiving_info/deleteReceivingInfo',{
+              token: '<%=token%>',
+              receiving_info_id:_receiving_info_id
+            }).then(res => {
+              if (res.data.res_code == 1) {
+                alert('删除成功')
+                window.location.reload();
+              } else {
+                alert('删除失败！请重新尝试！')
+              }
+            }).catch(err => {
+              setLog('/api/v2/receiving_info/deleteReceivingInfo',JSON.stringify({
+                token: '<%=token%>',
+                 receiving_info_id:_receiving_info_id
+                }), JSON.stringify(err));
+            })
+          }
+        },
+        // 支付页面过来选中地址
+        handleChooseAddress (_id) {
+          var id = _id;
+          var query = window.location.search.substr(1);
+          var arr = query.split("&");
+          var url = ''
+          for (var i = 0;i<arr.length;i++) {
+            if (arr[i].indexOf('address_origin') <= -1) {
+              url += "&" + arr[i];
+            }
+          } 
+          location.href = encodeURI('/tlmall/signup'+'?receiving_info_id='+id+url);
+        }
+      }
+    })
+  </script>
+  
+</body>
+
+</html>

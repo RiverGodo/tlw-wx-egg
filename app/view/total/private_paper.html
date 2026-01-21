@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>命题人密卷提取</title>
+  <link rel="stylesheet" href="/css/total/private_paper.css" />
+  <% include ../component/common_meta.html %>
+  <script src="//tlw-web-static-file.oss-cn-beijing.aliyuncs.com/js/libs/jquery.min.js"></script>
+  <script src="//tlw-web-static-file.oss-cn-beijing.aliyuncs.com/js/libs/fastclick.1.0.6.js"></script>
+</head>
+
+<body>
+  <div class="private_paper_wrapper">
+    <img class="bg" src="/img/private_paper/bg.png" alt="">
+    <div class="private_paper">
+      <header class="header">
+        <div class="head_img">
+          <img style="width: 100%;" src="<%=userInfo.avatar_url%>" alt="">
+        </div>
+        <div class="name">
+          <%=userInfo.nickname%>
+        </div>
+      </header>
+      <div class="block block_active ">
+        <%if(privatePaperdetail.exam_img_url){%>
+        <img class="paper" src="<%=privatePaperdetail.exam_img_url%>" alt="">
+        <%}else{%>
+        <img class="paper" src="/img/private_paper/paper.png" alt="">
+        <%}%>
+        <div class="paper_name">
+          <%=privatePaperdetail.exam_name%>
+      </div>
+    </div>
+    <div class="block  block_column <%=privatePaperdetail.is_exchange==0?'block_active':''%>">
+      <p class="title">密卷提取流程</p>
+      <div class="step">
+        <span class="num">1</span>
+        <span class="content">刮开密卷提取卡背面涂层，获取密卷提取码</span>
+      </div>
+      <div class="colomn_line"></div>
+      <div class="step">
+        <span class="num">2</span>
+        <span class="content">输入正确的密卷提取码，获取提取密卷权限</span>
+      </div>
+      <div class="colomn_line"></div>
+      <div class="step">
+        <span class="num">3</span>
+        <span
+          class="content"><%=privatePaperdetail.exchange_date%>密卷正式上线，请再次进入此页面下载《命题人密卷》文件（可通过扫描密卷提取卡的二维码或押题卷订单页，点击【提取密卷】按钮，进入此页面）</span>
+      </div>
+
+      <div class="code_wrapper">
+        <input type="text" id="code" placeholder="输入密卷提取码">
+      </div>
+      <button class="btn" onclick="exchangeByCode()">提取密卷</button>
+    </div>
+    <div class="block block_column <%=privatePaperdetail.is_exchange==0?'':'block_active'%>">
+      <%if(privatePaperdetail.can_exchange === 0){%>
+      <p class="title">密卷暂未上线</p>
+      <p class="warn">注：请于<%=privatePaperdetail.exchange_date%>进入此页面下载</p>
+      <%}else{%>
+      <p class="title">密卷已正式上线，获取方式如下</p>
+      <%}%>
+        <div class="method">
+          <span class="method_num">
+            方法一
+          </span>
+          <span class="method_des">
+            下载到手机
+          </span>
+        </div>
+        <button onclick="download(1)" class="send_btn <%=privatePaperdetail.can_exchange==0?'':'send_btn_active'%> ">
+      <img src="/img/private_paper/down_load.png" alt="">
+      下载
+      </button>
+      <div class="method">
+        <span class="method_num">
+          方法二
+        </span>
+        <span class="method_des">
+          发送到邮箱
+        </span>
+
+      </div>
+      <div class="code_wrapper code_wrapper_email">
+        <input type="text" id="email" placeholder="输入邮箱">
+      </div>
+      <p id="warn_email" class="warn warn_email">注：文件已发送至邮箱，请注意查收，如不小心删除，点击按钮可再次发送</p>
+      <button id="send_btn" onclick="download(2)"
+        class="send_btn <%=privatePaperdetail.can_exchange==0?'':'send_btn_active'%>">
+        <img src="/img/private_paper/send.png" alt="">
+        发送
+      </button>
+    </div>
+  </div>
+  </div>
+  <div class="mask" id="mask">
+    <div class="modal">
+      <img class="ok" src="/img/private_paper/ok.png" alt="">
+      <p class="mask_title">提取成功</p>
+      <p class="mask_info">你已成功获取提取密卷权限，<%=privatePaperdetail.exchange_date%>密卷正式上线，请再次进入此页面下载《命题人密卷》文件</p>
+      <button class="mask_btn" onclick="closeMask()">
+        知道了
+      </button>
+    </div>
+  </div>
+  <script>
+
+    function getCookie(cname) {
+      var name = cname + "=";
+      var ca = document.cookie.split(';');
+      for (var i = 0; i < ca.length; i++) {
+        var c = ca[i].trim();
+        if (c.indexOf(name) == 0) return c.substring(name.length, c.length);
+      }
+      return "";
+    }
+    function getQueryVariable(variable) {
+      var query = window.location.search.substring(1);
+      var vars = query.split("&");
+      for (var i = 0; i < vars.length; i++) {
+        var pair = vars[i].split("=");
+        if (pair[0] == variable) { return pair[1]; }
+      }
+      return (false);
+    }
+    function exchangeByCode() {
+      var code = $("#code").val().trim()
+      if (code != "") {
+        $.post({
+          method: 'post',
+          url: "//api.tledu100.com/exam_signup/api/v2/exam/buyByCode",
+          data: {
+            token: getCookie('tl_m_id'),
+            xg_code: code,
+            sale_id: 1,
+            exam_count: 1,
+            exam_id: +getQueryVariable('exam_id'),
+            origin: 'mj'
+          },
+          success: function (res) {
+            if (res.res_code === 1) {
+              console.log(4)
+              $("#mask").addClass("mask_active")
+            } else {
+              alert(res.msg)
+            }
+          }
+        })
+      }
+    }
+
+    function download(mode) {
+
+      if (!$("#send_btn").hasClass("send_btn_active")) {
+        alert("<%=privatePaperdetail.exchange_date%>开放下载")
+        return
+      }
+      $.ajax({
+        method: 'post',
+        url: "//api.tledu100.com/exam_signup/api/v2/exam/getSecretPaperDownload",
+        data: JSON.stringify({
+          token: getCookie('tl_m_id'),
+          exam_id: +getQueryVariable('exam_id'), // 1 文科 2 理科
+          mode: mode, // 模式 1下载模式 2发邮件模式
+          email: $("#email").val().trim()
+        }),
+        contentType: "application/json;charset=utf-8",
+        dataType: "json",
+        success: function (res) {
+          if (res.res_code === 1) {
+            var url = res.data.download_url
+            if (mode == 1) {
+              window.open(url)
+            } else {
+              if (!$("#warn_email").hasClass("warn_email_active")) {
+                $("#warn_email").addClass("warn_email_active")
+              }
+              alert(res.msg)
+            }
+
+          } else {
+            alert(res.msg)
+          }
+        }
+      }
+      )
+    }
+    function closeMask() {
+      $("mask").removeClass("mask_active")
+      window.location.reload()
+    }
+  </script>
+</body>
+
+</html>

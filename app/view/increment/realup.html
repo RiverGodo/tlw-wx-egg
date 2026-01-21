@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>图书押题卷升级系统</title>
+    <link rel='stylesheet' href='/css/increment/realup.css' />
+    <link rel="stylesheet" href="/css/vue_component.css">
+    <% include ../component/common_meta.html %>
+</head>
+
+<body>
+    <div id="app" class="up" v-cloak>
+        <% include ../component/common_loading.html %>
+        <div style="display: none;" id="upwind" class="up_wind">
+            <div class="up_wind_main">
+                <img src="/img/volume/modal/upgrade_suc.png" alt="">
+                <p class="title">升级成功</p>
+                <div @click="handleBack()" class="up_wind_btn">
+                    <p>确定</p>
+                </div>
+            </div>
+        </div>
+        <div class="up_top">
+            <img class="up_card" src="/img/increment/activetsetpaper.png" alt="">
+            <div class="up_top_right">
+                <p class="title">2020高考命题预测与题临考押题卷</p>
+                <div class="up_top_right_end">
+                    <img src="/img/increment/tips.png" alt="">
+                    <p>当前是【{{upname}}版】</p>
+                </div>
+            </div>
+        </div>
+        <div class="up_center">
+            <div class="application"><span class="icon_left"></span>选择升级版本<span class="icon_right"></span></div>
+            <div class="up_center_four">
+                <div class="up_single">
+                    <swiper-vo-item img-src="/img/increment/edition/editiong.jpg" title="2020高考命题预测与题临考押题卷【高级版】"
+                        btn-title="高级版">
+                    </swiper-vo-item>
+                </div>
+                <div @click="selectUp(<%=realtypedata.versionOrder.data.version_list[1].id %>)" class="up_single">
+                    <img v-show="selectid == <%=realtypedata.versionOrder.data.version_list[1].id %>" class="selected"
+                        src="/img/increment/selected.png" alt="">
+                    <swiper-vo-item v-if="<%=realtypedata.versionOrder.data.version_list[1].id %> > typeid"
+                        img-src="/img/increment/edition/editionc.jpg" title="2020高考命题预测与题临考押题卷【超级版】"
+                        bg-img="linear-gradient(173deg, #FFCF68 0%, #E1755A 100%)" btn-title="超级版">
+                    </swiper-vo-item>
+                    <swiper-vo-item v-else img-src="/img/increment/edition/editionc.jpg" title="2020高考命题预测与题临考押题卷【超级版】"
+                        btn-title="超级版">
+                    </swiper-vo-item>
+                </div>
+                <div @click="selectUp(<%=realtypedata.versionOrder.data.version_list[2].id %>)" class="up_single">
+                    <img v-show="selectid == <%=realtypedata.versionOrder.data.version_list[2].id %>" class="selected"
+                        src="/img/increment/selected.png" alt="">
+                    <swiper-vo-item v-if="<%=realtypedata.versionOrder.data.version_list[2].id %> > typeid"
+                        img-src="/img/increment/edition/editionq.jpg" title="2020高考命题预测与题临考押题卷【全能版】"
+                        bg-img="linear-gradient(173deg, #8EE0F2 0%, #2B8AAF 100%)" btn-title="全能版">
+                    </swiper-vo-item>
+                    <swiper-vo-item v-else img-src="/img/increment/edition/editionq.jpg" title="2020高考命题预测与题临考押题卷【全能版】"
+                        btn-title="全能版">
+                    </swiper-vo-item>
+                </div>
+                <div @click="selectUp(<%=realtypedata.versionOrder.data.version_list[3].id %>)" class="up_single">
+                    <img v-show="selectid == <%=realtypedata.versionOrder.data.version_list[3].id %>" class="selected"
+                        src="/img/increment/selected.png" alt="">
+                    <swiper-vo-item v-if="<%=realtypedata.versionOrder.data.version_list[3].id %> > typeid"
+                        img-src="/img/increment/edition/editionj.jpg" title="2020高考命题预测与题临考押题卷【决胜版】"
+                        bg-img="linear-gradient(173deg, #8DA3D8 0%, #5C699D 100%)" btn-title="决胜版">
+                    </swiper-vo-item>
+                    <swiper-vo-item v-else img-src="/img/increment/edition/editionj.jpg" title="2020高考命题预测与题临考押题卷【决胜版】"
+                        btn-title="决胜版">
+                    </swiper-vo-item>
+                </div>
+            </div>
+        </div>
+        <div class="up_end">
+            <div class="application"><span class="icon_left"></span>升级获得产品<span class="icon_right"></span></div>
+            <product-item :bg-src="backsrc" :bg-title="selectname" :bg-color="backcolor" :border-color="bordercolor"
+                :product-item="productitems"></product-item>
+        </div>
+        <div class="block">
+
+        </div>
+        <div class="up_btn">
+            <div @click="handleBack()" class="up_btn_left">
+                <p>取消</p>
+            </div>
+            <div @click="handlesuUpdata()" class="up_btn_right">
+                <p>确认升级</p>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src="/js/number.js"></script>
+<script src="https://jic.talkingdata.com/app/h5/v1?appid=BB76658DE86D4C6FAC53D5AB1AD6E616&vc=1.0"></script>
+<% include ../component/component/product-item.html %>
+<% include ../component/component/swiper-vo-item.html %>
+<% include ../component/component/tips-modal.html %>
+<script>
+    TDAPP.onEvent("进入普通卡升级页");
+    var app = new Vue({
+        el: '#app',
+        data: {
+            ceshi: 123,
+            upname: "高级",
+            productData: {
+                prduct23: [{
+                        type: 1,
+                        title: "图书会员plus升级至3个月",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考急救单词卡",
+                        info: "甄选500-700个高频重难点课标词，方便携带，考前多背5~10分"
+                    },
+                    {
+                        type: 1,
+                        title: "临考15天必背4页纸",
+                        info: "将高中3年的学科考点浓缩在4页纸上，临考梳理知识点，攻克主要考点"
+                    },
+                    {
+                        type: 3,
+                        title: "命题人密卷提取卡",
+                        info: "每科1套，共4套，考前10天，综合市场上押题卷内容，进行临考“反押题”，特别结合新热点及新素材命制形成密卷"
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前必背范文",
+                        info: "高分作文范例，借鉴得分亮点，规避失分原因，让你的作文高分出道！"
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前必背范文",
+                        info: "精选常考话题作文范文，借鉴金句、精彩用词，明确考生得分点"
+                    },
+                    {
+                        type: 2,
+                        title: "在线答疑辅导",
+                        info: "语文、数学、英语，针对押题卷进行考生答疑辅导，让考生真正“吃透”每一道题"
+                    },
+                    {
+                        type: 2,
+                        title: "在线特训营",
+                        info: "语文、数学、英语，每科7天在线特训，高考重点专项题型集中练，高效进行能力提升"
+                    },
+                    {
+                        type: 3,
+                        title: "志愿填报家长预习卡",
+                        info: "为高考志愿填报提供智能化服务，推荐给学生更适合填报的院校、专业"
+                    },
+                    {
+                        type: 1,
+                        title: "状元福卡",
+                        info: "精美状元福卡，寓意考生考试顺利、金榜题名"
+                    }
+                ],
+                prduct24: [{
+                        type: 1,
+                        title: "图书PLUS会员升级至6个月",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考急救单词卡",
+                        info: "甄选500-700个高频重难点课标词，方便携带，考前多背5~10分"
+                    },
+                    {
+                        type: 1,
+                        title: "临考15天必背4页纸",
+                        info: "将高中3年的学科考点浓缩在4页纸上，临考梳理知识点，攻克主要考点"
+                    },
+                    {
+                        type: 3,
+                        title: "命题人密卷提取卡",
+                        info: "每科1套，共4套，考前10天，综合市场上押题卷内容，进行临考“反押题”，特别结合新热点及新素材命制形成密卷"
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前必背范文",
+                        info: "高分作文范例，借鉴得分亮点，规避失分原因，让你的作文高分出道！"
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前必背范文",
+                        info: "精选常考话题作文范文，借鉴金句、精彩用词，明确考生得分点"
+                    },
+                    {
+                        type: 2,
+                        title: "在线答疑辅导",
+                        info: "语文、数学、英语，针对押题卷进行考生答疑辅导，让考生真正“吃透”每一道题"
+                    },
+                    {
+                        type: 2,
+                        title: "在线特训营",
+                        info: "语文、数学、英语，3主科选2，每科7天在线特训，高考重点专项题型集中练，高效进行能力提升"
+                    },
+                    {
+                        type: 3,
+                        title: "志愿填报家长预习卡",
+                        info: "为高考志愿填报提供智能化服务，推荐给学生更适合填报的院校、专业"
+                    },
+                    {
+                        type: 1,
+                        title: "状元福卡",
+                        info: "精美状元福卡，寓意考生考试顺利、金榜题名"
+                    },
+                    {
+                        type: 2,
+                        title: "英语作文批改权益5次",
+                        info: "图书资深合作教师，对考生英语作文进行精心批改"
+                    },
+                    {
+                        type: 2,
+                        title: "语文作文批改权益5次",
+                        info: "图书资深合作教师，对考生语文作文进行精心批改"
+                    }
+                ],
+                prduct25: [{
+                        type: 1,
+                        title: "图书会员plus升级至1年",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考急救单词卡",
+                        info: "甄选500-700个高频重难点课标词，方便携带，考前多背5~10分"
+                    },
+                    {
+                        type: 1,
+                        title: "临考15天必背4页纸",
+                        info: "将高中3年的学科考点浓缩在4页纸上，临考梳理知识点，攻克主要考点"
+                    },
+                    {
+                        type: 3,
+                        title: "命题人密卷提取卡",
+                        info: "每科1套，共4套，考前10天，综合市场上押题卷内容，进行临考“反押题”，特别结合新热点及新素材命制形成密卷"
+                    },
+                    {
+                        type: 3,
+                        title: "语文考前必背范文",
+                        info: "高分作文范例，借鉴得分亮点，规避失分原因，让你的作文高分出道！"
+                    },
+                    {
+                        type: 3,
+                        title: "英语考前必背范文",
+                        info: "精选常考话题作文范文，借鉴金句、精彩用词，明确考生得分点"
+                    },
+                    {
+                        type: 2,
+                        title: "在线答疑辅导",
+                        info: "语文、数学、英语，针对押题卷进行考生答疑辅导，让考生真正“吃透”每一道题"
+                    },
+                    {
+                        type: 2,
+                        title: "在线特训营",
+                        info: "语文、数学、英语，每科7天在线特训，高考重点专项题型集中练，高效进行能力提升"
+                    },
+                    {
+                        type: 3,
+                        title: "志愿填报家长预习卡",
+                        info: "为高考志愿填报提供智能化服务，推荐给学生更适合填报的院校、专业"
+                    },
+                    {
+                        type: 1,
+                        title: "状元福卡",
+                        info: "精美状元福卡，寓意考生考试顺利、金榜题名"
+                    },
+                    {
+                        type: 2,
+                        title: "英语作文批改权益5次",
+                        info: "图书资深合作教师，对考生英语作文进行精心批改"
+                    },
+                    {
+                        type: 2,
+                        title: "语文作文批改权益5次",
+                        info: "图书资深合作教师，对考生语文作文进行精心批改"
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题重难点卷（A/B卷）",
+                        info: "每科2套，共12套，总结学生答题中易失分点、重难点，包含高考命题重难点手册"
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题易错点卷（A/B卷）",
+                        info: "每科2套，共12套，提取易错点知识形成细目表，包含高考命题易错点手册"
+                    },
+                    {
+                        type: 2,
+                        title: "考前抢分课",
+                        info: "三主科名师授课，讲解考前要抓的考点重点、题型解题策略"
+                    }
+                ],
+                prduct34: [{
+                        type: 1,
+                        title: "图书会员plus升级至6个月",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "考前必备范文（语文）升级至10篇",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "考前必备范文（英语）升级至10篇",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "在线特训营，3主科选2",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "英语作文批改权益5次",
+                        info: "图书资深合作教师，对考生英语作文进行精心批改"
+                    },
+                    {
+                        type: 2,
+                        title: "语文作文批改权益5次",
+                        info: "图书资深合作教师，对考生语文作文进行精心批改"
+                    }
+                ],
+                prduct35: [{
+                        type: 1,
+                        title: "图书会员plus升级至1年",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "考前必备范文（语文）升级至20篇",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "考前必备范文（英语）升级至20篇",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "在线特训营，3主科全部",
+                        info: ""
+                    },
+                    {
+                        type: 2,
+                        title: "英语作文批改权益5次",
+                        info: "图书资深合作教师，对考生英语作文进行精心批改"
+                    },
+                    {
+                        type: 2,
+                        title: "语文作文批改权益5次",
+                        info: "图书资深合作教师，对考生语文作文进行精心批改"
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题重难点卷（A/B卷）",
+                        info: "每科2套，共12套，总结学生答题中易失分点、重难点，包含高考命题重难点手册"
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题易错点卷（A/B卷）",
+                        info: "每科2套，共12套，提取易错点知识形成细目表，包含高考命题易错点手册"
+                    },
+                    {
+                        type: 2,
+                        title: "考前抢分课",
+                        info: "三主科名师授课，讲解考前要抓的考点重点、题型解题策略"
+                    }
+                ],
+                prduct45: [{
+                        type: 1,
+                        title: "图书会员plus升级至1年",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "考前必备范文（语文）升级至20篇",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "考前必备范文（英语）升级至20篇",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "在线特训营，3主科全部",
+                        info: ""
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题重难点卷（A/B卷）",
+                        info: "每科2套，共12套，总结学生答题中易失分点、重难点，包含高考命题重难点手册"
+                    },
+                    {
+                        type: 1,
+                        title: "临考押题易错点卷（A/B卷）",
+                        info: "每科2套，共12套，提取易错点知识形成细目表，包含高考命题易错点手册"
+                    },
+                    {
+                        type: 2,
+                        title: "考前抢分课",
+                        info: "三主科名师授课，讲解考前要抓的考点重点、题型解题策略"
+                    }
+                ]
+            },
+            backsrc: "",
+            backcolor: "",
+            bordercolor: "",
+            productitems: [],
+            productBack: {
+                backimg3: "/img/increment/titleback/originback.png",
+                backimg4: "/img/increment/titleback/blueback.png",
+                backimg5: "/img/increment/titleback/populback.png",
+                backcolor3: "#FFFAEB",
+                backcolor4: "#E6F8FF",
+                backcolor5: "#F8F6FF",
+                border3: "#F8ECC5",
+                border4: "#CBEAF7",
+                border5: "#E2DEEF"
+            },
+            typename: ["", "", "升级至高级版将额外获得", "升级至超级版将额外获得", "升级至全能版将额外获得", "升级至决胜版将额外获得"],
+            typeid: 0,
+            selectid: 0,
+            paysuccess: false,
+            pagetype: 1,
+            selectname: "升级至超级版将额外获得"
+        },
+        mounted() {
+            this.typeid = parseInt('<%=versionid%>')
+            this.selectid = this.typeid + 1
+            this.selectname = this.typename[this.typeid + 1]
+            switch (this.typeid) {
+                case 2:
+                    this.upname = "高级"
+                    break;
+                case 3:
+                    this.upname = "超级"
+                    break;
+                case 4:
+                    this.upname = "全能"
+                    break;
+                case 5:
+                    this.upname = "决胜"
+                    break;
+            }
+            if (this.typeid == 2) {
+                if (this.selectid == 3) {
+                    this.productitems = this.productData.prduct23
+                    this.backsrc = this.productBack.backimg3
+                    this.backcolor = this.productBack.backcolor3
+                    this.bordercolor = this.productBack.border3
+                } else if (this.selectid == 4) {
+                    this.productitems = this.productData.prduct24
+                    this.backsrc = this.productBack.backimg4
+                    this.backcolor = this.productBack.backcolor4
+                    this.bordercolor = this.productBack.border4
+                } else {
+                    this.productitems = this.productData.prduct25
+                    this.backsrc = this.productBack.backimg5
+                    this.backcolor = this.productBack.backcolor5
+                    this.bordercolor = this.productBack.border4
+                }
+            } else if (this.typeid == 3) {
+                if (this.selectid == 4) {
+                    this.productitems = this.productData.prduct34
+                    this.backsrc = this.productBack.backimg4
+                    this.backcolor = this.productBack.backcolor4
+                    this.bordercolor = this.productBack.border4
+                } else {
+                    this.productitems = this.productData.prduct35
+                    this.backsrc = this.productBack.backimg5
+                    this.backcolor = this.productBack.backcolor5
+                    this.bordercolor = this.productBack.border5
+                }
+            } else {
+                this.productitems = this.productData.prduct45
+                this.backsrc = this.productBack.backimg5
+                this.backcolor = this.productBack.backcolor5
+                this.bordercolor = this.productBack.border5
+            }
+
+        },
+        methods: {
+            selectUp(id) {
+                if (id > this.typeid) {
+                    this.selectid = id
+                    this.selectname = this.typename[id]
+                    if (this.typeid == 2) {
+                        if (this.selectid == 3) {
+                            TDAPP.onEvent("点击高级版升超级版");
+                            this.productitems = this.productData.prduct23
+                            this.backsrc = this.productBack.backimg3
+                            this.backcolor = this.productBack.backcolor3
+                            this.bordercolor = this.productBack.border3
+                        } else if (this.selectid == 4) {
+                            TDAPP.onEvent("点击高级版升全能版");
+                            this.productitems = this.productData.prduct24
+                            this.backsrc = this.productBack.backimg4
+                            this.backcolor = this.productBack.backcolor4
+                            this.bordercolor = this.productBack.border4
+                        } else {
+                            TDAPP.onEvent("点击高级版升决胜版");
+                            this.productitems = this.productData.prduct25
+                            this.backsrc = this.productBack.backimg5
+                            this.backcolor = this.productBack.backcolor5
+                            this.bordercolor = this.productBack.border4
+                        }
+                    } else if (this.typeid == 3) {
+                        if (this.selectid == 4) {
+                            TDAPP.onEvent("点击超级版升全能版");
+                            this.productitems = this.productData.prduct34
+                            this.backsrc = this.productBack.backimg4
+                            this.backcolor = this.productBack.backcolor4
+                            this.bordercolor = this.productBack.border4
+                        } else {
+                            TDAPP.onEvent("点击超级版升决胜版");
+                            this.productitems = this.productData.prduct35
+                            this.backsrc = this.productBack.backimg5
+                            this.backcolor = this.productBack.backcolor5
+                            this.bordercolor = this.productBack.border5
+                        }
+                    } else {
+                        TDAPP.onEvent("点击全能版升决胜版");
+                        this.productitems = this.productData.prduct45
+                        this.backsrc = this.productBack.backimg5
+                        this.backcolor = this.productBack.backcolor5
+                        this.bordercolor = this.productBack.border5
+                    }
+                }
+            },
+            handleBack() {
+                window.location.href = "/ts?n=<%=no%>"
+            },
+            handlesuUpdata() {
+                TDAPP.onEvent("升级页点击确认升级");
+                let prices = 0
+                let prices1 = 0
+                let prices2 = 0
+                let ads = JSON.parse('<%- JSON.stringify(realtypedata.versionOrder.data.version_list) %>')
+                for (let h = 0; h < ads.length; h++) {
+                    if (ads[h].id == this.selectid) {
+                        prices1 = ads[h].price
+                    }
+                    if (ads[h].id == parseInt('<%=versionid%>')) {
+                        prices2 = ads[h].price
+                    }
+                }
+                prices = accSub(prices1, prices2)
+                document.getElementById('loadingback').style.display = "block"
+                axios.post('/dealActivation', {
+                    no: parseInt('<%= no %>'),
+                    vid: parseInt('<%=versionid%>'),
+                    uid: this.selectid,
+                    price: prices,
+                    type: 2,
+                    coupon: 0,
+                    oprice: prices,
+                    nprice: prices,
+                    user: ''
+                }).then(res => {
+                    if (res.data.activaInfo.dealVation.res_code == 1) {
+                        if ('<%= uid%>' == 789780) {
+                            res.data.activaInfo.dealVation.data.token = '<%=token %>'
+                            axios.post(
+                                'http://api.tledu100.com/exam_signup/api/v2/dealerActivation/wxPayTest',
+                                res.data.activaInfo.dealVation.data).then(res3 => {
+                                if (res3.data.res_code == 1) {
+                                    this.testPay()
+                                } else {
+                                    document.getElementById('loadingback').style.display =
+                                        "none"
+                                    alert(res3.data.msg)
+                                }
+                            })
+                        } else {
+                            TDAPP.onEvent("升级页调用支付接口");
+                            this.payWX(res.data.activaInfo.dealVation.data.pay_params)
+                        }
+                    } else {
+                        TDAPP.onEvent("升级页调用升级接口失败");
+                        alert(res.data.activaInfo.dealVation.msg)
+                    }
+                })
+
+            },
+            payWX(res3) {
+                if (typeof WeixinJSBridge == "undefined") {
+                    if (document.addEventListener) {
+                        document.addEventListener('WeixinJSBridgeReady', onBridgeReady, false);
+                    } else if (document.attachEvent) {
+                        document.attachEvent('WeixinJSBridgeReady', onBridgeReady);
+                        document.attachEvent('onWeixinJSBridgeReady', onBridgeReady);
+                    }
+                } else {
+                    this.onBridgeReady(res3);
+                }
+            },
+            testPay() {
+                // window.location.href = window.location.href + "?time=" + new Date()
+                window.location.href = "/ts?n=<%=no%>"
+            },
+            onBridgeReady(res2) {
+                var vm = this
+                let p = {
+                    "appId": res2.appId, //公众号名称，由商户传入     
+                    "timeStamp": res2.timeStamp, //时间戳，自1970年以来的秒数     
+                    "nonceStr": res2.nonceStr, //随机串     
+                    "package": res2.package,
+                    "signType": "MD5", //微信签名方式：     
+                    "paySign": res2.paySign //微信签名 
+                };
+                WeixinJSBridge.invoke(
+                    'getBrandWCPayRequest', p,
+                    function (res) {
+                        // alert(res)
+                        // alert(res.err_msg)
+                        if (res.err_msg == "get_brand_wcpay_request:ok") {
+                            // alert('支付成功！');
+                            TDAPP.onEvent("升级页成功支付升级成功");
+                            vm.pagetype = 3
+                            vm.paysuccess = true
+                            document.getElementById('upwind').style.display = "block"
+                            document.getElementById('loadingback').style.display = "none"
+                            window.location.href = "/ts?n=<%=no%>"
+                        } else {
+                            alert('支付失败,请刷新页面重试！');
+                            TDAPP.onEvent("升级页支付失败升级失败");
+                            setTimeout(() => {
+                                window.location.href = window.location.href + "?time=" + new Date()
+                            }, 2000);
+                        }
+                    }
+                );
+            }
+        },
+    })
+</script>
+
+</html>

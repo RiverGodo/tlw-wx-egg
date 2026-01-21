@@ -1,0 +1,224 @@
+.name,.lx_way,.x_addreaa {
+  padding: 0 0.35rem;
+  position: relative;
+  box-sizing: border-box;
+  label {
+    font-size: 0.3rem;
+    position: absolute;
+    left: 0.35rem;
+    bottom: 0.32rem;
+  }
+  input {
+    width: 6.8rem;
+    height: 0.9rem;
+    font-size: 0.3rem;
+    border: none;
+    padding-left: 1.6rem;
+    border-bottom: 0.02rem solid #EEE;
+    box-sizing: border-box;
+  }
+}
+.area {
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+  p {
+    font-size: 0.3rem;
+    margin-top: 0.62rem;
+    padding-bottom: 0.32rem;
+  }
+  img {
+    float: right;
+    margin-right: 0.35rem;
+    width: 0.15rem;
+  }
+  span {
+    width: 6.8rem;
+    display: block;
+    background: #EEE;
+    height: 0.02rem;
+  }
+}
+.default {
+  font-size: 0.3rem;
+  padding-left: 0.35rem;
+  padding-top: 0.62rem;
+  position: relative;
+  span {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.4rem
+   
+  }
+  img{
+    width:1rem
+  }
+}
+.p-alert {
+  font-size: 0.3rem;
+  color: #999;
+  text-align: center;;
+}
+.keepcontent{
+   width:100%;
+   position: absolute;
+   padding:0 ;
+   margin:0;
+   right:0;
+   bottom:1rem;
+   height: 100px;
+  .keep {
+    width: 6rem;
+    height: 0.82rem;
+    background: #00A874;
+    border-radius: 2rem;
+    color: #fff;
+    font-size: 0.32rem;
+    letter-spacing: 0.06rem;
+    text-align: center;
+    line-height: 0.82rem;
+    margin:0.2rem auto;  // position: fixed;
+     bottom: 1rem;
+    // left: 0.65rem;
+  } 
+}
+
+.address {
+  position: relative;
+  p {
+    font-size: 0.3rem;
+    font-weight: 700;
+    padding: 0.3rem 0.4rem;
+    position: relative;
+    span {
+      position: absolute;
+      right: 2.4rem;
+      top: 0.3rem;
+      display: block;
+      width: 0.7rem;
+      height: 0.36rem;
+      text-align: center;
+      line-height: 0.36rem;
+      background: #F35510;
+      border-radius: 2rem;
+      color: #fff;
+      font-size: 0.22rem;
+    }
+  }
+  .choose {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.5rem;
+    color: #fff;
+    font-size: 0.3rem;
+    background: #f3550f;
+    padding: 0.1rem 0.2rem;
+    border-radius: 0.08rem;
+  }
+  .address_span {
+    display: block;
+    font-size: 0.26rem;
+    color: #6C7075;
+    line-height: 0.4rem;
+    padding: 0 0.4rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 0.02rem solid #EEE;
+  }
+  img {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.4rem;
+  }
+  .delete {
+    
+  }
+}
+.edit,.delete {
+  position: absolute;
+  top: 0.3rem;
+  font-size: 0.26rem;
+  font-weight: 400;
+  font-style: normal;
+}
+.delete {
+  right: 0.2rem;
+}
+.edit {
+  padding-right: 0.1rem;
+  border-right: 0.04rem solid #ccc;
+  right: 0.8rem;
+}
+.address_margin {
+  height: 2rem;
+}
+.btn {
+  font-size: 0.32rem;
+  color: #fff;
+  width: 6rem;
+  height: 0.84rem;
+  text-align: center;
+  line-height: 0.84rem;
+  background: #00A874;
+  border: none;
+  border-radius: 2rem;
+  position: fixed;
+  bottom: 0.6rem;
+  left: 50%;
+  margin-left: -3rem;
+}
+.anotherPay {
+  display: block;
+  width: 6.9rem;
+  margin: 0 auto;
+}
+.mode {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  background: rgba(0,0,0,.7);
+  z-index: 1;
+}
+.choose_area {
+  height: 8.5rem;
+  background: #fff;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  h3 {
+    font-weight: 400;
+    font-size: 0.32rem;
+    color: #030303;
+    height: 1.04rem;
+    line-height: 1.04rem; 
+    padding: 0 0.4rem;
+    border-bottom: 0.02rem solid #EEE;
+  }
+  button {
+    height: 0.4rem;
+    margin-top: 0.32rem;
+    line-height: 0.4rem;
+    border: none;
+    background-color: #fff;
+    color: #9B9B9B;
+    letter-spacing: 0.04rem;
+    text-align: center;
+    float: right;
+  }
+  ul {
+    padding: 0 0.4rem;
+  }
+  li {
+    font-size: 0.3rem;
+    border-bottom: 0.02rem solid #F5F5F5;
+    position: relative;
+    height: 1rem;
+    line-height: 1rem;
+  }
+  img {
+    position: absolute;
+    right: 0;
+    top: 0.4rem;
+  }
+}

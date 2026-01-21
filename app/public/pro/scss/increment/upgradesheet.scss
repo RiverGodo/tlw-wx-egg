@@ -1,0 +1,100 @@
+
+body{
+    margin: 0;
+    padding: 0;
+    p{
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.upgrade_main{
+    .upgrade_title{
+        text-align: center;
+        font-size: 0.28rem;
+        margin-top: 1.28rem;
+        margin-bottom: 0.6rem;
+    }
+    .select_sheet{
+        width: 4.5rem;
+        margin: 0 auto;
+        .select_sheet_single{
+            margin-bottom: 0.26rem;
+            border: 0.02rem solid #bbbbbb;
+            height: 0.6rem;
+            font-size: 0.28rem;
+            border-radius: 0.08rem;
+            text-align: center;
+            line-height: 0.6rem;
+        }
+    }
+}
+
+.sheet_btn{
+    width: 1.6rem;
+    height: 0.6rem;
+    margin: 0 auto;
+    margin-top: 0.86rem;
+    border: 0.02rem solid #bbbbbb;
+    border-radius: 0.08rem;
+    p{
+        line-height: 0.6rem;
+        font-size: 0.28rem;
+        text-align: center;
+        
+    }
+}
+
+.upgrade_wind{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(147,147,147,0.52);
+    .upgrade_wind_main{
+        width: 5.4rem;
+        height: 2.88rem;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        background-color: rgba(255, 255, 255, 0.8);
+        border-radius: 0.26rem;
+        .top{
+            text-align: center;
+            padding-bottom: 0.32rem;
+            border-bottom: 0.02rem solid #bbbbbb; 
+            .title{
+                font-size: 0.34rem;
+                margin-top: 0.42rem;
+                margin-bottom: 0.32rem;
+            }
+            .desc{
+                font-size: 0.26rem;
+
+            }
+        }
+        .end{
+            font-size: 0.34rem;
+            text-align: center;
+            color: #0076ff;
+            margin-top: 0.32rem;
+        }
+    }
+}
+
+.upgrade_btn{
+    width: 1.2rem;
+    height: 0.48rem;
+    margin: 0 auto;
+    border: 0.02rem solid #dddddd;
+    border-radius: 0.08rem;
+    p{
+        font-size: 0.24rem;
+        line-height: 0.48rem;
+        text-align: center;
+    }
+}

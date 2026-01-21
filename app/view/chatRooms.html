@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>聊天室</title>
+	<link rel="stylesheet" href="/css/reset.css">
+	<link rel="stylesheet" href="/css/normalize.css">
+	<style>
+		[v-cloak] {
+			display: none;
+		}
+
+		.content {
+			width: 1200px;
+			margin: 0 auto;
+			border: 1px solid #ccc;
+			margin-top: 20px;
+			height: 500px;
+			position: relative;
+		}
+
+		h3 {
+			font-size: 20px;
+			height: 50px;
+			line-height: 50px;
+			border-bottom: 1px solid #ccc;
+			padding: 0 40px;
+		}
+
+		input {
+			width: 1000px;
+			border: none;
+			outline: none;
+			border-bottom: 1px solid #ccc;
+			border-left: 1px solid #ccc;
+			height: 40px;
+			padding-left: 20px;
+			border-right: 1px solid #ccc;
+			background: #fff;
+			position: absolute;
+			top: 501px;
+			left: 0px;
+		}
+
+		li {
+			height: 40px;
+			line-height: 40px;
+			padding-left: 10px;
+		}
+
+		footer span {
+			position: absolute;
+			right: -1px;
+			top: 501px;
+			border-bottom: 1px solid #ccc;
+			border-right: 1px solid #ccc;
+			display: inline-block;
+			width: 180px;
+			height: 42px;
+			line-height: 42px;
+			text-align: center;
+		}
+
+		ul {
+			height: 450px;
+			overflow: auto;
+			padding-right: 20px;
+		}
+
+		.left {
+			margin-left: 10px;
+		}
+
+		.right {
+			text-align: right;
+			margin-bottom: 20px;
+		}
+
+		.name {
+			font-weight: 400;
+			color: #e87409;
+		}
+
+		.room {
+			font-weight: 400;
+			color: #e87409;
+			margin-right: 270px;
+		}
+
+		.more {
+			color: #ccc;
+			font-size: 14px;
+			text-align: center;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="content" v-cloak>
+		<h3>
+			<span class="name"><%=nickname%></span> &nbsp;&nbsp;&nbsp;&nbsp;
+			<span class="room">{{resource_id ? resource_id : '房间暂未开放'}}</span> 我们一起来聊天吧</h3>
+		<ul>
+			<li class="more" @click="handleGetChatListMore">加载更多</li>
+			<li class="left" v-for="item in chatList" v-if="item.user_id != user_id">{{item.nickname}}：{{item.content}}</li>
+			<li class="right" v-for="item in userChat" v-if="item.user_id == user_id">{{item.content}} :{{item.nickname}}</li>
+		</ul>
+		<footer>
+			<input type="text" placeholder="请输入您的内容" v-model.trim="content" @keyup.enter="handleSendWs">
+			<span @click="handleSendWs">发送</span>
+		</footer>
+	</div>
+	<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+	<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+	<script src="/js/api.js"></script>
+	<script src="http://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js"></script>
+	<script>
+		var api = axios.create({
+			baseURL: 'https://api.tledu100.com/bookex',
+			withCredentials: true,
+			timeout: 5000,
+			headers: { 'Content-Type': 'application/json;charset=UTF-8' }
+		});
+		var ws = new WebSocket("wss://api.tledu100.com/wss");
+		var app = new Vue({
+			el: '.content',
+			data: {
+				chatList: [],
+				userChat: [],
+				content: '',
+				token: '',
+				book_id: '',
+				resource_id: '',
+				realname: '',
+				user_id: '',
+				min_id: ''
+			},
+			mounted() {
+				// 获取动态的url中参数
+				<%if (resource_id) {%>
+					this.resource_id = '<%=resource_id%>'
+						<%}%>
+				<%if (token) {%>
+					this.token = '<%=token%>'
+						<%}%>
+				<%if (nickname) {%>
+					this.user_id = '<%=user_id%>'
+				<%}%>
+				if (this.token) {
+					this.wssInit()
+				}
+				// this.getUserInfo()
+			},
+			destroyed() {
+				// 当页面销毁时，关闭socket链接
+				ws.close()
+				ws.onclose = function (evt) {
+					console.log("Connection closed.");
+				};
+			},
+			methods: {
+				// 进入页面的时候获取聊天记录
+				handleGetChatList() {
+					// 获取聊天记录
+					var vm = this;
+					api.post('api/v1.0/book_chat/getChatList', {
+						token: this.token,
+						resource_id: this.resource_id
+					}).then(res => {
+						if (res.data.res_code == 1) {
+							vm.chatList = res.data.msg.data;
+							vm.min_id = res.data.msg.min_id;
+						}
+					})
+				},
+				// 加载更多获取更多聊天记录
+				handleGetChatListMore() {
+					var vm = this;
+					api.post('api/v1.0/book_chat/getChatList', {
+						token: this.token,
+						resource_id: this.resource_id,
+						start_id: this.min_id
+					}).then(res => {
+						if (res.data.res_code == 1) {
+							vm.chatList = res.data.msg.data;
+							vm.min_id = res.data.msg.min_id;
+						}
+					})
+				},
+				// 开启socket链接，并获取聊天记录
+				wssInit() {
+					var vm = this;
+					ws.onopen = function (evt) {
+						vm.handleGetChatList();
+						var content = JSON.stringify({
+							token: '<%=token%>',
+							resource_id: '<%=resource_id%>'
+						});
+						ws.send(content);
+					};
+				},
+				// 发送消息
+				handleSendWs() {
+					var vm = this;
+					document.querySelector('input').value = '';
+					if (this.content == '') {
+						alert('内容不能为空！');
+						return;
+					}
+					// 发送字符串
+					var content = JSON.stringify({ content: this.content });
+					ws.send(content);
+					this.content = '';
+					// 接受服务器消息
+					ws.onmessage = function (evt) {
+						vm.userChat.push(JSON.parse(evt.data));
+						if (vm.userChat.msg) {
+							alert(vm.userChat.msg)
+							return;
+						} else if (vm.userChat.rooms) {
+							return;
+						}
+					};
+				}
+			}
+		})
+	</script>
+</body>
+
+</html>

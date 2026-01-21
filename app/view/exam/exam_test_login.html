@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>图书教育</title>
+  <% include ../component/common_meta.html %>
+  <% include ../component/_common_tongji.html %>
+  <link rel="stylesheet" href="/css/exam/exam_test_login.css">
+</head>
+<body>
+  <div class="content">
+    <div class="login">
+        <h2>填写基本信息</h2>
+        <div class="form">
+          <div class="name">
+              <input type="text" placeholder="请输入姓名" class="name-input" id="name">
+              <img src="/img/people-copyicon.png" alt="" id="name_img">
+              <img src="/img/people.png" alt="" id="name_img_active" style="display:none">
+          </div>
+          <div class="phone">
+              <input type="text" placeholder="请输入手机号" class="phone-input" id="phone">
+              <img src="/img/phone-copyicon.png" alt="" id="phone_img">
+              <img src="/img/phoneicon.png" alt="" id="phone_img_active" style="display:none">
+          </div>
+          <div class="code">
+              <input type="text" placeholder="请输入验证码" class="code-input" id="code">
+              <img src="/img/sey-shield-copyicon.png" alt="" id="code_img">
+              <img src="/img/sey-shieldicon.png" alt="" id="code_img_active" style="display:none">
+              <button class="send-code" id="send_code">发送验证码</button>
+          </div>
+        </div>
+        <button class="ready" id="ready">确定</button>
+    </div>
+  </div>
+  <div class="change-subject" style="display:none;">
+    <h2 class="change-subject-h2">选择学科</h2>
+    <ul class="change-subject-list">
+      <li>
+        <img src="/img/yw.png" alt="">
+        <p>语文</p>
+      </li>
+      <li>
+        <img src="/img/sx.png" alt="">
+        <p>数学</p>
+      </li>
+      <li>
+        <img src="/img/yy.png" alt="">
+        <p>英语</p>
+      </li>
+      <li>
+        <img src="/img/sw.png" alt="">
+        <p>生物</p>
+      </li>
+      <li>
+        <img src="/img/ls.png" alt="">
+        <p>历史</p>
+      </li>
+      <li>
+        <img src="/img/zz.png" alt="">
+        <p>政治</p>
+      </li>
+      <li>
+        <img src="/img/dl.png" alt="">
+        <p>地理</p>
+      </li>
+      <li>
+        <img src="/img/hx.png" alt="">
+        <p>化学</p>
+      </li>
+      <li>
+        <img src="/img/wl.png" alt="">
+        <p>物理</p>
+      </li>
+    </ul>
+    <button id="online">开始测评</button>
+  </div>
+  <script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+  <script>
+    var api = axios.create({
+      baseURL: 'https://api.tledu100.com/bookex',
+      withCredentials: true,
+      timeout: 5000,
+      headers: { 'Content-Type': 'application/json;charset=UTF-8' }
+    });
+    var api1 = axios.create({
+      baseURL: 'https://api.tledu100.com/exam_signup',
+      withCredentials: true,
+      timeout: 5000,
+      headers: { 'Content-Type': 'application/json;charset=UTF-8' }
+    });
+    if(window.localStorage.getItem('xgkj_oauth_phone_token') && window.localStorage.getItem('xgkj_oauth_phone_token') != '') {
+      document.getElementsByClassName('content')[0].style.display = 'none'
+      document.getElementsByClassName('change-subject')[0].style.display = 'block'
+      api1.post('/api/user/onlineTestUserInfo',{
+        token: window.localStorage.getItem('xgkj_oauth_phone_token')
+      }).then(res => {
+        if (res.data.msg.has_test == 1) {
+          window.location.replace('/s')
+        }
+      }).catch(err => {
+      })
+    }
+    function isDisplay (_class,_class_active) {
+      if (this.value != '') {
+        document.getElementById(_class).style.display = "none"
+        document.getElementById(_class_active).style.display = "block"
+      } else {
+        document.getElementById(_class).style.display = "block"
+        document.getElementById(_class_active).style.display = "none"
+      }
+    }
+    document.getElementById('phone').oninput = function () {
+      isDisplay('phone_img','phone_img_active')
+    }
+    document.getElementById('code').oninput = function () {
+      isDisplay('code_img','code_img_active')
+    }
+    document.getElementById('name').oninput = function () {
+      isDisplay('name_img','name_img_active')
+    }
+    let is_ready = true;
+    if (is_ready) {
+      document.getElementById('ready').onclick = function () {
+        is_ready = false;
+        let name = document.getElementById('name').value
+        let phone = document.getElementById('phone').value
+        let code = document.getElementById('code').value
+        api1.post('/api/user/onlineTestLogin',{
+          phone,
+          sms_code: code,
+          realname: name
+        }).then(res => {
+          if (res.data.res_code == 1) {
+            window.localStorage.setItem('xgkj_oauth_phone_token',res.data.msg.token)
+            document.getElementsByClassName('content')[0].style.display = 'none'
+            document.getElementsByClassName('change-subject')[0].style.display = 'block'
+            is_ready = true
+          }
+        }).catch(err => {
+          alert(err)
+          is_ready = true
+        })
+      }
+    }
+    
+    let is_send_code = true
+    document.getElementById('send_code').onclick = function () {
+      if(!is_send_code){
+        return;
+      }
+      is_send_code = false
+      let phone = document.getElementById('phone').value
+      api.post('/api/v1.0/user/sendSmsCode',{
+        phone: phone
+      }).then(res => {
+        if (res.data.res_code == 1) {
+          alert('发送验证码成功')
+          var btn = document.getElementById('send_code')
+          btn.innerHTML = '60s';
+          var i = 60;
+          var timeId = setInterval(function () {
+            i--;
+            btn.innerHTML = i + 's';
+            if (i == 0) {
+              clearInterval(timeId)
+              is_send_code = true
+            }
+          },1000)
+        }
+      }).catch(err => {
+        alert(err)
+        is_send_code = true
+      })
+    }
+    
+    // 选择学科
+    let liObj = document.getElementsByTagName('li');
+    var subject_value=12;
+    for (let i = 0;i<liObj.length;i++) {
+      liObj[i].onclick = function () {
+        for (let j = 0;j<liObj.length;j++) {
+          liObj[j].className = ''
+        }
+        subject_value = this.getElementsByTagName('p')[0].innerHTML;
+        this.className = 'li-active'
+      }
+    }
+    document.getElementById('online').onclick = function () {
+      api1.post('/api/user/onlineTestSetSubject',{
+        token: window.localStorage.getItem('xgkj_oauth_phone_token'),
+        subject: subject_value
+      }).then(res => {
+        if (res.data.res_code == 1) {
+          window.location.href = 'https://exam.521ke.com/sso/enroll/login';
+        }
+      }).catch(err => {
+        is_online = false
+      })
+    }
+
+  </script>
+</body>
+</html>

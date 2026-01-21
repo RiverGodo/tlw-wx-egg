@@ -1,0 +1,19 @@
+body{
+    line-height: 1.5;
+    font-size: $font-size;
+    font-family: $font;
+    color: $text-color;
+}
+html{
+    font-size: $font-size;    
+}
+.content{
+    width: 9000px;
+    margin: 0 auto;
+}
+a{
+    text-decoration: none
+}
+li{
+    list-style: none
+}

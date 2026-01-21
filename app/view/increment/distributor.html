@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>经销商预定卡授权系统</title>
+    <link rel='stylesheet' href='/css/increment/distributor.css' />
+    <link rel="stylesheet" type="text/css" href="/css/increment/mobileSelect.css">
+    <% include ../component/common_meta.html %>
+</head>
+<body>
+    
+    <div id="app" onclick="hideSelect()" v-cloak style="    background: rgb(27, 28, 42);" >
+        <% include ../component/common_loading.html %>
+        <div style="background: url('/img/increment/titlepage.jpg') no-repeat;background-size: 100%;" class="auth_header">
+            <div class="auth_header_main">
+                <p class="title"><%=name%></p>
+                <div class="left">
+                    <img src="<%=avatar%>" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="auth_main1">
+            <div class="auth_middle">
+                <div class="auth_middle_title">
+                    <img src="/img/increment/titleline.png" alt="">
+                    <p>授权须知</p>
+                </div>
+                <div style="margin-top: 34px;" class="auth_single">
+                    <div class="auth_single_top">
+                        <p>1</p>
+                    </div>
+                    <p class="top sie">成功授权后，您将拥有图书押题卷商户身份，每当您发送出去的“预订代金券+服务卡”获得金额收入时，您都将获得相应销售提成。</p>
+                </div>
+                <div class="auth_single">
+                    <div class="auth_single_top">
+                        <p>2</p>
+                    </div>
+                    <p class="middle sie">提成随时可以提现，每次提现操作后，5-10个工作日内到账。</p>
+                </div>
+                <div style="align-items: center;" class="auth_single">
+                    <div style="margin-top: 0;" class="auth_single_top">
+                        <p>3</p>
+                    </div>
+                    <p class="end sie">“预订代金券+服务卡”适用于全国卷地区的高三学生，请随合适的书籍或试卷发出。</p>
+                </div>
+            </div>
+            <div class="auth_input">
+                <div class="auth_input_single">
+                    <p>地&nbsp;&nbsp;&nbsp;区：</p>
+                    <div id="code_address">
+                        <p>请选择地区</p>
+                        <img src="/img/increment/rightarrow.png" alt="">
+                    </div>
+                </div>
+                <div class="auth_input_single">
+                    <p>店&nbsp;&nbsp;&nbsp;名：</p>
+                    <input onclick="onfuc()" v-model="shopname" onblur="blurfuc()" id="shopname" type="text" placeholder="请输入店名">
+                </div>
+                <div class="auth_input_single">
+                    <p>手机号：</p>
+                    <input onclick="onfuc()" v-model="phonenumber" onblur="blurfuc()" id="phone" type="text" placeholder="请输入手机号">
+                </div>
+                <div class="auth_input_single">
+                    <p>授权码：</p>
+                    <input onclick="onfuc()" v-model="codenumber" onblur="blurfuc()" id="idcode" type="text" placeholder="请输入授权码">
+                </div>
+            </div>
+            <div v-if="shopname == '' || phonenumber == '' || codenumber == '' || citynumbers == 0" id="authend2" class="auth_end">
+                <p>确认授权</p>
+            </div>
+            <div v-else onclick="showWind()" id="authend1" class="auth_end">
+                <p class="actives">确认授权</p>
+            </div>
+        </div>
+        <div onclick="hideWind()" style="display: none;" id="auth_wind" class="auth_wind">
+            <div class="auth_wind_main">
+                <div  style="display: none;" id="dealsuccess" class="auth_wind_top">
+                    <img src="/img/increment/insuccess.png" alt="">
+                    <p class="top">授权成功</p>
+                    <p class="end">请联系对接人，为您进行卡号及身份绑定操作。</p>
+                </div>
+                <div style="display: none;" id="dealfalse" class="auth_wind_top">
+                    <img src="/img/increment/infalse.png" alt="">
+                    <p class="top">授权失败</p>
+                    <p id="errmsge" class="end">授权码错误，请重新输入</p>
+                </div>
+                <div class="auth_wind_end">
+                    <p>确认</p>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+</body>
+<script src="https://sfile.tledu100.com/js/libs/vue.min.js"></script>
+<script src="https://sfile.tledu100.com/js/libs/axios.min.js"></script>
+<script src='https://sfile.tledu100.com/js/libs/moment.min.js'></script>
+<script src="/js/city.js"></script>
+<% include ../component/common_select.html %>
+<script>
+     var app = new Vue({
+        el: '#app',
+        data:{
+            showRecord:false,
+            recordData:[],
+            codenumber:"",
+            starttime:"",
+            endtime:"",
+            authsuccess:false,
+            contnumber1:0,
+            contnumber2:0,
+            citynumbers:0,
+            shopname:"",
+            phonenumber:"",
+            codenumber:""
+        },
+        mounted() {
+            var vn = this
+            var citydata = getCityData()
+            var mobileSelect = new MobileSelect({
+                trigger: '#code_address',
+                title: '请选择地址',
+                wheels: [{ data: citydata }],
+                keyMap: {
+                    id: "code",
+                    value: "name",
+                    childs: "children"
+                },
+                callback: function(code, data) {
+                    citynumber = data[data.length - 1].code
+                    vn.citynumbers = data[data.length - 1].code
+                }
+            });
+        },
+     })
+
+     function hideSelect() {
+        if(document.getElementById('selectopen')){
+            document.getElementById('selectopen').style.display = 'none'
+        }
+    }
+
+    let inputfuc = 0
+    function onfuc(){
+        inputfuc = 1
+    }
+    function blurfuc(){
+        inputfuc = 0
+        setTimeout(function () {
+            if (inputfuc == 0) {
+                checkWxScroll()
+            }
+        }, 200)
+    }
+    function blurfuc1(){
+        inputfuc = 0
+        setTimeout(function () {
+            if (inputfuc == 0) {
+                checkWxScroll()
+            }
+        }, 200)
+    }
+   function checkWxScroll(){
+        var ua = navigator.userAgent.toLowerCase();
+        var u = navigator.userAgent.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+        if (ua.match(/MicroMessenger/i) == 'micromessenger' && !!u) {
+        var currentPosition, timer;
+        var speed = 0;//页面滚动距离
+        timer = setInterval(function () {
+            currentPosition = document.documentElement.scrollTop || document.body.scrollTop;
+            currentPosition -= speed;
+            window.scrollTo(0, currentPosition);//页面向上滚动
+            currentPosition += speed; //speed变量
+            window.scrollTo(0, currentPosition);//页面向下滚动
+            clearInterval(timer);
+        }, 1);
+        }
+    }
+
+    var authotypes = 0
+    var citynumber = 0
+
+    //确认授权检查填写信息
+    function showWind() {
+        if (document.getElementById("shopname").value == '' || document.getElementById("phone").value == '' || document.getElementById("idcode").value == '' || citynumber == 0) {
+           alert('请填写必要信息') 
+        }else{
+            if (!(/^[1][3,4,5,6,7,8,9][0-9]{9}$/.test(document.getElementById("phone").value))) {
+                alert("请输入正确的手机号码！");
+            }else{
+                setDealerInfo()
+            }
+        }
+    }
+
+    //设置经销商信息
+    function setDealerInfo() {
+        document.getElementById('loadingback').style.display = "block"
+        axios.post('/setDealerInfo',{
+            shopname: document.getElementById('shopname').value,
+            area:citynumber,
+            phone: document.getElementById('phone').value,
+            code: document.getElementById('idcode').value.toUpperCase(),
+            content: '<%= content %>'
+        }).then(res => {
+            document.getElementById('loadingback').style.display = "none"
+            document.getElementById("auth_wind").style.display = "block"
+            if (res.data.dealerInfo.setdealOrder.res_code === 1) {
+                authotypes = 1
+                document.getElementById('dealfalse').style.display = 'none'
+                document.getElementById('dealsuccess').style.display = 'block'
+            }else{
+                authotypes = 0
+                document.getElementById('dealsuccess').style.display = 'none'
+                document.getElementById('dealfalse').style.display = 'block'
+                document.getElementById('errmsge').innerHTML = res.data.dealerInfo.setdealOrder.msg
+            }
+        })
+    }
+
+     //关闭授权成功弹窗并隐藏授权页
+     function hideWind() {
+        document.getElementById("auth_wind").style.display = "none"
+        if (authotypes == 1) {
+            window.location.href = window.location.href + "?time=" + new Date()
+        }
+    }
+    
+</script>
+</html>

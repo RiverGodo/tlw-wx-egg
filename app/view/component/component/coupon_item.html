@@ -1,0 +1,46 @@
+<script>
+     Vue.component('coupon_item', {
+     props:{
+          state:{
+               type:Number,
+               default:2
+          },
+          price:{
+               type:String,
+               default:"20"
+          },
+          title:{
+               type:String,
+               default:"押题卷高级版优惠券"
+          },
+          content:{
+               type:String,
+               default:"* 只可用于押题卷高级版，付款激活时，直接抵扣"
+          }
+     },
+     methods:{
+          useCoupon(){
+               this.$emit("refreshList")
+          }
+     },
+     template :` 
+          <div class="coupon_item">
+              <div class="left">
+                    <span class="icon">￥</span>
+                    <span class="price">{{price}}</span>
+              </div>
+              <div class="right">
+                    <div class="title">{{title}}</div>
+                    <div class="content" :style="{width:state==1?'auto':'2.88rem'}">{{content}}</div>
+              </div>
+              <div class="geted" v-if="state==2">
+                    <img src="/img/volume/coupon/geted.png">
+              </div>
+              <div class="go_use" v-if="state==2" @click="useCoupon">
+                   去使用
+              </div>
+          </div>
+          `
+ })
+
+</script>

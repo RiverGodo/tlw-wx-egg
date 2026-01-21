@@ -1,0 +1,237 @@
+.person {
+  padding: 0.5rem;
+  height: 2.4rem;
+  box-sizing: border-box;
+  position: relative;
+  background: #065455;
+  border-bottom: 0.01rem solid #ebebeb;
+}
+a{
+  text-decoration: none;
+}
+.per_left {
+  img {
+    float: left;
+    width: 1.4rem;
+    margin-right: 0.3rem;
+  }
+  p {
+    font-size: 0.4rem;
+    color: #fff;
+    padding-top: 0.2rem
+  }
+  span {
+    font-size: 0.28rem;
+    color: #fff;
+    margin-top: 0.4rem;
+    display: block;
+  }
+  strong {
+    color: #00a874;
+    font-weight: 400;
+  }
+}
+.address {
+  font-size: 0.28rem;
+  width: 1.6rem;
+  height: 0.48rem;
+  border: 0.02rem solid #FFFFFF;
+  border-radius: 1rem;
+  color: #fff;
+  text-align: center;
+  line-height: 0.48rem;
+  position: absolute;
+  top: 0.6rem;
+  right: 0.4rem;
+}
+.per_right {
+  padding: 0 0.4rem;
+  height: 1.6rem;
+}
+.money {
+  font-size: 0.28rem;
+  float: left;
+  margin-top: 0.5rem;
+  span {
+    color: #00A874;
+    font-size: 0.72rem;
+    vertical-align: middle;
+  }
+}
+.invitation {
+  float: right;
+  font-size: 0.28rem;
+  color: #9b9b9b;
+  margin-top: 0.7rem;
+}
+.my_order {
+  height: 0.72rem;
+  padding-left: 0.4rem;
+  background: #F5F5F5;
+  line-height: 0.72rem;
+  font-size: 0.3rem;
+  color: #6C7075;
+}
+.order_list {
+  padding: 0 0.4rem;
+  border-bottom: 0.02rem solid #EBEBEB;
+  padding-bottom: 0.4rem;
+  position: relative;
+  p{
+    font-size: 0.28rem;
+    color: #030303;
+  }
+  .order_info {
+    font-size: 0.28rem;
+    color: #9B9B9B;
+    margin-bottom: 0.3rem;
+  }
+  .title {
+    font-size: 0.36rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.3rem;
+    font-weight: 700;
+    line-height: 0.45rem;
+  }
+  img {
+    position: absolute;
+    right: 0.4rem;
+    top: 1.12rem;
+  }
+  
+  .tag {
+    position: absolute;
+    bottom: 0.36rem;
+    left: 1.6rem;
+    display: block;
+    height: 0.36rem;
+    border-radius: 0.04rem;
+    font-size: 0.26rem;
+    background: #00A874;
+    text-align: center;
+    line-height: 0.36rem;
+    color: #fff;
+    padding: 0 0.2rem;
+  }
+  .tag_actives {
+    background: #F35510;
+  }
+  .tag_active {
+    background: #00A874;
+  }
+}
+.fail_pay {
+  font-size: 0.28rem;
+  color: #F35510;
+  position: absolute;
+  left: 2.7rem;
+  bottom: 0.36rem;
+}
+
+.islider-dot-wrap{
+  
+  top:2.0rem;
+  .islider-dot{
+    width:0.2rem;
+    height:0.2rem;
+    margin:0.1rem;
+  }
+}
+.adv{
+  padding: 0.4rem 0.3rem;
+  img{
+   
+    display:block;
+    width:100%;
+    height:1.4rem;
+  }
+}
+
+.new_presell{
+  height:0.5rem;
+  padding:0.2rem;
+  .presell_intro{
+    float:left;
+      img{
+        display:block;
+        float:left;
+          width:0.42rem;
+          height:0.42rem;
+      };
+      span{
+        line-height: 0.45rem;
+        margin-left:0.15rem;
+        display:block;
+        float:left;
+        font-family: PingFangSC-Regular;
+        font-size: 0.32rem;
+        color: #FF5F00;
+        text-align: center;
+      }
+  };
+  .presell_time{
+    margin-top:0.04rem;
+    float:right;
+    span{
+      display:block;
+    };
+    .time_day{
+      float:left;
+      height:0.36rem;
+      width:0.66rem;
+      line-height:0.36rem;
+      background-image: linear-gradient(-133deg, #FF9800 0%, #FF5F00 100%);
+      border-radius: 0.08rem 0 0 0.08rem;
+      font-family: PingFangSC-Medium;
+      font-size: 0.26rem;
+      color: #FFFFFF;
+      letter-spacing: 0;
+      text-align: center;
+      border-left: 0.02rem solid #FF5900;
+      border-top: 0.02rem solid #FF5900;
+      border-bottom: 0.02rem solid #FF5900;
+      // border-right:0rem
+    };
+    .time_second{
+      float:left;
+      height:0.36rem;
+      width:1.32rem;
+      line-height:0.36rem;
+      border: 0.02rem solid #FF5900;
+      font-family: PingFangSC-Medium;
+      font-size:  0.26rem;
+      color: #FF5900;
+      letter-spacing: 0;
+      border-radius:0 0.08rem  0.08rem 0;
+      text-align: center;
+    }
+  }
+}
+.buy{
+  float:right;
+  position: absolute;
+  right: 0.3rem;
+  margin-top: -0.4rem;
+  height:0.48rem;
+  width:1.2rem;
+  line-height: 0.48rem;
+  background: #FF5900;
+  border-radius: 0.2rem;
+  text-align: center;
+  font-family: PingFangSC-Regular;
+  font-size: 0.3rem;
+  color: #FFFFFF;
+  letter-spacing: 0;
+  margin-left:0.7rem;
+}
+.bulk_buy{
+  background: #8B5BF8;
+}
+.picture{
+  padding:0.1rem 0;
+  height:1rem;
+  img{
+    width:100%;
+    height:1rem;
+  }
+}

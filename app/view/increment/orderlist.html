@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel='stylesheet' href='/css/increment/topicsheet.css' />
+    <link rel="stylesheet" href="https://jhyl-static-file.oss-cn-hangzhou.aliyuncs.com/mtta_web_test/js/swiper.min.css">
+    <link rel="stylesheet" href="/css/vue_component.css">
+    <title>图书押题卷系统</title>
+    <% include ../component/common_meta.html %>
+    <style>
+        .topic_from .tops_title {
+            line-height: 1.6;
+            font-size: 0.26rem !important;
+        }
+        .topic_from_right a{text-decoration: none;}
+    </style>
+    <% if(orderlist.length ==0 ){ %>
+    <script>
+        window.location.href = 'https://mp.weixin.qq.com/s/nUTfJx5ss5MeiUEq7rw-0g';
+    </script>
+    <% } %>
+</head>
+<body>
+    <div id="app"  >
+        <% include ../component/common_loading.html %>
+        <div style="background:url(/img/increment/authheader.png) no-repeat; background-size: 100%;"
+            class="topic_issheet_top">
+            <div class="topic_issheet_top_left">
+                <img src="<%=avatar%>" alt="">
+                <p><%=name%></p>
+            </div>
+        </div>
+        <div class="topic_issheet">
+            <% orderlist.forEach(function(item){ %>
+            <div class="topic_from" style="position:relative !important;top:0 !important;">
+                <a href="/newts?n=<%=item.no%>">
+                    <% if(item.curr_version_id ==8 ){ %>
+                    <img class="card_header_img" src="/img/increment/edition/activetsetpaper_8.png" alt="">
+                    <% }else if(item.curr_version_id == 9  ){ %>
+                    <img class="card_header_img" src="/img/increment/edition/activetsetpaper_9.png" alt="">
+                    <% }else if(item.curr_version_id == 10  ){ %>
+                    <img class="card_header_img" src="/img/increment/edition/activetsetpaper_10.png" alt="">
+                    <% }else if(item.curr_version_id == 11  ){ %>
+                    <img class="card_header_img" src="/img/increment/edition/activetsetpaper_11.png" alt="">
+                    <% }else if(item.curr_version_id == 12  ){ %>
+                    <img class="card_header_img" src="/img/increment/edition/activetsetpaper_12.png" alt="">
+                    <% }else if(item.curr_version_id == 28  ){ %>
+                    <img class="card_header_img" src="/img/increment/edition/activetsetpaper_28.png" alt="">
+                    <% }else if(item.curr_version_id == 29  ){ %>
+                    <img class="card_header_img" src="/img/increment/edition/activetsetpaper_29.png" alt="">
+                    <% }else if(item.curr_version_id >= 13 || item.curr_version_id <= 22  ){ %>
+                    <img class="card_header_img" src="/img/increment/edition/activetsetpaper_13_22.png" alt="">
+                    <% }else if(item.curr_version_id >= 23 || item.curr_version_id <= 27  ){ %>
+                    <img class="card_header_img" src="/img/increment/edition/activetsetpaper_13_22.png" alt="">
+                    <% }else { %>
+                    <img class="card_header_img" src="/img/increment/activationsuccesspageproductmap.png" alt="">
+                    <% } %>
+                </a>
+
+                <div class="topic_from_right">
+                    <a href="/newts?n=<%=item.no%>">
+                        <p class="tops_title"><%=item.name%>【<%=item.no%>】</p>
+                        <% if(item.courier_company){ %>
+                                <p class="tops_title">已发货  <%= item.courier_company %>：<%= item.courier_number %></p>
+                        <% } else { %>
+                                <p class="tops_title">待发货</p>
+                        <% } %>
+                        <p class="tops_title">兑换时间：<%= item.exchange_time %></p>
+                    </a>
+                </div>
+                
+            </div>
+            <% }) %>
+        </div>
+
+
+    </div>
+
+</body>
+
+<script src="/js/number.js"></script>
+<script>
+    function payWX(res3) {
+        if (typeof WeixinJSBridge == "undefined") {
+            if (document.addEventListener) {
+                document.addEventListener('WeixinJSBridgeReady', onBridgeReady, false);
+            } else if (document.attachEvent) {
+                document.attachEvent('WeixinJSBridgeReady', onBridgeReady);
+                document.attachEvent('onWeixinJSBridgeReady', onBridgeReady);
+            }
+        } else {
+            this.onBridgeReady(res3);
+        }
+    }
+
+    function onBridgeReady(res2) {
+        var vm = this
+        let p = {
+            "appId": res2.appId, //公众号名称，由商户传入     
+            "timeStamp": res2.timeStamp, //时间戳，自1970年以来的秒数     
+            "nonceStr": res2.nonceStr, //随机串     
+            "package": res2.package,
+            "signType": "MD5", //微信签名方式：     
+            "paySign": res2.paySign //微信签名 
+        };
+        WeixinJSBridge.invoke(
+            'getBrandWCPayRequest', p,
+            function (res) {
+                if (res.err_msg == "get_brand_wcpay_request:ok") {
+                    TDAPP.onEvent("首页普通卡激活成功");
+                    window.location.href = window.location.href + "?time=" + new Date()
+                } else {
+                    TDAPP.onEvent("首页普通卡激活失败");
+                    alert('支付失败,请刷新页面重试！');
+                }
+            }
+        );
+    }
+
+</script>
+<style type="text/css">
+    .swiper-container{
+      --swiper-theme-color: #06433D;
+    }
+</style>
+
+</html>

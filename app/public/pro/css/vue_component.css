@@ -1,0 +1,465 @@
+@charset "UTF-8";
+.volume {
+  font-family: PingFangSC-Regular;
+  font-size: 0.28rem;
+  -webkit-border-radius: 0.08rem;
+  border-radius: 0.08rem;
+  overflow: hidden;
+  height: 3.88rem;
+  width: 3rem;
+  border: 0.02rem solid #f5f5f5;
+  -webkit-box-shadow: 0 0 0.2rem 0 #ecf0f6;
+  box-shadow: 0 0 0.2rem 0 #ecf0f6;
+  border-radius: 0.08rem;
+  position: relative; }
+  .volume .top_img {
+    height: 1.8rem;
+    width: 100%; }
+    .volume .top_img img {
+      height: 100%;
+      width: 100%; }
+  .volume .title {
+    width: 2.64rem;
+    margin: 0.2rem auto;
+    text-align: center;
+    color: #000000;
+    letter-spacing: 0; }
+  .volume .btn {
+    color: #ffffff;
+    margin: 0 auto;
+    position: absolute;
+    bottom: 0.4rem;
+    left: 0;
+    right: 0;
+    height: 0.48rem;
+    width: 2.4rem;
+    line-height: 0.48rem;
+    text-align: center; }
+
+.volum_intro {
+  margin: 0.4rem;
+  padding: 0.002rem;
+  background: #ffffff;
+  -webkit-box-shadow: 0 0 0.2rem 0 #ecf0f6;
+  box-shadow: 0 0 0.2rem 0 #ecf0f6;
+  -webkit-border-radius: 0.1rem;
+  border-radius: 0.1rem;
+  border-radius: 0.1rem;
+  width: 6.9rem;
+  position: relative; }
+  .volum_intro .info {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-top: 0.3rem;
+    margin-left: -0.14rem; }
+    .volum_intro .info .info_src {
+      width: 3.5rem;
+      height: 0.9rem; }
+    .volum_intro .info .font_src {
+      width: 2.2rem;
+      height: 0.42rem;
+      margin-left: 0.94rem; }
+  .volum_intro .content {
+    margin-top: 0.38rem;
+    margin-bottom: 0.42rem;
+    padding: 0 0.42rem;
+    font-family: PingFangSC-Medium;
+    font-size: 0.25rem;
+    color: #41474f;
+    letter-spacing: 0;
+    text-align: justify;
+    line-height: 0.4rem; }
+
+.product_item {
+  width: 6.9rem;
+  font-family: PingFangSC-Medium;
+  margin: 0 auto; }
+  .product_item .item_top {
+    position: relative;
+    width: 100%;
+    height: 0.8rem; }
+    .product_item .item_top .bg {
+      width: 100%;
+      height: 100%; }
+    .product_item .item_top .bg_title {
+      position: absolute;
+      z-index: 200;
+      font-size: 0.32rem;
+      color: #ffffff;
+      letter-spacing: 0.04rem;
+      display: block;
+      width: 100%;
+      top: 0;
+      text-align: center;
+      line-height: 0.8rem; }
+  .product_item .content {
+    border: 0.02rem solid;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    padding: 0.16rem 0rem 0.16rem 0.16rem; }
+    .product_item .content .pro_tag {
+      margin: 0.04rem 0.16rem;
+      text-align: center;
+      width: 0.52rem;
+      height: 0.28rem;
+      font-size: 0.2rem;
+      color: #ffffff;
+      line-height: 0.28rem; }
+    .product_item .content .pro_title {
+      font-family: PingFangSC-Regular;
+      color: #000000;
+      width: 5.8rem; }
+      .product_item .content .pro_title span {
+        display: block; }
+      .product_item .content .pro_title .big_title {
+        font-size: 0.28rem; }
+      .product_item .content .pro_title .intro {
+        opacity: 0.5;
+        font-size: 0.2rem; }
+
+.product_intro_item {
+  width: 6.9rem;
+  font-family: PingFangSC-Regular;
+  margin: 0 auto; }
+  .product_intro_item .item_top {
+    position: relative;
+    width: 5.6rem;
+    height: 0.9rem;
+    margin: 0 auto;
+    -webkit-border-radius: 0.18rem 0.18rem 0 0;
+    border-radius: 0.18rem 0.18rem 0 0;
+    overflow: hidden;
+    text-align: center; }
+    .product_intro_item .item_top .bg {
+      width: 100%;
+      height: 100%; }
+    .product_intro_item .item_top .bg_title {
+      width: 4.14rem;
+      display: inline-block;
+      font-family: PingFangSC-Regular;
+      position: absolute;
+      z-index: 200;
+      font-size: 0.3rem;
+      color: #ffffff;
+      letter-spacing: 0.01rem;
+      top: 0;
+      left: 0;
+      text-align: center;
+      line-height: 0.4rem;
+      /* line-height: 0.8rem; */
+      margin: 0.04rem auto;
+      right: 0; }
+  .product_intro_item .content {
+    -webkit-border-radius: 0.15rem;
+    border-radius: 0.15rem;
+    -webkit-box-shadow: 0 0 0.2rem 0 #ECF0F6;
+    box-shadow: 0 0 0.2rem 0 #ECF0F6;
+    padding-bottom: 0.3rem; }
+    .product_intro_item .content .pro_img {
+      margin-bottom: 0.2rem;
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      width: 100%;
+      height: 3.4rem;
+      position: relative;
+      background: #f7f8f8;
+      -webkit-border-radius: 0.15rem 0.15rem 0 0;
+      border-radius: 0.15rem 0.15rem 0 0; }
+      .product_intro_item .content .pro_img .middle {
+        -webkit-align-self: center;
+        -ms-flex-item-align: center;
+        align-self: center;
+        margin: 0 auto;
+        line-height: 3.4rem; }
+      .product_intro_item .content .pro_img .bg_tag {
+        width: 2rem;
+        position: absolute;
+        z-index: 200;
+        top: 0;
+        right: 0.3rem; }
+    .product_intro_item .content .pro_flex {
+      display: -webkit-box;
+      display: -webkit-flex;
+      display: -ms-flexbox;
+      display: flex;
+      padding: 0.1rem 0rem 0.1rem 0.3rem; }
+      .product_intro_item .content .pro_flex .flex_tap {
+        width: 0.1rem;
+        height: 0.1rem;
+        margin: 0.1rem 0.3rem 0 0;
+        background: #eee; }
+      .product_intro_item .content .pro_flex .flex_intro {
+        font-family: PingFangSC-Regular;
+        font-size: 0.25rem;
+        color: #000000;
+        letter-spacing: 0.01rem; }
+
+.popup .bg {
+  background: black;
+  opacity: 0.5;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  overflow: hidden; }
+
+.popup .content {
+  background: #ffffff;
+  -webkit-border-radius: 0.4rem 0.4rem 0 0;
+  border-radius: 0.4rem 0.4rem 0 0;
+  z-index: 2005;
+  background: white;
+  width: 100%;
+  height: 9.72rem;
+  position: fixed;
+  left: 0;
+  bottom: -9.46rem;
+  -webkit-transition-duration: 0.5s;
+  -o-transition-duration: 0.5s;
+  transition-duration: 0.5s; }
+  .popup .content .top {
+    font-family: PingFangSC-Regular;
+    font-size: 0.28rem;
+    color: #212121;
+    text-align: center;
+    padding: 0.3rem;
+    font-family: PingFangSC-Regular;
+    font-size: 0.36rem;
+    color: #333333;
+    letter-spacing: 0; }
+  .popup .content .cont {
+    padding: 0rem 0.2rem;
+    overflow: hidden;
+    overflow-y: auto; }
+
+.model_bg {
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  overflow: hidden; }
+  .model_bg .model {
+    height: 4rem;
+    position: fixed;
+    width: 5.2rem;
+    background: white;
+    -webkit-border-radius: 0.16rem;
+    border-radius: 0.16rem;
+    border-radius: 0.16rem;
+    text-align: center;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    margin: auto; }
+    .model_bg .model .close {
+      position: absolute;
+      transform: rotate(45deg);
+      -ms-transform: rotate(45deg);
+      /* IE 9 */
+      -moz-transform: rotate(45deg);
+      /* Firefox */
+      -webkit-transform: rotate(45deg);
+      /* Safari 和 Chrome */
+      -o-transform: rotate(45deg);
+      /* Opera */
+      right: 0.14rem;
+      top: -0.08rem;
+      color: #dddddd;
+      font-size: 0.8rem;
+      font-weight: 300; }
+    .model_bg .model .pay_img {
+      margin: 0 auto;
+      margin-top: 0.32rem; }
+      .model_bg .model .pay_img img {
+        width: 100%;
+        height: 100%; }
+    .model_bg .model .pay_info {
+      margin-top: 0.24rem;
+      font-family: PingFangSC-Regular;
+      font-size: 0.36rem;
+      color: #030303;
+      text-align: center; }
+    .model_bg .model .pay_info_s {
+      margin-top: 0.28rem;
+      font-family: PingFangSC-Regular;
+      font-size: 0.26rem;
+      color: #999999;
+      text-align: center; }
+    .model_bg .model .pay_btn {
+      margin: 0 auto;
+      margin-top: 0.4rem;
+      width: 3rem;
+      height: 0.64rem;
+      line-height: 0.64rem;
+      background: #007266;
+      -webkit-border-radius: 0.32rem;
+      border-radius: 0.32rem;
+      font-family: PingFangSC-Regular;
+      font-size: 0.3rem;
+      color: #ffffff;
+      text-align: center; }
+
+.orthogon_tag {
+  position: relative;
+  background: #ffffff;
+  -webkit-box-shadow: 0 0 0.2rem 0 #ecf0f6;
+  box-shadow: 0 0 0.2rem 0 #ecf0f6;
+  -webkit-border-radius: 0.1rem;
+  border-radius: 0.1rem;
+  width: 3.4rem;
+  height: 1.6rem; }
+  .orthogon_tag .tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0.66rem;
+    height: 0.66rem;
+    background-image: -webkit-linear-gradient(135deg, transparent 0.44rem, #06433c 0%, #0e786f 100%);
+    background-image: -o-linear-gradient(135deg, transparent 0.44rem, #06433c 0%, #0e786f 100%);
+    background-image: linear-gradient(-45deg, transparent 0.44rem, #06433c 0%, #0e786f 100%);
+    -webkit-border-radius: 0.1rem 0 0;
+    border-radius: 0.1rem 0 0;
+    -webkit-border-radius: 0.1rem 0rem 0rem;
+    border-radius: 0.1rem 0rem 0rem; }
+    .orthogon_tag .tag span {
+      font-family: PingFangSC-Regular;
+      font-weight: bold;
+      background: -webkit-linear-gradient(280deg, #ffffff 53%, rgba(6, 67, 60, 0.5) 100%);
+      background: -o-linear-gradient(280deg, #ffffff 53%, rgba(6, 67, 60, 0.5) 100%);
+      background: linear-gradient(170deg, #ffffff 53%, rgba(6, 67, 60, 0.5) 100%);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size: 0.24rem;
+      position: absolute;
+      top: 0.02rem;
+      left: 0.06rem; }
+  .orthogon_tag .title {
+    padding: 0.3rem 0 0.2rem 0;
+    font-family: PingFangSC-Medium;
+    font-size: 0.3rem;
+    color: #000000;
+    letter-spacing: 0.02rem;
+    text-align: center; }
+  .orthogon_tag .content {
+    font-family: PingFangSC-Regular;
+    font-size: 0.25rem;
+    color: #000000;
+    text-align: center;
+    letter-spacing: 0.01rem; }
+
+.coupon_item {
+  width: 6.3rem;
+  height: 1.8rem;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  background: #ffffff;
+  -webkit-box-shadow: 0 0 0.2rem 0 rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0.2rem 0 rgba(0, 0, 0, 0.1);
+  -webkit-border-radius: 0.08rem;
+  border-radius: 0.08rem;
+  position: relative; }
+  .coupon_item .left {
+    background-image: -webkit-linear-gradient(46deg, #f87c5f 0%, #ea4b3f 100%);
+    background-image: -o-linear-gradient(46deg, #f87c5f 0%, #ea4b3f 100%);
+    background-image: linear-gradient(44deg, #f87c5f 0%, #ea4b3f 100%);
+    -webkit-border-radius: 0.08rem 0 0 0.08rem;
+    border-radius: 0.08rem 0 0 0.08rem;
+    width: 2.1rem;
+    height: 100%;
+    line-height: 1.8rem;
+    text-align: center;
+    font-family: PingFangSC-Regular;
+    color: #ffffff; }
+    .coupon_item .left .icon {
+      font-size: 0.36rem;
+      position: relative;
+      left: 0.1rem; }
+    .coupon_item .left .price {
+      font-size: 0.8rem; }
+  .coupon_item .right {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    height: 100%;
+    padding: 0.28rem 0 0 0.3rem;
+    font-family: PingFangSC-Regular; }
+    .coupon_item .right .title {
+      font-size: 0.36rem;
+      color: #030303;
+      margin-bottom: 0.14rem; }
+    .coupon_item .right .content {
+      font-size: 0.24rem;
+      color: #8c9095; }
+  .coupon_item .geted {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 1.24rem;
+    height: 1.23rem; }
+    .coupon_item .geted img {
+      width: 100%; }
+  .coupon_item .go_use {
+    position: absolute;
+    right: 0.26rem;
+    bottom: 0.2rem;
+    width: 1rem;
+    height: 0.38rem;
+    text-align: center;
+    line-height: 0.38rem;
+    border: 0.02rem solid #ef5c4a;
+    -webkit-border-radius: 0.19rem;
+    border-radius: 0.19rem;
+    font-family: PingFangSC-Regular;
+    font-size: 0.24rem;
+    color: #f05e4b; }
+
+.get_win {
+  margin-top: 0.4rem;
+  width: 6.1rem;
+  font-family: PingFangSC-Regular; }
+  .get_win .info {
+    width: 100%;
+    height: 0.6rem;
+    line-height: 0.6rem;
+    background: #f1f7f7;
+    -webkit-border-radius: 0.08rem;
+    border-radius: 0.08rem;
+    font-size: 0.3rem;
+    color: #007266;
+    margin-bottom: 0.3rem;
+    text-align: center; }
+  .get_win .content {
+    margin-top: 0.16rem;
+    font-size: 0.3rem;
+    color: #000000; }
+  .get_win .intro {
+    margin-top: 0.2rem;
+    font-size: 0.24rem;
+    color: #8c9095;
+    line-height: 0.44rem; }

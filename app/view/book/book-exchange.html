@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN" >
+<head>
+  <title>解析课领取</title>
+  <% include ../component/common_meta.html %>
+</head>
+<body style="margin: 0;padding: 0;border: 0;">
+  <% if(img_url != ''){%>
+  <img style="width:100%;display: block;border:none;" src="<%= img_url%>" alt=""/>
+  <% }else{%>
+    <p style="font-size: 32px;text-align: center;margin-top: 50px;">领取异常，请稍后重试！</p>
+  <% }%>
+  <script src="/js/view-mode.js" ></script>
+</body>
+</html>

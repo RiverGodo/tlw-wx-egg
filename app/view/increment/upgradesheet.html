@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel='stylesheet' href='/css/increment/upgradesheet.css' />
+    <% include ../component/common_meta.html %>
+</head>
+
+<body>
+    <div class="upgrade_main">
+        <p class="upgrade_title"><%=msg%></p>
+        <% if(msg == '此卡已使用'){ %>
+            <p class="upgrade_title">请使用兑换该卡的微信号再次扫描</p>
+            <p class="upgrade_title">如有疑问请添加客服微信咨询</p>
+            <p class="upgrade_title">微信号：TLJY000</p>
+            <div onclick="handleUpgrade()" class="upgrade_btn">
+                <p>联系客服</p>
+            </div>
+            <!-- <div onclick="todoBtn()">
+                <p>todo增加</p>
+            </div> -->
+        <% } %>
+        <p><%=tokens%></p>
+    </div>
+</body>
+<script src="https://jic.talkingdata.com/app/h5/v1?appid=BB76658DE86D4C6FAC53D5AB1AD6E616&vc=1.0"></script>
+<script>
+    TDAPP.onEvent("进入此卡已使用页");
+    function handleUpgrade(){
+        TDAPP.onEvent("点击此卡已使用页联系客服按钮");
+        // window.location.href = "https://cschat-ccs.aliyun.com/index.htm?tntInstId=_1BRUMCe&scene=SCE00003729"
+        window.location.href = "https://ykf-webchat.7moor.com/wapchat.html?accessId=8ca29df0-3288-11ea-b13c-83823e09fc4a&fromUrl=m.tledu100.com&urlTitle=2020此卡已使用"
+    }
+    function todoBtn(){
+        TDAPP.onEvent("升级页成功支付升级成功");    
+        TDAPP.onEvent("预订卡兑换页支付成功");
+        TDAPP.onEvent("首页普通卡激活成功");
+    }
+</script>
+
+</html>
